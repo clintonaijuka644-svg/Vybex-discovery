@@ -1,1 +1,499 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B18">
+    <meta name="description" content="VYBEX is a global discovery platform for entertainment, knowledge, people, music and new experiences.">
+
+    <title>VYBEX — Discovery Reimagined</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =================================
+         LEFT SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">V</div>
+            <h1>VYBEX</h1>
+            <p>Feel the Vibe.<br>Share the World.</p>
+        </div>
+
+        <nav class="main-navigation">
+
+            <a href="#home" class="nav-link active">
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="#explore" class="nav-link">
+                <i data-lucide="compass"></i>
+                <span>Explore</span>
+            </a>
+
+            <a href="#ai-studio" class="nav-link">
+                <i data-lucide="sparkles"></i>
+                <span>AI Studio</span>
+            </a>
+
+            <a href="#learning" class="nav-link">
+                <i data-lucide="graduation-cap"></i>
+                <span>Learning Hub</span>
+            </a>
+
+            <a href="#connections" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Connections</span>
+            </a>
+
+            <a href="#messages" class="nav-link">
+                <i data-lucide="message-circle"></i>
+                <span>Messages</span>
+            </a>
+
+            <a href="#notifications" class="nav-link">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+                <span class="notification-dot"></span>
+            </a>
+
+            <a href="#profile" class="nav-link">
+                <i data-lucide="user-round"></i>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <!-- Premium -->
+
+        <section class="premium-card">
+
+            <i data-lucide="crown"></i>
+
+            <h3>Go Premium</h3>
+
+            <p>Unlock more VYBEX experiences.</p>
+
+            <a href="#premium" class="premium-button">
+                Explore Premium
+            </a>
+
+        </section>
+
+        <!-- Community -->
+
+        <section class="community-card">
+
+            <i data-lucide="globe"></i>
+
+            <div>
+                <h3>VYBEX Global</h3>
+                <p>A global community beyond boundaries.</p>
+            </div>
+
+        </section>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN APPLICATION
+    ================================== -->
+
+    <main class="main-content" id="home">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <form class="search-bar" id="global-search-form">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="search"
+                    id="global-search"
+                    placeholder="Search VYBEX... (videos, people, topics)"
+                    autocomplete="off"
+                >
+
+                <button type="submit" aria-label="Search">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <div class="header-actions">
+
+                <button class="create-button" id="create-button">
+                    <i data-lucide="video"></i>
+                    <span>Create</span>
+                </button>
+
+                <button class="header-icon" id="notifications-button" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-count" id="notification-count"></span>
+                </button>
+
+                <button class="profile-avatar" id="header-profile-button" aria-label="My profile">
+                    <img
+                        id="header-avatar"
+                        src="assets/default-avatar.png"
+                        alt="Profile"
+                    >
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             DISCOVERY HERO
+        ================================== -->
+
+        <section class="discovery-hero" id="explore">
+
+            <div class="hero-content">
+
+                <span class="hero-label">WELCOME TO VYBEX</span>
+
+                <h2>
+                    Discover Something
+                    <span>Amazing Today!</span>
+                </h2>
+
+                <p>
+                    Videos. Knowledge. People. Entertainment.
+                    Discover experiences beyond imagination.
+                </p>
+
+                <a href="#discovery-categories" class="hero-button">
+                    Explore Now
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <img
+                    src="assets/discovery-hero.jpg"
+                    alt="Discover new entertainment and experiences"
+                >
+
+                <div class="hero-overlay-text">
+                    Discovery Reimagined.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             DISCOVERY CATEGORIES
+        ================================== -->
+
+        <section class="categories-section" id="discovery-categories">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Worlds</h2>
+                    <p>Discover what interests you.</p>
+                </div>
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="#entertainment" class="category-card entertainment">
+                    <i data-lucide="clapperboard"></i>
+                    <span>Entertainment</span>
+                </a>
+
+                <a href="#gaming" class="category-card gaming">
+                    <i data-lucide="gamepad-2"></i>
+                    <span>Gaming</span>
+                </a>
+
+                <a href="#learning" class="category-card learning">
+                    <i data-lucide="book-open"></i>
+                    <span>Learning</span>
+                </a>
+
+                <a href="#music" class="category-card music">
+                    <i data-lucide="music-2"></i>
+                    <span>Music</span>
+                </a>
+
+                <a href="#news" class="category-card news">
+                    <i data-lucide="newspaper"></i>
+                    <span>News & Research</span>
+                </a>
+
+                <a href="#connections" class="category-card connections">
+                    <i data-lucide="users"></i>
+                    <span>Connections</span>
+                </a>
+
+                <a href="#trending" class="category-card trending">
+                    <i data-lucide="star"></i>
+                    <span>Trending</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             DISCOVERY CONTENT AREA
+        ================================== -->
+
+        <section class="discovery-layout">
+
+            <div class="trending-section" id="trending">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Trending on VYBEX</h2>
+                        <p>Discover what is capturing attention.</p>
+                    </div>
+
+                    <a href="#all-discoveries" class="see-all-link">
+                        See all
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <!-- REAL CONTENT WILL LOAD HERE -->
+
+                <div class="trending-grid" id="trending-grid">
+
+                    <div class="content-loading">
+                        <i data-lucide="loader-circle"></i>
+                        <p>Discovering content...</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 RIGHT DISCOVERY SIDEBAR
+            ================================== -->
+
+            <aside class="right-sidebar">
+
+
+                <!-- AI KNOWLEDGE -->
+
+                <section class="widget ai-widget" id="ai-knowledge">
+
+                    <div class="widget-heading">
+                        <i data-lucide="sparkles"></i>
+                        <h3>VYBEX AI Knowledge</h3>
+                    </div>
+
+                    <p>Ask anything. Discover knowledge.</p>
+
+                    <form id="ai-question-form">
+
+                        <input
+                            type="text"
+                            id="ai-question"
+                            placeholder="Type your question..."
+                            required
+                        >
+
+                        <button type="submit" aria-label="Ask AI">
+                            <i data-lucide="send"></i>
+                        </button>
+
+                    </form>
+
+                    <div id="ai-response" aria-live="polite"></div>
+
+                    <div class="ai-suggestions">
+
+                        <button type="button" data-question="Explain human anatomy">
+                            Anatomy
+                        </button>
+
+                        <button type="button" data-question="Explain artificial intelligence">
+                            AI
+                        </button>
+
+                        <button type="button" data-question="What are the latest developments in science?">
+                            Science
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACCESS -->
+
+                <section class="widget quick-access">
+
+                    <div class="widget-heading">
+                        <i data-lucide="zap"></i>
+                        <h3>Quick Access</h3>
+                    </div>
+
+                    <a href="#learning">
+                        <i data-lucide="book-open"></i>
+                        <span>Study Resources</span>
+                    </a>
+
+                    <a href="#live">
+                        <i data-lucide="radio"></i>
+                        <span>Live Experiences</span>
+                    </a>
+
+                    <a href="#creators">
+                        <i data-lucide="star"></i>
+                        <span>Popular Creators</span>
+                    </a>
+
+                    <a href="#news">
+                        <i data-lucide="globe"></i>
+                        <span>Global News</span>
+                    </a>
+
+                </section>
+
+
+                <!-- CONNECTIONS -->
+
+                <section class="widget connections-widget" id="connections">
+
+                    <div class="widget-heading">
+                        <i data-lucide="users"></i>
+                        <h3>Your Connections</h3>
+                    </div>
+
+                    <p>Discover people around the world.</p>
+
+                    <div id="connections-preview">
+
+                        <div class="content-loading">
+                            <p>Loading community...</p>
+                        </div>
+
+                    </div>
+
+                    <a href="#find-people" class="find-people-button">
+                        Find People
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </section>
+
+
+            </aside>
+
+        </section>
+
+
+        <!-- =================================
+             ADDITIONAL DISCOVERY SECTIONS
+        ================================== -->
+
+        <section class="additional-sections" id="all-discoveries">
+
+            <section class="discovery-module" id="entertainment">
+                <h2>Entertainment</h2>
+                <p>Discover videos, creators and entertainment experiences.</p>
+                <div class="module-content" id="entertainment-content"></div>
+            </section>
+
+            <section class="discovery-module" id="gaming">
+                <h2>Gaming</h2>
+                <p>Explore gaming content, communities and experiences.</p>
+                <div class="module-content" id="gaming-content"></div>
+            </section>
+
+            <section class="discovery-module" id="learning">
+                <h2>Learning Hub</h2>
+                <p>Explore educational resources and new knowledge.</p>
+                <div class="module-content" id="learning-content"></div>
+            </section>
+
+            <section class="discovery-module" id="music">
+                <h2>Music</h2>
+                <p>Discover music and new sounds.</p>
+                <div class="module-content" id="music-content"></div>
+            </section>
+
+            <section class="discovery-module" id="news">
+                <h2>News & Research</h2>
+                <p>Discover information, research and global developments.</p>
+                <div class="module-content" id="news-content"></div>
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+
+            <div class="footer-brand">
+                <strong>VYBEX</strong>
+                <p>Discovery Reimagined.</p>
+            </div>
+
+            <p>Feel the Vibe. Share the World.</p>
+
+            <p>© <span id="current-year">2026</span> VYBEX.</p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     APPLICATION NOTIFICATIONS
+================================== -->
+
+<div
+    id="app-toast"
+    class="app-toast"
+    role="status"
+    aria-live="polite"
+></div>
+
+
+</body>
+              </html>
+                          

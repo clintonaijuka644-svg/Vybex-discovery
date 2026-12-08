@@ -1652,3 +1652,168 @@ img {
         grid-template-columns: 1fr;
     }
    }
+
+/* =================================
+   VYBEX CONNECTIONS PAGE
+================================= */
+
+#page-connections {
+    padding: 30px 24px;
+}
+
+.connections-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 28px 0;
+    padding: 30px;
+    min-height: 190px;
+    border: 1px solid rgba(75, 145, 255, 0.2);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 85% 30%, rgba(0, 190, 255, 0.2), transparent 35%),
+        linear-gradient(120deg, #111b39, #10152b);
+}
+
+.connections-welcome h2 {
+    margin: 12px 0;
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.connections-welcome p {
+    color: #aab5d0;
+    max-width: 430px;
+    line-height: 1.6;
+}
+
+.connections-globe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    border: 2px solid rgba(0, 195, 255, 0.5);
+    border-radius: 50%;
+    color: #35caff;
+    font-size: 65px;
+    background: rgba(0, 170, 255, 0.08);
+}
+
+.connections-tabs {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.connection-tab {
+    padding: 13px 20px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #929bb5;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.connection-tab.active {
+    color: #42c8ff;
+    border-bottom-color: #42c8ff;
+}
+
+.connections-section-heading {
+    margin-bottom: 22px;
+}
+
+.connections-section-heading h2,
+.connections-content > h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.connections-section-heading p {
+    color: #929bb5;
+    font-size: 14px;
+}
+
+.connection-people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.connection-empty-state {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px dashed rgba(120, 150, 210, 0.25);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.connection-empty-state > span {
+    display: block;
+    margin-bottom: 14px;
+    color: #39c7ff;
+    font-size: 36px;
+}
+
+.connection-empty-state h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.connection-empty-state p {
+    color: #929bb5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.connections-content[hidden] {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    #page-connections {
+        padding: 22px 16px;
+    }
+
+    .connections-welcome {
+        padding: 22px;
+    }
+
+    .connections-welcome h2 {
+        font-size: 23px;
+    }
+
+    .connections-globe {
+        width: 75px;
+        height: 75px;
+        font-size: 45px;
+    }
+
+    .connection-people-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .connections-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .connections-tabs {
+        gap: 2px;
+    }
+
+    .connection-tab {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+   

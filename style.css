@@ -2268,3 +2268,16 @@ img {
    }
    
    
+/* =================================
+   VYBEX PAGE NAVIGATION SYSTEM
+================================= */
+
+.page-view {
+    display: none;
+    width: 100%;
+}
+
+.page-view.active {
+    display: block;
+}
+   

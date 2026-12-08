@@ -1235,3 +1235,227 @@ img {
         padding: 0 16px;
     }
 }
+
+   /* =========================================
+   VYBEX AI STUDIO
+========================================= */
+
+#page-ai-studio {
+    padding: 35px;
+    min-height: 80vh;
+    color: #ffffff;
+}
+
+.ai-studio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.ai-workspace,
+.ai-tools-panel {
+    padding: 24px;
+    border: 1px solid #202b47;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #151d34, #0d1324);
+}
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.workspace-header > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(53, 200, 255, 0.12);
+    color: #35c8ff;
+    font-size: 25px;
+}
+
+.workspace-header h2,
+.ai-tools-panel > h2 {
+    margin: 0 0 7px;
+    font-size: 19px;
+}
+
+.workspace-header p {
+    margin: 0;
+    color: #929bb5;
+    font-size: 13px;
+}
+
+.ai-workspace label {
+    display: block;
+    margin-bottom: 12px;
+    color: #dce5ff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#ai-idea-input {
+    width: 100%;
+    min-height: 145px;
+    resize: vertical;
+    padding: 17px;
+    border: 1px solid #293654;
+    border-radius: 12px;
+    background: #090f20;
+    color: #ffffff;
+    font: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#ai-idea-input:focus {
+    border-color: #35c8ff;
+}
+
+#ai-idea-input::placeholder {
+    color: #68738e;
+}
+
+.ai-workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.ai-primary-button,
+.ai-secondary-button {
+    padding: 13px 19px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ai-primary-button {
+    border: none;
+    background: linear-gradient(135deg, #087cf5, #35c8ff);
+    color: #ffffff;
+}
+
+.ai-secondary-button {
+    border: 1px solid #293654;
+    background: transparent;
+    color: #dce5ff;
+}
+
+.ai-result-area {
+    margin-top: 25px;
+    min-height: 155px;
+    padding: 25px;
+    border: 1px dashed #34415f;
+    border-radius: 14px;
+    background: rgba(8, 13, 29, 0.65);
+    text-align: center;
+}
+
+.ai-result-area > span,
+.recent-creations-empty > span {
+    color: #35c8ff;
+    font-size: 28px;
+}
+
+.ai-result-area h3 {
+    margin: 12px 0 8px;
+    font-size: 16px;
+}
+
+.ai-result-area p,
+.recent-creations-empty p {
+    color: #929bb5;
+    font-size: 13px;
+}
+
+.ai-tools-panel > h2 {
+    margin-bottom: 22px;
+}
+
+.ai-tool-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #202b47;
+    border-radius: 12px;
+    background: #10182b;
+    transition: 0.2s ease;
+}
+
+.ai-tool-card:hover {
+    border-color: #35c8ff;
+    transform: translateX(3px);
+}
+
+.ai-tool-card > span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: rgba(53, 200, 255, 0.12);
+    color: #35c8ff;
+    font-size: 21px;
+}
+
+.ai-tool-card h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.ai-tool-card p {
+    margin: 0;
+    color: #929bb5;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.recent-creations {
+    margin-top: 30px;
+}
+
+.recent-creations > h2 {
+    margin-bottom: 17px;
+    font-size: 20px;
+}
+
+.recent-creations-empty {
+    padding: 30px;
+    border: 1px dashed #293654;
+    border-radius: 15px;
+    background: #0d1426;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .ai-studio-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    #page-ai-studio {
+        padding: 22px 16px;
+    }
+
+    .ai-workspace,
+    .ai-tools-panel {
+        padding: 17px;
+    }
+
+    .ai-workspace-actions button {
+        flex: 1;
+    }
+}

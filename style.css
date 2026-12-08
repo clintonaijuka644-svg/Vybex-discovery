@@ -1048,12 +1048,14 @@ img {
 }
 
 
+
 /* =====================================================
-   22. TABLET RESPONSIVENESS
+   22. RESPONSIVE LAYOUTS
+   Desktop remains unchanged above 1100px
 ===================================================== */
 
+/* Laptops and medium screens */
 @media (max-width: 1100px) {
-
     :root {
         --sidebar-width: 210px;
     }
@@ -1063,8 +1065,14 @@ img {
     }
 
     .discovery-layout {
-        grid-template-columns: minmax(0, 1fr) 245px;
-        gap: 16px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .right-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
     }
 
     .category-grid {
@@ -1074,39 +1082,22 @@ img {
     .hero-content {
         width: 65%;
     }
-
 }
 
-
-/* =====================================================
-   23. SMALL TABLETS
-===================================================== */
-
+/* Tablets */
 @media (max-width: 850px) {
+    .app-container {
+        display: block;
+        width: 100%;
+    }
 
     .sidebar {
-        width: 72px;
-        min-width: 72px;
-        padding: 22px 10px;
-        align-items: center;
-    }
-
-    .brand {
-        padding: 0;
-    }
-
-    .brand-logo {
-        width: 42px;
-        height: 42px;
-    }
-
-    .brand h1,
-    .brand p,
-    .nav-link span,
-    .premium-card,
-    .community-card {
-        display: none;
-    }
-
-    .main-navigation {
-     
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        position: relative;
+        top: auto;
+        padding: 14px 18px 10px;
+        display: flex;
+        flex-direction: 

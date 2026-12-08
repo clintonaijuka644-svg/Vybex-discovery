@@ -1817,3 +1817,151 @@ img {
     }
 }
    
+/* =================================
+   VYBEX MESSAGES PAGE
+================================= */
+
+#page-messages {
+    padding: 30px 24px;
+}
+
+.messages-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.7fr);
+    gap: 20px;
+    min-height: 480px;
+    margin-top: 28px;
+}
+
+.messages-sidebar,
+.messages-chat-area {
+    border: 1px solid rgba(120, 150, 210, 0.17);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    overflow: hidden;
+}
+
+.messages-sidebar {
+    padding: 20px;
+}
+
+.messages-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.messages-sidebar-header h2 {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.messages-sidebar-header button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: #087bdc;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#message-search {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(120, 150, 210, 0.2);
+    border-radius: 10px;
+    outline: none;
+    background: #10182c;
+    color: #ffffff;
+}
+
+#message-search::placeholder {
+    color: #8490aa;
+}
+
+.messages-empty {
+    padding: 40px 10px;
+    text-align: center;
+}
+
+.messages-empty span {
+    display: block;
+    margin-bottom: 12px;
+    color: #39c7ff;
+    font-size: 34px;
+}
+
+.messages-empty h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.messages-empty p {
+    color: #929bb5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.messages-chat-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.messages-chat-empty {
+    max-width: 360px;
+    text-align: center;
+}
+
+.messages-chat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 22px;
+    border: 1px solid rgba(45, 190, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(0, 170, 255, 0.08);
+    color: #39c7ff;
+    font-size: 38px;
+}
+
+.messages-chat-empty h2 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.messages-chat-empty p {
+    color: #929bb5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    #page-messages {
+        padding: 22px 16px;
+    }
+
+    .messages-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .messages-sidebar {
+        min-height: 260px;
+    }
+
+    .messages-chat-area {
+        min-height: 300px;
+    }
+}
+   
+   

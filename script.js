@@ -461,6 +461,22 @@ if (profileCoverButton && profileCoverInput && profileCover) {
 
 /* END VYBEX COVER PHOTO UPLOAD */
    
+/* RESTORE SAVED COVER PHOTO */
+
+try {
+    const savedCover = localStorage.getItem("vybexCoverPhoto");
+
+    if (savedCover && profileCover) {
+        profileCover.style.backgroundImage = `url("${savedCover}")`;
+        profileCover.style.backgroundSize = "cover";
+        profileCover.style.backgroundPosition = "center";
+    }
+} catch (error) {
+    console.log("Saved cover photo unavailable.");
+}
+
+/* END RESTORE SAVED COVER PHOTO */
+   
 /* END VYBEX PROFILE PHOTO */
    
 /* RESTORE SAVED PROFILE PHOTO */

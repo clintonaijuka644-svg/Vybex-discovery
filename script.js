@@ -259,11 +259,15 @@ const profileInterests = document.getElementById("profile-interests");
    
 const PROFILE_STORAGE_KEY = "vybexUserProfile";
 
+
 const defaultProfile = {
     name: "Your Name",
     username: "yourusername",
-    bio: "Welcome to your VYBEX profile."
+    bio: "Welcome to your VYBEX profile.",
+    location: "",
+    interests: ""
 };
+
 
 let currentProfile = { ...defaultProfile };
 

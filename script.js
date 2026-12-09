@@ -562,6 +562,11 @@ function updateAuthMessage(message) {
 
 function updateAuthInterface(session) {
     const signedIn = !!session;
+    const profilePage = document.getElementById("page-profile");
+
+if (profilePage) {
+    profilePage.classList.toggle("is-authenticated", signedIn);
+}
 
     if (authSubmit) authSubmit.hidden = signedIn;
     if (authToggle) authToggle.hidden = signedIn;

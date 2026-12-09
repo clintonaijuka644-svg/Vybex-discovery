@@ -2691,4 +2691,105 @@ img {
         height: 68px;
     }
 }
-let's
+
+/* =========================================
+   VYBEX TRENDING MUSIC
+========================================= */
+
+.music-trending-section {
+    margin-top: 35px;
+}
+
+.music-trending-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.music-trending-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 190px;
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    background: #141b30;
+    transition: .25s ease;
+}
+
+.music-trending-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(184,138,255,.4);
+}
+
+.trending-card-one {
+    background: linear-gradient(145deg, #42213e, #19182e);
+}
+
+.trending-card-two {
+    background: linear-gradient(145deg, #193c57, #151b34);
+}
+
+.trending-card-three {
+    background: linear-gradient(145deg, #49301f, #201a32);
+}
+
+.trending-number {
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    color: rgba(255,255,255,.25);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.trending-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.12);
+    font-size: 22px;
+}
+
+.music-trending-card h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.music-trending-card p {
+    color: #b0b8cd;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.trending-status {
+    margin-top: auto;
+    padding-top: 15px;
+    color: #c5a6ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 850px) {
+    .music-trending-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .music-trending-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-trending-card {
+        min-height: 165px;
+    }
+}
+

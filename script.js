@@ -340,6 +340,10 @@ editInterests.value = currentProfile.interests || "";
             .toLowerCase();
 
         const bio = editBio.value.trim();
+       
+const location = editLocation.value.trim();
+const interests = editInterests.value.trim();
+       
 
         if (!name || !username) {
             alert("Please enter your name and username.");

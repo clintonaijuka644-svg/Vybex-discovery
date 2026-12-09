@@ -355,11 +355,15 @@ const interests = editInterests.value.trim();
             return;
         }
 
-        currentProfile = {
-            name,
-            username,
-            bio
-        };
+        
+currentProfile = {
+    name,
+    username,
+    bio,
+    location,
+    interests
+};
+
 
         displayProfile(currentProfile);
 

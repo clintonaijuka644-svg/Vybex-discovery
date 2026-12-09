@@ -2913,4 +2913,125 @@ img {
         padding: 24px 16px;
     }
 }
+/* VYBEX MUSIC PLAYER */
+.music-player-section {
+    margin-top: 35px;
+}
 
+.vybex-music-player {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 19px;
+    background: linear-gradient(135deg,#1b2340,#101629);
+}
+
+.player-artwork {
+    display: grid;
+    place-items: center;
+    min-height: 170px;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#7139a9,#176d9b,#d15c9d);
+    color: white;
+    font-size: 65px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.player-track-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-track-info h3 {
+    margin: 8px 0 5px;
+    font-size: 17px;
+}
+
+.player-track-info p {
+    color: #a5aec5;
+    font-size: 12px;
+}
+
+.player-audio-status {
+    color: #c5a6ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.player-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    color: #a5aec5;
+    font-size: 10px;
+}
+
+#player-progress {
+    flex: 1;
+    min-width: 0;
+    accent-color: #a77aff;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 17px;
+}
+
+.player-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    background: #202943;
+    color: #a5aec5;
+    font-size: 13px;
+}
+
+.player-controls .player-play-button {
+    width: 49px;
+    height: 49px;
+    background: linear-gradient(135deg,#7139a9,#563fc2);
+    color: white;
+    font-size: 18px;
+}
+
+.player-controls button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.player-notice {
+    margin-top: 16px;
+    color: #8994ad;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .vybex-music-player {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .player-artwork {
+        min-height: 155px;
+    }
+
+    .player-track-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

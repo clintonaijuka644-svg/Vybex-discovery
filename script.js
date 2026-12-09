@@ -616,9 +616,13 @@ if (authForm) {
                 });
             } else {
                 result = await vybexSupabase.auth.signUp({
-                    email,
-                    password
-                });
+    email,
+    password,
+    options: {
+        emailRedirectTo:
+            "https://clintonaijuka644-svg.github.io/Vybex-discovery/"
+    }
+});
             }
 
             if (result.error) throw result.error;

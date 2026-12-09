@@ -2095,6 +2095,29 @@ img {
         linear-gradient(120deg, #101a39, #17102e);
 }
 
+#profile-cover {
+    position: relative;
+    overflow: hidden;
+}
+
+#profile-cover-button {
+    position: absolute;
+    right: 18px;
+    bottom: 15px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    background: rgba(5,12,30,0.8);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#profile-cover-button:hover {
+    background: #087bdc;
+}
+
 .profile-cover-content span {
     color: #62d7ff;
     font-size: 12px;

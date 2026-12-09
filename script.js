@@ -644,6 +644,9 @@ function updateAuthInterface(session) {
     if (authEmail) authEmail.disabled = signedIn;
     if (authPassword) authPassword.disabled = signedIn;
     if (authSignout) authSignout.hidden = !signedIn;
+    if (profilePanelSignout) {
+    profilePanelSignout.hidden = !signedIn;
+    }
 
     updateAuthMessage(
         signedIn
@@ -740,6 +743,18 @@ if (authForm) {
 
         updateAuthInterface(data.session);
     });
+    profilePanelSignout.addEventListener("click", async () => {
+
+    const { error } = await vybexSupabase.auth.signOut();
+
+    if (error) {
+        updateAuthMessage("Sign out failed: " + error.message);
+        return;
+    }
+
+    updateAuthInterface(null);
+
+});
 
 }
 

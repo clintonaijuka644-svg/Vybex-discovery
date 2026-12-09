@@ -342,56 +342,94 @@ editInterests.value = currentProfile.interests || "";
         profileEditPanel.hidden = true;
     });
 
-    profileEditForm.addEventListener("submit", event => {
+    profileEditForm.addEventListener("submit", async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        const name = editName.value.trim();
-        const username = editUsername.value
-            .trim()
-            .replace(/^@+/, "")
-            .toLowerCase();
+    const name = editName.value.trim();
+    const username = editUsername.value
+        .trim()
+        .replace(/^@+/, "")
+        .toLowerCase();
 
-        const bio = editBio.value.trim();
-       
-const location = editLocation.value.trim();
-const interests = editInterests.value.trim();
-       
+    const bio = editBio.value.trim();
+    const location = editLocation.value.trim();
+    const interests = editInterests.value.trim();
 
-        if (!name || !username) {
-            alert("Please enter your name and username.");
-            return;
-        }
+    if (!name || !username) {
+        alert("Please enter your name and username.");
+        return;
+    }
 
-        if (!/^[a-z0-9_.]+$/.test(username)) {
-            alert("Username can only contain letters, numbers, dots and underscores.");
-            return;
-        }
+    if (!/^[a-z0-9_.]+$/.test(username)) {
+        alert("Username can only contain letters, numbers, dots and underscores.");
+        return;
+    }
 
-        
-currentProfile = {
-    name,
-    username,
-    bio,
-    location,
-    interests
-};
+    const { data: userData, error: userError } =
+        await vybexSupabase.auth.getUser();
 
+    if (userError || !userData.user) {
+        alert("Please sign in before saving your profile.");
+        return;
+    }
+
+    const saveButton = profileEditForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+
+        const { error } = await vybexSupabase
+            .from("vybex_profiles")
+            .upsert({
+                id: userData.user.id,
+                display_name: name,
+                username: username,
+                bio: bio,
+                location: location,
+                interests: interests,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "id"
+            });
+
+        if (error) throw error;
+
+        currentProfile = {
+            name,
+            username,
+            bio,
+            location,
+            interests
+        };
 
         displayProfile(currentProfile);
 
-        try {
-            localStorage.setItem(
-                PROFILE_STORAGE_KEY,
-                JSON.stringify(currentProfile)
-            );
-        } catch (error) {
-            alert("Your profile updated, but could not be saved on this device.");
-        }
+        localStorage.setItem(
+            PROFILE_STORAGE_KEY,
+            JSON.stringify(currentProfile)
+        );
 
         profileEditPanel.hidden = true;
 
-    });
+        alert("Your VYBEX profile has been saved!");
+
+    } catch (error) {
+
+        alert("Profile could not be saved: " + error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
+
+    }
+
+});
 
 }
 

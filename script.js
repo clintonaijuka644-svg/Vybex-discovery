@@ -647,6 +647,9 @@ function updateAuthInterface(session) {
     if (profilePanelSignout) {
     profilePanelSignout.hidden = !signedIn;
     }
+    if (profilePanelSignout) {
+    profilePanelSignout.hidden = !signedIn;
+    }
 
     updateAuthMessage(
         signedIn

@@ -590,6 +590,9 @@ const authPassword = document.getElementById("vybex-auth-password");
 const authSubmit = document.getElementById("vybex-auth-submit");
 const authToggle = document.getElementById("vybex-auth-toggle");
 const authSignout = document.getElementById("vybex-signout");
+    const profilePanelSignout = document.getElementById(
+    "profile-panel-signout"
+);
 const authStatus = document.getElementById("vybex-auth-status");
 
 let isSignInMode = false;

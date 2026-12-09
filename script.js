@@ -128,8 +128,8 @@ if (exploreForm && exploreInput && exploreStatus) {
     });
 
 }
-   
-/* VYBEX MUSIC GENRE SELECTION */
+
+/* VYBEX MUSIC GENRE FILTER */
 
 const musicGenreButtons = document.querySelectorAll(
     ".music-genre-btn"
@@ -139,34 +139,63 @@ const musicGenreStatus = document.getElementById(
     "music-genre-status"
 );
 
+const musicCatalogueCards = document.querySelectorAll(
+    ".music-catalogue-card"
+);
+
 if (musicGenreButtons.length && musicGenreStatus) {
+
+    function filterMusicByGenre(genre) {
+
+        let visibleTracks = 0;
+
+        musicCatalogueCards.forEach(card => {
+
+            const matches =
+                genre === "all" || card.dataset.genre === genre;
+
+            card.hidden = !matches;
+
+            if (matches) visibleTracks++;
+
+        });
+
+        if (genre === "all") {
+            musicGenreStatus.textContent =
+                visibleTracks + " demo tracks in the music catalogue.";
+        } else if (visibleTracks > 0) {
+            const selectedButton = Array.from(musicGenreButtons)
+                .find(button => button.dataset.genre === genre);
+
+            musicGenreStatus.textContent =
+                visibleTracks + " demo track(s) in " +
+                selectedButton.textContent.trim() + ".";
+        } else {
+            musicGenreStatus.textContent =
+                "No tracks in this genre yet. More music is coming soon.";
+        }
+    }
 
     musicGenreButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const selectedGenre = button.dataset.genre;
+            const genre = button.dataset.genre;
 
             musicGenreButtons.forEach(item => {
                 item.classList.toggle("active", item === button);
             });
 
-            if (selectedGenre === "all") {
-                musicGenreStatus.textContent =
-                    "Showing all music. The VYBEX music catalogue is coming soon.";
-            } else {
-                const genreName = button.textContent.trim();
-
-                musicGenreStatus.textContent =
-                    "You're exploring " + genreName +
-                    ". Music in this genre will appear here as the catalogue grows.";
-            }
+            filterMusicByGenre(genre);
 
         });
 
     });
 
+    filterMusicByGenre("all");
+
 }
+
    
 
 });

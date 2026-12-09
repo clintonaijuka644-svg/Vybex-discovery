@@ -197,5 +197,41 @@ if (musicGenreButtons.length && musicGenreStatus) {
 }
 
    
+/* VYBEX MUSIC TRACK SELECTION */
+
+const playerTrackTitle = document.getElementById("player-track-title");
+const playerArtistName = document.getElementById("player-artist-name");
+const playerArtwork = document.querySelector(".player-artwork");
+const playerAudioStatus = document.querySelector(".player-audio-status");
+
+musicCatalogueCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const title = card.dataset.trackTitle;
+        const artist = card.dataset.trackArtist;
+        const artwork = card.querySelector(".music-track-art");
+
+        if (playerTrackTitle) {
+            playerTrackTitle.textContent = title;
+        }
+
+        if (playerArtistName) {
+            playerArtistName.textContent = artist;
+        }
+
+        if (playerArtwork && artwork) {
+            playerArtwork.innerHTML = "";
+            playerArtwork.appendChild(artwork.cloneNode(true));
+        }
+
+        if (playerAudioStatus) {
+            playerAudioStatus.textContent = "AUDIO COMING SOON";
+        }
+
+    });
+
+});
+   
 
 });

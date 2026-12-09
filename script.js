@@ -413,6 +413,30 @@ if (profilePhotoButton && profilePhotoInput && profileAvatar) {
 
 /* END VYBEX PROFILE PHOTO */
    
+/* RESTORE SAVED PROFILE PHOTO */
+
+try {
+    const savedPhoto = localStorage.getItem("vybexProfilePhoto");
+
+    if (savedPhoto && profileAvatar) {
+        profileAvatar.innerHTML = "";
+
+        const image = document.createElement("img");
+        image.src = savedPhoto;
+        image.alt = "Profile photo";
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "50%";
+
+        profileAvatar.appendChild(image);
+    }
+} catch (error) {
+    console.log("Saved profile photo unavailable.");
+}
+
+/* END RESTORE SAVED PROFILE PHOTO */
+   
 /* END PROFILE EDITOR */
 
 });

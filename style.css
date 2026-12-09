@@ -2283,3 +2283,18 @@ img {
 .page-view.active {
     display: block !important;
 }
+
+/* EXPLORE SEARCH STATUS */
+
+.explore-search-status {
+    min-height: 22px;
+    margin-top: -22px;
+    margin-bottom: 20px;
+    color: #35c8ff;
+    font-size: 12px;
+}
+
+.explore-card[hidden] {
+    display: none !important;
+}
+

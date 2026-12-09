@@ -1301,6 +1301,45 @@
 </div>
 
     <div class="profile-stats">
+            <div class="profile-edit-panel" id="profile-edit-panel" hidden>
+
+        <h2>Edit Your Profile</h2>
+        <p>Update how people see you on VYBEX.</p>
+
+        <form id="profile-edit-form">
+
+            <label for="edit-profile-name">Display Name</label>
+            <input
+                type="text"
+                id="edit-profile-name"
+                maxlength="40"
+                required
+            >
+
+            <label for="edit-profile-username">Username</label>
+            <input
+                type="text"
+                id="edit-profile-username"
+                maxlength="24"
+                required
+            >
+
+            <label for="edit-profile-bio">About You</label>
+            <textarea
+                id="edit-profile-bio"
+                maxlength="160"
+                rows="3"
+                placeholder="Tell people a little about yourself..."
+            ></textarea>
+
+            <div class="profile-form-actions">
+                <button type="submit">Save Changes</button>
+                <button type="button" id="profile-cancel-button">Cancel</button>
+            </div>
+
+        </form>
+
+            </div>
 
         <div class="profile-stat">
             <strong>0</strong>

@@ -232,6 +232,130 @@ musicCatalogueCards.forEach(card => {
     });
 
 });
-   
+   /* =================================
+   VYBEX PROFILE EDITOR
+================================= */
+
+const profileEditButton = document.getElementById("profile-edit-button");
+const profileEditPanel = document.getElementById("profile-edit-panel");
+const profileEditForm = document.getElementById("profile-edit-form");
+const profileCancelButton = document.getElementById("profile-cancel-button");
+
+const profileName = document.getElementById("profile-display-name");
+const profileUsername = document.getElementById("profile-username");
+const profileBio = document.getElementById("profile-bio");
+const profileAvatarLetter = document.getElementById("profile-avatar-letter");
+const aboutText = document.querySelector("#page-profile .profile-about p");
+
+const editName = document.getElementById("edit-profile-name");
+const editUsername = document.getElementById("edit-profile-username");
+const editBio = document.getElementById("edit-profile-bio");
+
+const PROFILE_STORAGE_KEY = "vybexUserProfile";
+
+const defaultProfile = {
+    name: "Your Name",
+    username: "yourusername",
+    bio: "Welcome to your VYBEX profile."
+};
+
+let currentProfile = { ...defaultProfile };
+
+try {
+    const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+
+    if (savedProfile) {
+        currentProfile = {
+            ...defaultProfile,
+            ...JSON.parse(savedProfile)
+        };
+    }
+} catch (error) {
+    console.log("Profile storage unavailable.");
+}
+
+function displayProfile(profile) {
+
+    profileName.textContent = profile.name;
+    profileUsername.textContent = "@" + profile.username;
+    profileBio.textContent = profile.bio || "No introduction added yet.";
+
+    profileAvatarLetter.textContent =
+        profile.name.charAt(0).toUpperCase() || "V";
+
+    if (aboutText) {
+        aboutText.textContent = profile.bio || "No introduction added yet.";
+    }
+}
+
+displayProfile(currentProfile);
+
+if (profileEditButton && profileEditPanel && profileEditForm) {
+
+    profileEditButton.addEventListener("click", () => {
+
+        editName.value = currentProfile.name;
+        editUsername.value = currentProfile.username;
+        editBio.value = currentProfile.bio;
+
+        profileEditPanel.hidden = false;
+
+        profileEditPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+    profileCancelButton.addEventListener("click", () => {
+        profileEditPanel.hidden = true;
+    });
+
+    profileEditForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const name = editName.value.trim();
+        const username = editUsername.value
+            .trim()
+            .replace(/^@+/, "")
+            .toLowerCase();
+
+        const bio = editBio.value.trim();
+
+        if (!name || !username) {
+            alert("Please enter your name and username.");
+            return;
+        }
+
+        if (!/^[a-z0-9_.]+$/.test(username)) {
+            alert("Username can only contain letters, numbers, dots and underscores.");
+            return;
+        }
+
+        currentProfile = {
+            name,
+            username,
+            bio
+        };
+
+        displayProfile(currentProfile);
+
+        try {
+            localStorage.setItem(
+                PROFILE_STORAGE_KEY,
+                JSON.stringify(currentProfile)
+            );
+        } catch (error) {
+            alert("Your profile updated, but could not be saved on this device.");
+        }
+
+        profileEditPanel.hidden = true;
+
+    });
+
+}
+
+/* END PROFILE EDITOR */
 
 });

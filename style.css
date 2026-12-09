@@ -3177,3 +3177,134 @@ img {
         flex-direction: column;
     }
 }
+/* =================================
+   VYBEX PREMIUM PAGE
+================================== */
+
+.premium-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px;
+    margin: 24px 0;
+    overflow: hidden;
+    border: 1px solid rgba(130, 100, 255, 0.3);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(145, 75, 255, 0.28), transparent 35%),
+        linear-gradient(120deg, #10152d, #17102e);
+}
+
+.premium-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.premium-label {
+    color: #c4a5ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.premium-hero h2 {
+    margin: 16px 0;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+}
+
+.premium-hero h2 span {
+    color: #a78bfa;
+}
+
+.premium-hero p {
+    color: #b8bdd1;
+    line-height: 1.7;
+}
+
+.premium-status {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 30px;
+    color: #d6c6ff;
+    background: rgba(124, 58, 237, 0.13);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.premium-crown {
+    color: #a78bfa;
+    font-size: clamp(65px, 12vw, 120px);
+    opacity: 0.85;
+}
+
+.premium-benefits {
+    margin-top: 32px;
+}
+
+.premium-benefits > h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.premium-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.premium-benefit-card {
+    padding: 20px;
+    border: 1px solid rgba(140, 150, 190, 0.15);
+    border-radius: 16px;
+    background: #101426;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.premium-benefit-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.5);
+}
+
+.premium-benefit-card > span {
+    color: #a78bfa;
+    font-size: 25px;
+}
+
+.premium-benefit-card h3 {
+    margin: 13px 0 8px;
+    font-size: 15px;
+}
+
+.premium-benefit-card p {
+    margin: 0;
+    color: #aeb5ca;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .premium-hero {
+        padding: 23px;
+    }
+
+    .premium-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .premium-benefit-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .premium-benefit-grid {
+        grid-template-columns: 1fr;
+    }
+}

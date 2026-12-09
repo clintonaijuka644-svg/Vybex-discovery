@@ -1,4 +1,17 @@
+/* VYBEX DISCOVERY SUPABASE CONNECTION */
 
+const VYBEX_SUPABASE_URL =
+    "https://qmhhiggazbfekxspcogt.supabase.co";
+
+const VYBEX_SUPABASE_KEY =
+    "sb_publishable_1fyQLrapatb2aoIUAbgNyw_SdNr3Bl2";
+
+const vybexSupabase = window.supabase.createClient(
+    VYBEX_SUPABASE_URL,
+    VYBEX_SUPABASE_KEY
+);
+
+/* END SUPABASE CONNECTION */
 /* =================================
    VYBEX PAGE NAVIGATION SYSTEM
 ================================= */

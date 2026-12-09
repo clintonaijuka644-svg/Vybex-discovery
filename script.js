@@ -311,6 +311,10 @@ if (profileEditButton && profileEditPanel && profileEditForm) {
         editName.value = currentProfile.name;
         editUsername.value = currentProfile.username;
         editBio.value = currentProfile.bio;
+       
+editLocation.value = currentProfile.location || "";
+editInterests.value = currentProfile.interests || "";
+       
 
         profileEditPanel.hidden = false;
 

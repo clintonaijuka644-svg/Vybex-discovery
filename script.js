@@ -251,6 +251,12 @@ const editName = document.getElementById("edit-profile-name");
 const editUsername = document.getElementById("edit-profile-username");
 const editBio = document.getElementById("edit-profile-bio");
 
+const editLocation = document.getElementById("edit-profile-location");
+const editInterests = document.getElementById("edit-profile-interests");
+
+const profileLocation = document.getElementById("profile-location");
+const profileInterests = document.getElementById("profile-interests");
+   
 const PROFILE_STORAGE_KEY = "vybexUserProfile";
 
 const defaultProfile = {

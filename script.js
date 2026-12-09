@@ -128,5 +128,45 @@ if (exploreForm && exploreInput && exploreStatus) {
     });
 
 }
+   
+/* VYBEX MUSIC GENRE SELECTION */
+
+const musicGenreButtons = document.querySelectorAll(
+    ".music-genre-btn"
+);
+
+const musicGenreStatus = document.getElementById(
+    "music-genre-status"
+);
+
+if (musicGenreButtons.length && musicGenreStatus) {
+
+    musicGenreButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const selectedGenre = button.dataset.genre;
+
+            musicGenreButtons.forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            if (selectedGenre === "all") {
+                musicGenreStatus.textContent =
+                    "Showing all music. The VYBEX music catalogue is coming soon.";
+            } else {
+                const genreName = button.textContent.trim();
+
+                musicGenreStatus.textContent =
+                    "You're exploring " + genreName +
+                    ". Music in this genre will appear here as the catalogue grows.";
+            }
+
+        });
+
+    });
+
+}
+   
 
 });

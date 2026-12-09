@@ -471,14 +471,27 @@
         <p>Discover ideas, experiences and discoveries from around the world.</p>
     </div>
 
-    <div class="explore-search">
-        <input
-            type="search"
-            id="explore-search-input"
-            placeholder="What would you like to discover?"
-        >
-        <button type="button">Search</button>
-    </div>
+<form class="explore-search" id="explore-search-form">
+
+    <input
+        type="search"
+        id="explore-search-input"
+        placeholder="What would you like to discover?"
+        autocomplete="off"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<div
+    id="explore-search-status"
+    class="explore-search-status"
+    aria-live="polite"
+></div>
+
 
     <div class="explore-categories">
 

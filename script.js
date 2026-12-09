@@ -356,6 +356,63 @@ if (profileEditButton && profileEditPanel && profileEditForm) {
 
 }
 
+/* VYBEX PROFILE PHOTO */
+
+const profilePhotoButton = document.getElementById("profile-photo-button");
+const profilePhotoInput = document.getElementById("profile-photo-input");
+const profileAvatar = document.getElementById("profile-avatar");
+
+if (profilePhotoButton && profilePhotoInput && profileAvatar) {
+
+    profilePhotoButton.addEventListener("click", () => {
+        profilePhotoInput.click();
+    });
+
+    profilePhotoInput.addEventListener("change", () => {
+
+        const file = profilePhotoInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = event => {
+
+            profileAvatar.innerHTML = "";
+
+            const image = document.createElement("img");
+            image.src = event.target.result;
+            image.alt = "Profile photo";
+
+            image.style.width = "100%";
+            image.style.height = "100%";
+            image.style.objectFit = "cover";
+            image.style.borderRadius = "50%";
+
+            profileAvatar.appendChild(image);
+
+            try {
+                localStorage.setItem(
+                    "vybexProfilePhoto",
+                    event.target.result
+                );
+            } catch (error) {
+                alert("Photo is too large to save on this device. Try a smaller image.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+}
+
+/* END VYBEX PROFILE PHOTO */
+   
 /* END PROFILE EDITOR */
 
 });

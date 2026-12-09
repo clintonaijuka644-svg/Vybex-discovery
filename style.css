@@ -2236,6 +2236,27 @@ img {
     background: rgba(255, 255, 255, 0.02);
 }
 
+.profile-extra-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.profile-extra-details p {
+    padding: 9px 13px;
+    border: 1px solid rgba(65, 190, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(15, 25, 50, 0.65);
+    color: #b9c7df;
+    font-size: 12px;
+}
+
+.profile-extra-details strong {
+    color: #5acfff;
+}
+
+
 .profile-about h2,
 .profile-content h2 {
     color: #ffffff;

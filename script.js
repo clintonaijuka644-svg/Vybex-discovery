@@ -77,9 +77,56 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Open the correct page when the website loads
-    const initialPage = location.hash.substring(1);
+    
+const initialPage = location.hash.substring(1);
 
-    showPage(initialPage || "home");
+showPage(initialPage || "home");
 
-});
+/* EXPLORE CATEGORY SEARCH */
+
+const exploreForm = document.getElementById("explore-search-form");
+const exploreInput = document.getElementById("explore-search-input");
+const exploreStatus = document.getElementById("explore-search-status");
+
+if (exploreForm && exploreInput && exploreStatus) {
+
+    const exploreCards = document.querySelectorAll(
+        "#page-explore .explore-card"
+    );
+
+    function filterExploreCategories() {
+
+        const query = exploreInput.value.trim().toLowerCase();
+        let matches = 0;
+
+        exploreCards.forEach(card => {
+
+            const content = card.textContent.toLowerCase();
+            const isMatch = content.includes(query);
+
+            card.hidden = !isMatch;
+
+            if (isMatch) matches++;
+
+        });
+
+        if (!query) {
+            exploreStatus.textContent = "";
+        } else if (matches === 0) {
+            exploreStatus.textContent = "No matching categories found.";
+        } else {
+            exploreStatus.textContent =
+                matches + " matching categories found.";
+        }
+    }
+
+    exploreInput.addEventListener("input", filterExploreCategories);
+
+    exploreForm.addEventListener("submit", event => {
+        event.preventDefault();
+        filterExploreCategories();
+    });
+
+}
+
 

@@ -2267,17 +2267,16 @@ img {
     }
    }
    
-   
-/* =================================
-   VYBEX PAGE NAVIGATION SYSTEM
-================================= */
+/* VYBEX PAGE VISIBILITY CONTROL */
 
 .page-view {
-    display: none;
     width: 100%;
 }
 
-.page-view.active {
-    display: block;
+.page-view:not(.active) {
+    display: none !important;
 }
-   
+
+.page-view.active {
+    display: block !important;
+}

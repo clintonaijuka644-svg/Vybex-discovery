@@ -1100,8 +1100,11 @@ img {
         top: auto;
         padding: 14px 18px 10px;
         display: flex;
-        flex-direction: 
+        flex-direction: column;
     }
+
+}
+
    /* =========================================
    VYBEX EXPLORE PAGE
 ========================================= */

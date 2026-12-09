@@ -289,6 +289,10 @@ function displayProfile(profile) {
     profileName.textContent = profile.name;
     profileUsername.textContent = "@" + profile.username;
     profileBio.textContent = profile.bio || "No introduction added yet.";
+   
+profileLocation.textContent = profile.location || "Not added";
+profileInterests.textContent = profile.interests || "Not added";
+   
 
     profileAvatarLetter.textContent =
         profile.name.charAt(0).toUpperCase() || "V";

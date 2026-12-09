@@ -628,12 +628,13 @@ async function loadVybexProfile(userId) {
 
         }
 function updateAuthInterface(session) {
+
     const signedIn = !!session;
     const profilePage = document.getElementById("page-profile");
 
-if (profilePage) {
-    profilePage.classList.toggle("is-authenticated", signedIn);
-}
+    if (profilePage) {
+        profilePage.classList.toggle("is-authenticated", signedIn);
+    }
 
     if (authSubmit) authSubmit.hidden = signedIn;
     if (authToggle) authToggle.hidden = signedIn;
@@ -642,13 +643,14 @@ if (profilePage) {
     if (authSignout) authSignout.hidden = !signedIn;
 
     updateAuthMessage(
-        if (signedIn) {
-    loadVybexProfile(session.user.id);
-    }
         signedIn
             ? "Signed in successfully: " + session.user.email
             : "You are currently signed out."
     );
+
+    if (signedIn) {
+        loadVybexProfile(session.user.id);
+    }
 }
 
 if (authForm) {

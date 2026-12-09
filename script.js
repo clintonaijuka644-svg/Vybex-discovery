@@ -543,5 +543,123 @@ try {
 /* END RESTORE SAVED PROFILE PHOTO */
    
 /* END PROFILE EDITOR */
+    
+/* VYBEX SUPABASE AUTHENTICATION */
+
+const authForm = document.getElementById("vybex-auth-form");
+const authEmail = document.getElementById("vybex-auth-email");
+const authPassword = document.getElementById("vybex-auth-password");
+const authSubmit = document.getElementById("vybex-auth-submit");
+const authToggle = document.getElementById("vybex-auth-toggle");
+const authSignout = document.getElementById("vybex-signout");
+const authStatus = document.getElementById("vybex-auth-status");
+
+let isSignInMode = false;
+
+function updateAuthMessage(message) {
+    if (authStatus) authStatus.textContent = message;
+}
+
+function updateAuthInterface(session) {
+    const signedIn = !!session;
+
+    if (authSubmit) authSubmit.hidden = signedIn;
+    if (authToggle) authToggle.hidden = signedIn;
+    if (authEmail) authEmail.disabled = signedIn;
+    if (authPassword) authPassword.disabled = signedIn;
+    if (authSignout) authSignout.hidden = !signedIn;
+
+    updateAuthMessage(
+        signedIn
+            ? "Signed in successfully: " + session.user.email
+            : "You are currently signed out."
+    );
+}
+
+if (authForm) {
+
+    authToggle.addEventListener("click", () => {
+        isSignInMode = !isSignInMode;
+
+        authSubmit.textContent = isSignInMode
+            ? "Sign In"
+            : "Create Account";
+
+        authToggle.textContent = isSignInMode
+            ? "New to VYBEX? Create an account"
+            : "Already have an account? Sign in";
+
+        updateAuthMessage("");
+    });
+
+    authForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        authSubmit.disabled = true;
+        updateAuthMessage("Please wait...");
+
+        try {
+            let result;
+
+            if (isSignInMode) {
+                result = await vybexSupabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+            } else {
+                result = await vybexSupabase.auth.signUp({
+                    email,
+                    password
+                });
+            }
+
+            if (result.error) throw result.error;
+
+            if (isSignInMode) {
+                updateAuthInterface(result.data.session);
+            } else if (result.data.session) {
+                updateAuthInterface(result.data.session);
+            } else {
+                updateAuthMessage(
+                    "Account created. Please check your email to confirm your account."
+                );
+            }
+
+        } catch (error) {
+            updateAuthMessage(
+                error.message || "Authentication failed. Please try again."
+            );
+        } finally {
+            authSubmit.disabled = false;
+        }
+    });
+
+    authSignout.addEventListener("click", async () => {
+        const { error } = await vybexSupabase.auth.signOut();
+
+        if (error) {
+            updateAuthMessage("Sign out failed. Please try again.");
+            return;
+        }
+
+        updateAuthInterface(null);
+    });
+
+    vybexSupabase.auth.getSession().then(({ data, error }) => {
+        if (error) {
+            updateAuthMessage("Could not check your account session.");
+            return;
+        }
+
+        updateAuthInterface(data.session);
+    });
+
+}
+
+/* END VYBEX SUPABASE AUTHENTICATION */
+    
 
 });

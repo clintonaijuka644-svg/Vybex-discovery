@@ -597,7 +597,36 @@ let isSignInMode = false;
 function updateAuthMessage(message) {
     if (authStatus) authStatus.textContent = message;
 }
+async function loadVybexProfile(userId) {
 
+    const { data, error } = await vybexSupabase
+        .from("vybex_profiles")
+        .select("*")
+        .eq("id", userId)
+        .maybeSingle();
+
+    if (error) {
+        updateAuthMessage("Could not load your profile: " + error.message);
+        return;
+    }
+
+    if (!data) {
+        currentProfile = { ...defaultProfile };
+        displayProfile(currentProfile);
+        return;
+    }
+
+    currentProfile = {
+        name: data.display_name || "Your Name",
+        username: data.username || "yourusername",
+        bio: data.bio || "",
+        location: data.location || "",
+        interests: data.interests || ""
+    };
+
+    displayProfile(currentProfile);
+
+        }
 function updateAuthInterface(session) {
     const signedIn = !!session;
     const profilePage = document.getElementById("page-profile");
@@ -613,6 +642,9 @@ if (profilePage) {
     if (authSignout) authSignout.hidden = !signedIn;
 
     updateAuthMessage(
+        if (signedIn) {
+    loadVybexProfile(session.user.id);
+    }
         signedIn
             ? "Signed in successfully: " + session.user.email
             : "You are currently signed out."

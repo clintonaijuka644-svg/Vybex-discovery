@@ -2793,3 +2793,63 @@ img {
     }
 }
 
+/* =========================================
+   VYBEX MUSIC GENRE NAVIGATION
+========================================= */
+
+.music-genre-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 22px 0 30px;
+    padding: 5px 0 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.music-genre-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.music-genre-btn {
+    flex: 0 0 auto;
+    padding: 10px 17px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 30px;
+    background: #151c31;
+    color: #b5bfd5;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.music-genre-btn:hover {
+    border-color: #a987ff;
+    color: #ffffff;
+    background: #24203d;
+}
+
+.music-genre-btn.active {
+    border-color: transparent;
+    background: linear-gradient(110deg, #7952df, #347edb);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(101,91,255,.2);
+}
+
+@media (max-width: 550px) {
+    .music-genre-nav {
+        gap: 8px;
+        margin: 17px 0 25px;
+    }
+
+    .music-genre-btn {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+}
+
+

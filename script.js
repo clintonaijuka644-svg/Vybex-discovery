@@ -411,6 +411,56 @@ if (profilePhotoButton && profilePhotoInput && profileAvatar) {
     });
 }
 
+/* VYBEX COVER PHOTO UPLOAD */
+
+const profileCoverButton = document.getElementById("profile-cover-button");
+const profileCoverInput = document.getElementById("profile-cover-input");
+const profileCover = document.getElementById("profile-cover");
+
+if (profileCoverButton && profileCoverInput && profileCover) {
+
+    profileCoverButton.addEventListener("click", () => {
+        profileCoverInput.click();
+    });
+
+    profileCoverInput.addEventListener("change", () => {
+
+        const file = profileCoverInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = event => {
+
+            profileCover.style.backgroundImage =
+                `url("${event.target.result}")`;
+
+            profileCover.style.backgroundSize = "cover";
+            profileCover.style.backgroundPosition = "center";
+
+            try {
+                localStorage.setItem(
+                    "vybexCoverPhoto",
+                    event.target.result
+                );
+            } catch (error) {
+                alert("Cover photo is too large to save. Try a smaller image.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+}
+
+/* END VYBEX COVER PHOTO UPLOAD */
+   
 /* END VYBEX PROFILE PHOTO */
    
 /* RESTORE SAVED PROFILE PHOTO */

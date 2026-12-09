@@ -1273,6 +1273,52 @@
         <p>Manage your identity and showcase your world.</p>
     </div>
 
+<!-- VYBEX ACCOUNT ACCESS -->
+
+<section class="account-access" id="account-access">
+
+    <h2>VYBEX Account</h2>
+    <p>Sign in or create an account to access your personal VYBEX experience.</p>
+
+    <form id="vybex-auth-form">
+
+        <label for="vybex-auth-email">Email address</label>
+        <input
+            type="email"
+            id="vybex-auth-email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="vybex-auth-password">Password</label>
+        <input
+            type="password"
+            id="vybex-auth-password"
+            placeholder="Enter your password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" id="vybex-auth-submit">
+            Create Account
+        </button>
+
+    </form>
+
+    <button type="button" id="vybex-auth-toggle">
+        Already have an account? Sign in
+    </button>
+
+    <button type="button" id="vybex-signout" hidden>
+        Sign Out
+    </button>
+
+    <p id="vybex-auth-status" aria-live="polite"></p>
+
+</section>
+
+<!-- END VYBEX ACCOUNT ACCESS -->
+    
 <div class="profile-cover" id="profile-cover">
     <div class="profile-cover-content">
         <span>YOUR WORLD. YOUR IDENTITY.</span>

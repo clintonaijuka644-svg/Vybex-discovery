@@ -736,6 +736,7 @@ chatInput?.addEventListener("input", () => {
 });
 
 subscribeToConversation(id);
+       refreshDailyAllowance();
     }
 
     async function sendMessage(event) {

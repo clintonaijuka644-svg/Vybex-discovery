@@ -10,6 +10,7 @@ const vybexSupabase = window.supabase.createClient(
     VYBEX_SUPABASE_URL,
     VYBEX_SUPABASE_KEY
 );
+window.vybexSupabase = vybexSupabase;
 
 /* END SUPABASE CONNECTION */
 /* =================================

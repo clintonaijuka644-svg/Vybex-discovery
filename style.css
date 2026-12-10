@@ -5312,3 +5312,284 @@ img {
         gap: 7px;
     }
 }
+/* =========================================
+   VYBEX AI STUDIO — PREMIUM DESIGN UPGRADE
+========================================= */
+
+#page-ai-studio {
+    color: #f4f7ff;
+}
+
+#page-ai-studio .page-heading {
+    margin-bottom: 28px;
+}
+
+#page-ai-studio .page-heading h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1px;
+}
+
+#page-ai-studio .page-heading p {
+    color: #9baac6;
+    line-height: 1.7;
+}
+
+/* WORKSPACE AND TOOLS */
+
+.ai-workspace,
+.ai-tools-panel {
+    background:
+        radial-gradient(circle at top right, rgba(0,180,255,.09), transparent 40%),
+        linear-gradient(145deg, #151f38, #0b1122);
+    border: 1px solid rgba(77,160,255,.19);
+    border-radius: 21px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.22);
+}
+
+.workspace-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+/* INPUTS */
+
+#ai-studio-mode,
+#ai-studio-provider,
+#ai-idea-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    padding: 14px 15px;
+    color: #f4f7ff;
+    background: #0a1224;
+    border: 1px solid #293b5c;
+    border-radius: 12px;
+    font: inherit;
+    outline: none;
+}
+
+#ai-studio-mode:focus,
+#ai-studio-provider:focus,
+#ai-idea-input:focus {
+    border-color: #24c8ff;
+    box-shadow: 0 0 0 3px rgba(36,200,255,.10);
+}
+
+#ai-studio-mode option,
+#ai-studio-provider option {
+    background: #101a30;
+    color: #ffffff;
+}
+
+#ai-idea-input {
+    min-height: 165px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+/* MAIN BUTTONS */
+
+.ai-primary-button,
+.ai-secondary-button,
+.ai-result-actions button {
+    border-radius: 11px;
+    padding: 12px 18px;
+    font-weight: 750;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.ai-primary-button {
+    background: linear-gradient(110deg, #087bff, #13c9ef);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 7px 20px rgba(0,140,255,.22);
+}
+
+.ai-secondary-button {
+    color: #dce9ff;
+    background: #18243c;
+    border: 1px solid #304363;
+}
+
+.ai-primary-button:hover,
+.ai-secondary-button:hover,
+.ai-result-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.ai-primary-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* RESULT PANEL */
+
+.ai-result-area {
+    text-align: left;
+    background: linear-gradient(145deg, #0b1529, #101b32);
+    border: 1px solid rgba(40,190,255,.23);
+    border-radius: 17px;
+    box-shadow: inset 0 1px rgba(255,255,255,.03);
+}
+
+.ai-result-area h3 {
+    color: #55d9ff;
+    font-size: 17px;
+}
+
+.ai-result-area p {
+    color: #c0cce2;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.ai-result-placeholder {
+    min-width: 0;
+}
+
+.ai-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.ai-result-actions[hidden] {
+    display: none !important;
+}
+
+.ai-result-actions button {
+    color: #ffffff;
+    background: linear-gradient(110deg, #087bff, #087fae);
+    border: 1px solid rgba(75,200,255,.25);
+}
+
+/* CREATIVE TOOL CARDS */
+
+.ai-tool-card {
+    width: 100%;
+    text-align: left;
+    color: #ffffff;
+    cursor: pointer;
+    background: rgba(255,255,255,.025);
+}
+
+.ai-tool-card:hover {
+    background: rgba(30,160,255,.09);
+    border-color: #27bfff;
+}
+
+/* RECENT CREATIONS */
+
+.recent-creations {
+    margin-top: 38px;
+}
+
+.recent-creations > h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#recent-creations-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#recent-creations-list > div {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 17px;
+    background:
+        radial-gradient(circle at top right, rgba(0,180,255,.08), transparent 45%),
+        linear-gradient(145deg, #151f38, #0c1325);
+    border: 1px solid rgba(80,150,255,.18);
+    box-shadow: 0 10px 25px rgba(0,0,0,.17);
+    transition: .2s ease;
+}
+
+#recent-creations-list > div:hover {
+    border-color: rgba(35,195,255,.55);
+    transform: translateY(-3px);
+}
+
+#recent-creations-list h3 {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#recent-creations-list p {
+    color: #9eacc7;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#recent-creations-list button {
+    padding: 10px 13px;
+    margin: 7px 5px 0 0;
+    border: 1px solid rgba(40,190,255,.28);
+    border-radius: 9px;
+    background: rgba(0,130,255,.14);
+    color: #5bd9ff;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#recent-creations-list button:hover {
+    background: linear-gradient(110deg, #087bff, #0cb9df);
+    color: #ffffff;
+}
+
+/* EMPTY HISTORY */
+
+.recent-creations-empty {
+    border: 1px dashed #304363;
+    background: #101a30;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    #page-ai-studio {
+        padding: 20px 13px;
+    }
+
+    .ai-studio-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .ai-workspace,
+    .ai-tools-panel {
+        padding: 17px;
+    }
+
+    #recent-creations-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ai-result-actions button {
+        flex: 1;
+    }
+
+    #recent-creations-list > div {
+        padding: 17px;
+    }
+}
+
+/* END PREMIUM AI STUDIO DESIGN */

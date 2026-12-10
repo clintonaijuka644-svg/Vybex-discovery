@@ -4192,3 +4192,12 @@ img {
 }
 
 /* END VYBEX VOICE MESSAGES */
+/* VYBEX DAILY MESSAGE ALLOWANCE */
+.vybex-daily-allowance {
+    padding: 7px 14px;
+    color: #9fc5df;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(54,198,255,.12);
+    background: rgba(35,150,255,.045);
+}
+/* END DAILY MESSAGE ALLOWANCE */

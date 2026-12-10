@@ -1070,7 +1070,7 @@ function displayRecentCreations() {
         container.appendChild(card);
     });
 }
-
+displayRecentCreations();
 async function runVybexAIStudio() {
     const prompt = aiStudioInput?.value.trim();
     const content = aiStudioResult.querySelector(".ai-result-placeholder");

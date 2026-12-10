@@ -604,6 +604,7 @@ async function sendVoiceMessage() {
         showStatus("Voice message sent.");
         await loadMessages(activeConversation);
         await loadConversations();
+       await refreshDailyAllowance();
 
 } catch (error) {
     if (error.message.includes("Daily free voice limit")) {

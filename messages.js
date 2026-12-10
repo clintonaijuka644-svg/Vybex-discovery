@@ -214,9 +214,10 @@ async function refreshDailyAllowance() {
         );
 
         const start = dayStart.toISOString();
-        const end = new Date(
-            dayStart.getTime() + 86400000
-        ).toISOString();
+const dayEnd = new Date(
+    dayStart.getTime() + 86400000
+);
+const end = dayEnd.toISOString();
 
         const [membership, texts, voices] = await Promise.all([
             supabase

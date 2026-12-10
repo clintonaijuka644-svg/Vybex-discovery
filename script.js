@@ -136,6 +136,83 @@ document.querySelectorAll('a[href^="#subscriptions/"]').forEach(link => {
     });
 
 });
+    
+/* VYBEX PLAN SELECTION AND TEST CHECKOUT */
+
+let vybexCheckoutSelection = null;
+
+document.querySelectorAll(".plan-select").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const packageName = button.dataset.package;
+        const planName = button.dataset.plan;
+        const duration = button.dataset.duration;
+        const price = Number(button.dataset.price);
+
+        vybexCheckoutSelection = {
+            packageName,
+            planName,
+            duration,
+            price
+        };
+
+        document.getElementById("checkout-package").textContent =
+            "VYBEX " + packageName;
+
+        document.getElementById("checkout-plan").textContent =
+            planName + " Plan · " + duration;
+
+        document.getElementById("checkout-price").textContent =
+            "UGX " + price.toLocaleString("en-UG");
+
+        document.getElementById("checkout-back-link").href =
+            "#subscriptions/" + packageName.toLowerCase();
+
+        document.getElementById("payment-method-status").textContent =
+            "Choose a payment method to preview the test checkout.";
+
+        document.querySelectorAll(".payment-method").forEach(method => {
+            method.classList.remove("selected");
+        });
+
+        showPage("payment-methods");
+
+        history.pushState(
+            { page: "payment-methods" },
+            "",
+            "#payment-methods"
+        );
+
+    });
+
+});
+
+
+/* PAYMENT METHOD PREVIEW — NO REAL TRANSACTIONS */
+
+document.querySelectorAll(".payment-method").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".payment-method").forEach(method => {
+            method.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        const methodName = button.dataset.paymentMethod;
+
+        document.getElementById("payment-method-status").textContent =
+            methodName +
+            " selected for preview. Live payment processing is not connected yet.";
+
+    });
+
+});
+
+/* END VYBEX PLAN SELECTION AND TEST CHECKOUT */
+    
 
     // Handle browser back and forward buttons
     window.addEventListener("popstate", () => {

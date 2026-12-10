@@ -608,7 +608,7 @@ vybexAudio.addEventListener("ended", () => {
 
 // Audio loading or connection error.
 vybexAudio.addEventListener("error", () => {
-    if (playerAudioStatus) {
+    if (!vybexUsingExternalMusic && playerAudioStatus) {
         playerAudioStatus.textContent = "AUDIO COULD NOT LOAD";
     }
 });
@@ -686,6 +686,7 @@ if (manualTrackForm) {
                 }
 
             } else {
+                vybexUsingExternalMusic = false;
                 vybexAudio.src = parsedUrl.href;
                 vybexAudio.load();
 

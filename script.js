@@ -450,6 +450,7 @@ if (musicGenreButtons.length && musicGenreStatus) {
 }
 
    
+
 /* VYBEX MUSIC TRACK SELECTION */
 
 const playerTrackTitle = document.getElementById("player-track-title");
@@ -457,34 +458,161 @@ const playerArtistName = document.getElementById("player-artist-name");
 const playerArtwork = document.querySelector(".player-artwork");
 const playerAudioStatus = document.querySelector(".player-audio-status");
 
-musicCatalogueCards.forEach(card => {
+const playerPlayButton = document.querySelector(".player-play-button");
+const playerProgress = document.getElementById("player-progress");
+const playerCurrentTime = document.getElementById("player-current-time");
+const playerDuration = document.getElementById("player-duration");
 
+// TEST AUDIO URL — replace this later with an original or licensed track URL.
+const vybexAudio = new Audio(
+    "https://loremfile.dev/mp3/sample.mp3"
+);
+
+vybexAudio.preload = "metadata";
+
+function formatPlayerTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
+// Load the test audio when a catalogue card is selected.
+musicCatalogueCards.forEach(card => {
     card.addEventListener("click", () => {
 
-        const title = card.dataset.trackTitle;
-        const artist = card.dataset.trackArtist;
-        const artwork = card.querySelector(".music-track-art");
-
         if (playerTrackTitle) {
-            playerTrackTitle.textContent = title;
+            playerTrackTitle.textContent = "VYBEX Audio Test";
         }
 
         if (playerArtistName) {
-            playerArtistName.textContent = artist;
+            playerArtistName.textContent = "VYBEX Test Library";
         }
+
+        const artwork = card.querySelector(".music-track-art");
 
         if (playerArtwork && artwork) {
             playerArtwork.innerHTML = "";
             playerArtwork.appendChild(artwork.cloneNode(true));
         }
 
+        vybexAudio.pause();
+        vybexAudio.currentTime = 0;
+        vybexAudio.load();
+
         if (playerAudioStatus) {
-            playerAudioStatus.textContent = "AUDIO COMING SOON";
+            playerAudioStatus.textContent = "TEST AUDIO READY";
         }
 
-    });
+        if (playerPlayButton) {
+            playerPlayButton.disabled = false;
+            playerPlayButton.textContent = "▶";
+            playerPlayButton.setAttribute("aria-label", "Play music");
+        }
 
+        if (playerProgress) {
+            playerProgress.disabled = false;
+            playerProgress.value = 0;
+        }
+
+        if (playerCurrentTime) playerCurrentTime.textContent = "0:00";
+        if (playerDuration) playerDuration.textContent = "0:00";
+    });
 });
+
+// Play and pause.
+if (playerPlayButton) {
+    playerPlayButton.disabled = false;
+
+    playerPlayButton.addEventListener("click", async () => {
+        try {
+            if (vybexAudio.paused) {
+                await vybexAudio.play();
+            } else {
+                vybexAudio.pause();
+            }
+        } catch (error) {
+            if (playerAudioStatus) {
+                playerAudioStatus.textContent = "PLAYBACK UNAVAILABLE";
+            }
+        }
+    });
+}
+
+// Update play button and status.
+vybexAudio.addEventListener("play", () => {
+    if (playerPlayButton) {
+        playerPlayButton.textContent = "Ⅱ";
+        playerPlayButton.setAttribute("aria-label", "Pause music");
+    }
+
+    if (playerAudioStatus) {
+        playerAudioStatus.textContent = "NOW PLAYING";
+    }
+});
+
+vybexAudio.addEventListener("pause", () => {
+    if (playerPlayButton) {
+        playerPlayButton.textContent = "▶";
+        playerPlayButton.setAttribute("aria-label", "Play music");
+    }
+
+    if (playerAudioStatus && !vybexAudio.ended) {
+        playerAudioStatus.textContent = "PAUSED";
+    }
+});
+
+// Load duration.
+vybexAudio.addEventListener("loadedmetadata", () => {
+    if (playerDuration) {
+        playerDuration.textContent = formatPlayerTime(vybexAudio.duration);
+    }
+});
+
+// Update progress while playing.
+vybexAudio.addEventListener("timeupdate", () => {
+    if (playerCurrentTime) {
+        playerCurrentTime.textContent = formatPlayerTime(vybexAudio.currentTime);
+    }
+
+    if (playerProgress && Number.isFinite(vybexAudio.duration)) {
+        playerProgress.value =
+            (vybexAudio.currentTime / vybexAudio.duration) * 100;
+    }
+});
+
+// Allow seeking through the audio.
+if (playerProgress) {
+    playerProgress.disabled = false;
+
+    playerProgress.addEventListener("input", () => {
+        if (Number.isFinite(vybexAudio.duration)) {
+            vybexAudio.currentTime =
+                (Number(playerProgress.value) / 100) * vybexAudio.duration;
+        }
+    });
+}
+
+// Playback finished.
+vybexAudio.addEventListener("ended", () => {
+    if (playerPlayButton) {
+        playerPlayButton.textContent = "▶";
+    }
+
+    if (playerAudioStatus) {
+        playerAudioStatus.textContent = "PLAYBACK ENDED";
+    }
+});
+
+// Audio loading or connection error.
+vybexAudio.addEventListener("error", () => {
+    if (playerAudioStatus) {
+        playerAudioStatus.textContent = "AUDIO COULD NOT LOAD";
+    }
+});
+
    /* =================================
    VYBEX PROFILE EDITOR
 ================================= */

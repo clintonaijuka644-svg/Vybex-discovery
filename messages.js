@@ -903,32 +903,33 @@ subscribeToConversation(id);
         await openConversation(conversationId);
     }
 
-    newButton?.addEventListener(
-       // VYBEX PERMANENT CHAT EVENT HANDLERS
+// VYBEX PERMANENT CHAT EVENT HANDLERS
 
 chatArea.addEventListener("submit", event => {
     if (event.target.id !== "vybex-chat-form") return;
-
     sendMessage(event);
 });
 
 chatArea.addEventListener("click", event => {
-    const recordButton = event.target.closest("#vybex-record-voice");
-    const voiceButton = event.target.closest("#vybex-send-voice");
+    const target = event.target instanceof Element
+        ? event.target
+        : event.target.parentElement;
 
-    if (recordButton) {
+    if (target?.closest("#vybex-record-voice")) {
         toggleVoiceRecording();
     }
 
-    if (voiceButton) {
+    if (target?.closest("#vybex-send-voice")) {
         sendVoiceMessage();
     }
 });
 
 // END CHAT EVENT HANDLERS
-        "click",
-        showAcceptedConnections
-    );
+
+newButton?.addEventListener(
+    "click",
+    showAcceptedConnections
+);
 
     search?.addEventListener(
        

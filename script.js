@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     function showPage(pageName) {
-// PROTECT SUBSCRIPTION PAGE
+// PROTECT AND ROUTE SUBSCRIPTION PAGE
 if (pageName === "subscriptions" ||
     pageName.startsWith("subscriptions/")) {
 
@@ -48,7 +48,12 @@ if (pageName === "subscriptions" ||
         );
 
         pageName = "membership-benefits";
+
+    } else {
+        window.vybexSelectedPackage = selectedPackage;
+        pageName = "subscriptions";
     }
+
 }
         const targetPage = Array.from(pages).find(
             page => page.dataset.view === pageName

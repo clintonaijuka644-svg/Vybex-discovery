@@ -1927,17 +1927,16 @@
 </section>
 
 <!-- END VYBEX MEMBERSHIP BENEFITS PAGE -->
-        <!-- VYBEX CENTRAL SUBSCRIPTION PAGE -->
+        
+<!-- VYBEX CENTRAL SUBSCRIPTION PAGE -->
 <section class="page-view" id="page-subscriptions" data-view="subscriptions">
 
     <div class="subscription-container">
 
         <div class="subscription-heading">
             <span class="subscription-tag">VYBEX MEMBERSHIP</span>
-            <h1 id="subscription-title">Choose Your Subscription</h1>
-            <p id="subscription-description">
-                Unlock more possibilities with VYBEX.
-            </p>
+            <h1>Choose Your Subscription</h1>
+            <p>Select a plan to continue to payment methods.</p>
         </div>
 
         <!-- PLUS OPTIONS -->
@@ -1945,21 +1944,25 @@
             <h2>✦ VYBEX Plus</h2>
             <p>Enjoy more discovery and enhanced connections.</p>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Daily Plan</h3>
-                    <p>Access Plus benefits for one day.</p>
-                </div>
-                <strong>UGX 1,000</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Plus"
+                data-plan="Daily"
+                data-duration="1 day"
+                data-price="1000">
+                <span><strong>Daily Plan</strong><small>Access Plus for one day.</small></span>
+                <b>UGX 1,000</b>
+                <span>›</span>
+            </button>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Weekly Plan</h3>
-                    <p>Access Plus benefits for seven days.</p>
-                </div>
-                <strong>UGX 2,500</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Plus"
+                data-plan="Weekly"
+                data-duration="7 days"
+                data-price="2500">
+                <span><strong>Weekly Plan</strong><small>Access Plus for seven days.</small></span>
+                <b>UGX 2,500</b>
+                <span>›</span>
+            </button>
         </div>
 
         <!-- PREMIUM OPTIONS -->
@@ -1967,21 +1970,25 @@
             <h2>✧ VYBEX Premium</h2>
             <p>Enjoy advanced features and greater visibility.</p>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Weekly Plan</h3>
-                    <p>Access Premium benefits for seven days.</p>
-                </div>
-                <strong>UGX 4,000</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Premium"
+                data-plan="Weekly"
+                data-duration="7 days"
+                data-price="4000">
+                <span><strong>Weekly Plan</strong><small>Access Premium for seven days.</small></span>
+                <b>UGX 4,000</b>
+                <span>›</span>
+            </button>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Monthly Plan</h3>
-                    <p>Access Premium benefits for one month.</p>
-                </div>
-                <strong>UGX 12,000</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Premium"
+                data-plan="Monthly"
+                data-duration="1 month"
+                data-price="12000">
+                <span><strong>Monthly Plan</strong><small>Access Premium for one month.</small></span>
+                <b>UGX 12,000</b>
+                <span>›</span>
+            </button>
         </div>
 
         <!-- ELITE OPTIONS -->
@@ -1989,32 +1996,112 @@
             <h2>♛ VYBEX Elite</h2>
             <p>Experience the highest level of VYBEX membership.</p>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Monthly Plan</h3>
-                    <p>Access Elite benefits for one month.</p>
-                </div>
-                <strong>UGX 20,000</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Elite"
+                data-plan="Monthly"
+                data-duration="1 month"
+                data-price="20000">
+                <span><strong>Monthly Plan</strong><small>Access Elite for one month.</small></span>
+                <b>UGX 20,000</b>
+                <span>›</span>
+            </button>
 
-            <div class="subscription-option">
-                <div>
-                    <h3>Yearly Plan</h3>
-                    <p>Access Elite benefits for one year.</p>
-                </div>
-                <strong>UGX 180,000</strong>
-            </div>
+            <button class="subscription-option plan-select"
+                data-package="Elite"
+                data-plan="Yearly"
+                data-duration="1 year"
+                data-price="180000">
+                <span><strong>Yearly Plan</strong><small>Access Elite for one year.</small></span>
+                <b>UGX 180,000</b>
+                <span>›</span>
+            </button>
         </div>
 
         <p class="subscription-notice">
-            Subscription prices are proposed and subject to final review.
-            Payment options will be introduced after the necessary approvals.
+            Prices are proposed and subject to final review.
         </p>
 
     </div>
-
 </section>
 <!-- END VYBEX CENTRAL SUBSCRIPTION PAGE -->
+
+
+<!-- VYBEX PAYMENT METHODS PAGE -->
+<section class="page-view" id="page-payment-methods" data-view="payment-methods">
+
+    <div class="payment-container">
+
+        <div class="payment-heading">
+            <span class="subscription-tag">VYBEX SECURE CHECKOUT</span>
+            <h1>Payment Methods</h1>
+            <p>Choose how you would like to pay.</p>
+        </div>
+
+        <div class="payment-order-summary">
+            <h2>Your Selected Plan</h2>
+            <p id="checkout-package">Membership</p>
+            <p id="checkout-plan">Subscription period</p>
+            <strong id="checkout-price">UGX 0</strong>
+        </div>
+
+        <div class="payment-method-list">
+
+            <button type="button" class="payment-method"
+                data-payment-method="Mobile Money">
+                <span class="payment-method-icon">📱</span>
+                <span>
+                    <strong>Mobile Money</strong>
+                    <small>MTN MoMo, Airtel Money and supported wallets</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button type="button" class="payment-method"
+                data-payment-method="Bank Cards">
+                <span class="payment-method-icon">💳</span>
+                <span>
+                    <strong>Bank Cards</strong>
+                    <small>Visa and Mastercard, where supported</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button type="button" class="payment-method"
+                data-payment-method="Bank Transfer">
+                <span class="payment-method-icon">🏦</span>
+                <span>
+                    <strong>Bank Transfer</strong>
+                    <small>Supported local and international banks</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button type="button" class="payment-method"
+                data-payment-method="Digital Wallets">
+                <span class="payment-method-icon">🌐</span>
+                <span>
+                    <strong>Digital Wallets</strong>
+                    <small>Supported international digital wallets</small>
+                </span>
+                <span>›</span>
+            </button>
+
+        </div>
+
+        <p id="payment-method-status" class="payment-method-status"
+            aria-live="polite">
+            Select a method to preview it. Live payments are not connected yet.
+        </p>
+
+        <a href="#subscriptions/plus" id="checkout-back-link"
+            class="checkout-back-link">
+            ← Back to subscription plans
+        </a>
+
+    </div>
+</section>
+<!-- END VYBEX PAYMENT METHODS PAGE -->
+
         
 
 <!-- FOOTER -->

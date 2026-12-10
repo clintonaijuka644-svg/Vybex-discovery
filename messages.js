@@ -530,7 +530,11 @@ async function sendVoiceMessage() {
         await loadConversations();
 
     } catch (error) {
-        showStatus("Voice message not sent: " + error.message);
+        if (error.message.includes("Daily free text limit")) {
+    showStatus("You've used your 3 free text messages today. VYBEX Premium unlocks unlimited messaging.");
+} else {
+    showStatus("Message not sent: " + error.message);
+        }
     } finally {
         if (button) button.disabled = false;
     }

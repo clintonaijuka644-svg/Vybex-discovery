@@ -231,6 +231,7 @@
         }
     }
 
+
 async function loadMessages(conversationId) {
     const target = document.getElementById(
         "vybex-chat-messages"
@@ -240,7 +241,7 @@ async function loadMessages(conversationId) {
 
     const { data, error } = await supabase
         .from("vybex_messages")
-        .select("id, sender_id, message_text, created_at, delivered_at, read_at")
+        .select("id, sender_id, message_text, message_type, voice_path, voice_duration_seconds, created_at, delivered_at, read_at")
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
@@ -277,43 +278,66 @@ async function loadMessages(conversationId) {
                     message.read_at = now;
                 }
             });
-        } else {
-            console.error(
-                "Could not update message receipts:",
-                receiptError
-            );
         }
     }
 
-    
-target.innerHTML = messages.map(message => {
-    const mine = message.sender_id === currentUser.id;
+    const renderedMessages = await Promise.all(
+        messages.map(async message => {
+            const mine = message.sender_id === currentUser.id;
 
-    const receipt = !mine ? "" : (
-        message.read_at
-            ? '<span class="vybex-message-receipt read">✓✓</span>'
-            : message.delivered_at
-                ? '<span class="vybex-message-receipt delivered">✓✓</span>'
-                : '<span class="vybex-message-receipt sent">✓</span>'
+            const receipt = !mine ? "" : (
+                message.read_at
+                    ? '<span class="vybex-message-receipt read">✓✓</span>'
+                    : message.delivered_at
+                        ? '<span class="vybex-message-receipt delivered">✓✓</span>'
+                        : '<span class="vybex-message-receipt sent">✓</span>'
+            );
+
+            let content = "";
+
+            if (
+                message.message_type === "voice" &&
+                message.voice_path
+            ) {
+                const { data: audioData, error: audioError } =
+                    await supabase.storage
+                        .from("vybex-voice-messages")
+                        .createSignedUrl(message.voice_path, 3600);
+
+                content = audioError
+                    ? "<p>Voice message unavailable.</p>"
+                    : `
+                        <audio controls preload="none"
+                            src="${escapeHTML(audioData.signedUrl)}">
+                        </audio>
+                        <p>🎤 Voice message · ${
+                            Number(message.voice_duration_seconds) || 0
+                        } sec</p>
+                    `;
+            } else {
+                content = `<p>${escapeHTML(message.message_text)}</p>`;
+            }
+
+            return `
+                <div class="vybex-message-bubble ${mine ? "mine" : "theirs"}">
+                    ${content}
+                    <small>
+                        ${new Date(message.created_at).toLocaleString()}
+                        ${receipt}
+                    </small>
+                </div>
+            `;
+        })
     );
 
-    return `
-        <div class="vybex-message-bubble ${mine ? "mine" : "theirs"}">
-            <p>${escapeHTML(message.message_text)}</p>
-            <small>
-                ${new Date(message.created_at).toLocaleString()}
-                ${receipt}
-            </small>
-        </div>
-    `;
-}).join("") || `
-    <p class="messages-status">
-        No messages yet. Start the conversation.
-    </p>`;
-
+    target.innerHTML = renderedMessages.join("") || `
+        <p class="messages-status">
+            No messages yet. Start the conversation.
+        </p>`;
 
     target.scrollTop = target.scrollHeight;
 }
+
 
 
 function subscribeToConversation(id) {

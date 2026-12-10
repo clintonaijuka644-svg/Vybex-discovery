@@ -4094,4 +4094,33 @@ img {
 }
 
 /* END PREMIUM CONNECTIONS DESIGN */
+/* VYBEX CONNECTION PROFILE DETAILS */
 
+.connection-person-avatar {
+    overflow: hidden;
+}
+
+.connection-person-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.connection-person-location {
+    color: #54caff !important;
+    font-weight: 700;
+}
+
+.connection-person-interests {
+    margin: 8px 0 16px;
+    padding: 9px;
+    border: 1px solid rgba(54, 198, 255, .16);
+    border-radius: 9px;
+    background: rgba(35, 150, 255, .07);
+    color: #b9c9e5 !important;
+    line-height: 1.6;
+}
+
+/* END PROFILE DETAILS */

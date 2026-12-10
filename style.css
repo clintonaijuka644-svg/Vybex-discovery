@@ -5142,3 +5142,52 @@ img {
 
 /* END VYBEX PAYMENT METHODS DESIGN */
 
+/* VYBEX COUNTRY AND CURRENCY SELECTOR */
+
+.checkout-country {
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 15px;
+    background: #121a2c;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.checkout-country label {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.checkout-country select {
+    width: 100%;
+    padding: 13px;
+    color: #ffffff;
+    background: #202d45;
+    border: 1px solid rgba(67,213,255,0.4);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.checkout-country select option {
+    background: #121a2c;
+    color: #ffffff;
+}
+
+#checkout-currency-note {
+    color: #43d5ff;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+#checkout-reference-note {
+    color: #aab4cc;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* END VYBEX COUNTRY AND CURRENCY SELECTOR */
+

@@ -4415,3 +4415,196 @@ img {
 
 /* END VYBEX PLUS DESIGN */
        
+/* =================================
+   VYBEX ELITE — BLACK & GOLD DESIGN
+================================== */
+
+#page-elite {
+    color: #fff8e7;
+}
+
+#page-elite .page-heading {
+    margin-bottom: 25px;
+}
+
+#page-elite .page-heading h1 {
+    color: #ffffff;
+    font-size: clamp(27px, 5vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+#page-elite .page-heading .eyebrow {
+    color: #e8bd58;
+}
+
+#page-elite .page-heading p {
+    color: #c2b99f;
+    line-height: 1.7;
+}
+
+/* ELITE HERO */
+
+#page-elite .elite-hero {
+    min-height: 260px;
+    border: 1px solid rgba(225, 180, 75, .4);
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(225, 180, 75, .25),
+            transparent 40%
+        ),
+        linear-gradient(120deg, #17130b, #292012 60%, #100e0a);
+    box-shadow: 0 18px 48px rgba(190, 145, 45, .13);
+}
+
+#page-elite .premium-label {
+    color: #f0c968;
+}
+
+#page-elite .premium-hero h2 {
+    color: #fffaf0;
+}
+
+#page-elite .premium-hero h2 span {
+    color: #e8bd58;
+}
+
+#page-elite .premium-hero p {
+    max-width: 470px;
+    color: #d0c4a8;
+    font-size: 13px;
+}
+
+#page-elite .premium-crown {
+    color: #edc45f;
+    text-shadow: 0 0 35px rgba(237, 196, 95, .5);
+}
+
+/* ELITE BENEFITS */
+
+#page-elite .premium-benefits {
+    margin-top: 35px;
+}
+
+#page-elite .premium-benefits > h2 {
+    color: #fff8e7;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#page-elite .premium-benefit-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(220, 175, 75, .2);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #211b10, #11100c);
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+#page-elite .premium-benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240, 195, 85, .65);
+}
+
+#page-elite .premium-benefit-card > span {
+    color: #edc45f;
+}
+
+#page-elite .premium-benefit-card h3 {
+    color: #fff8e7;
+}
+
+#page-elite .premium-benefit-card p {
+    color: #c0b69e;
+}
+
+/* ELITE SUBSCRIBE SECTION */
+
+#page-elite .premium-comparison {
+    margin-top: 38px;
+    padding: 25px;
+    border: 1px solid rgba(225, 180, 75, .3);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(225, 180, 75, .15),
+            transparent 45%
+        ),
+        #19150e;
+}
+
+#page-elite .premium-comparison h2 {
+    color: #fff8e7;
+}
+
+#page-elite .premium-comparison p {
+    color: #c8bda4;
+}
+
+#page-elite .premium-button {
+    max-width: 280px;
+    padding: 14px 20px;
+    margin-top: 18px;
+    border: 1px solid rgba(255, 230, 165, .3);
+    background: linear-gradient(110deg, #a97819, #edc45f, #b8892d);
+    color: #171107;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 28px rgba(205, 155, 45, .2);
+    transition: transform .2s ease, filter .2s ease;
+}
+
+#page-elite .premium-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+/* MOBILE ELITE DESIGN */
+
+@media (max-width: 700px) {
+    #page-elite {
+        padding: 18px 14px;
+    }
+
+    #page-elite .elite-hero {
+        min-height: 220px;
+        padding: 23px;
+    }
+
+    #page-elite .premium-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    #page-elite .premium-benefit-card {
+        padding: 15px;
+    }
+
+    #page-elite .premium-benefit-card h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    #page-elite .premium-benefit-card p {
+        font-size: 11px;
+    }
+
+    #page-elite .premium-comparison {
+        padding: 20px;
+    }
+
+    #page-elite .premium-button {
+        max-width: none;
+    }
+}
+
+@media (max-width: 380px) {
+    #page-elite .premium-benefit-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* END VYBEX ELITE DESIGN */
+

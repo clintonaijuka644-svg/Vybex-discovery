@@ -695,17 +695,7 @@ async function sendVoiceMessage() {
 </form>
 
             </div>`;
-       // CHAT BUTTON EVENT LISTENERS
-const chatForm = document.getElementById("vybex-chat-form");
 
-chatForm?.addEventListener("submit", sendMessage);
-
-document.getElementById("vybex-record-voice")
-    ?.addEventListener("click", toggleVoiceRecording);
-
-document.getElementById("vybex-send-voice")
-    ?.addEventListener("click", sendVoiceMessage);
-// END CHAT BUTTON EVENT LISTENERS
 
         await loadMessages(id);
        await refreshDailyAllowance();

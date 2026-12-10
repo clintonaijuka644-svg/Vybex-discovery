@@ -1016,6 +1016,60 @@ const aiStudioActions = document.getElementById("ai-result-actions");
 
 let lastAIStudioPrompt = "";
 let lastAIStudioOutput = "";
+    const recentCreationsKey = "vybexAIRecentCreations";
+
+function getRecentCreations() {
+    try {
+        return JSON.parse(localStorage.getItem(recentCreationsKey)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveRecentCreation(prompt, output, mode) {
+    const creations = getRecentCreations();
+
+    creations.unshift({
+        prompt,
+        output,
+        mode,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        recentCreationsKey,
+        JSON.stringify(creations.slice(0, 10))
+    );
+
+    displayRecentCreations();
+}
+
+function displayRecentCreations() {
+    const container = document.getElementById("recent-creations-list");
+    if (!container) return;
+
+    const creations = getRecentCreations();
+    container.innerHTML = "";
+
+    if (!creations.length) {
+        container.textContent = "Your creative journey starts here.";
+        return;
+    }
+
+    creations.forEach(item => {
+        const card = document.createElement("div");
+        const title = document.createElement("h3");
+        const details = document.createElement("p");
+        const output = document.createElement("p");
+
+        title.textContent = item.prompt;
+        details.textContent = item.mode + " • " + item.date;
+        output.textContent = item.output;
+
+        card.append(title, details, output);
+        container.appendChild(card);
+    });
+}
 
 async function runVybexAIStudio() {
     const prompt = aiStudioInput?.value.trim();

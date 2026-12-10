@@ -614,6 +614,7 @@ vybexAudio.addEventListener("error", () => {
 });
 
 /* MANUAL MUSIC TRACK URL + EXTERNAL MUSIC EMBEDS */
+    let vybexUsingExternalMusic = false;
 
 const manualTrackForm = document.getElementById("manual-track-form");
 
@@ -649,6 +650,7 @@ if (manualTrackForm) {
             embedArea.style.display = "none";
 
             if (isSongLink) {
+                vybexUsingExternalMusic = true;
                 const embedFrame = document.createElement("iframe");
 
                 embedFrame.src =

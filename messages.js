@@ -366,6 +366,151 @@ function subscribeToConversation(id) {
 }
 
 
+let mediaRecorder = null;
+let voiceChunks = [];
+let voiceStream = null;
+let voiceBlob = null;
+let voiceDuration = 0;
+let voicePreviewUrl = null;
+let voiceStartedAt = 0;
+
+async function toggleVoiceRecording() {
+    const button = document.getElementById("vybex-record-voice");
+    if (!button) return;
+
+    if (mediaRecorder?.state === "recording") {
+        mediaRecorder.stop();
+        button.textContent = "🎙";
+        return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        showStatus("Voice recording is not supported by this browser.");
+        return;
+    }
+
+    try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        const types = [
+            "audio/webm;codecs=opus",
+            "audio/ogg;codecs=opus",
+            "audio/mp4"
+        ];
+
+        const mimeType = types.find(type => MediaRecorder.isTypeSupported(type));
+
+        mediaRecorder = mimeType
+            ? new MediaRecorder(voiceStream, { mimeType })
+            : new MediaRecorder(voiceStream);
+
+        voiceChunks = [];
+        voiceStartedAt = Date.now();
+
+        mediaRecorder.ondataavailable = event => {
+            if (event.data.size) voiceChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+            voiceBlob = new Blob(voiceChunks, {
+                type: mediaRecorder.mimeType || "audio/webm"
+            });
+
+            voiceDuration = Math.max(
+                1,
+                Math.round((Date.now() - voiceStartedAt) / 1000)
+            );
+
+            if (voicePreviewUrl) URL.revokeObjectURL(voicePreviewUrl);
+            voicePreviewUrl = URL.createObjectURL(voiceBlob);
+
+            const preview = document.getElementById("vybex-voice-preview");
+            const sendButton = document.getElementById("vybex-send-voice");
+
+            if (preview) {
+                preview.src = voicePreviewUrl;
+                preview.hidden = false;
+            }
+
+            if (sendButton) sendButton.hidden = false;
+
+            voiceStream?.getTracks().forEach(track => track.stop());
+            voiceStream = null;
+
+            showStatus("Voice note ready. Listen before sending.");
+        };
+
+        mediaRecorder.start();
+        button.textContent = "■";
+        showStatus("Recording... Tap ■ to stop.");
+    } catch (error) {
+        voiceStream?.getTracks().forEach(track => track.stop());
+        voiceStream = null;
+        showStatus("Microphone unavailable: " + error.message);
+    }
+}
+
+async function sendVoiceMessage() {
+    if (!voiceBlob || !activeConversation || !currentUser) return;
+
+    const button = document.getElementById("vybex-send-voice");
+    if (button) button.disabled = true;
+
+    const extension = voiceBlob.type.includes("ogg") ? "ogg"
+        : voiceBlob.type.includes("mp4") ? "m4a" : "webm";
+
+    const path = activeConversation + "/" + currentUser.id + "/" +
+        crypto.randomUUID() + "." + extension;
+
+    try {
+        const { error: uploadError } = await supabase.storage
+            .from("vybex-voice-messages")
+            .upload(path, voiceBlob, {
+                contentType: voiceBlob.type
+            });
+
+        if (uploadError) throw uploadError;
+
+        const { error } = await supabase.from("vybex_messages").insert({
+            conversation_id: activeConversation,
+            sender_id: currentUser.id,
+            message_text: "🎤 Voice message",
+            message_type: "voice",
+            voice_path: path,
+            voice_duration_seconds: voiceDuration
+        });
+
+        if (error) {
+            await supabase.storage.from("vybex-voice-messages").remove([path]);
+            throw error;
+        }
+
+        voiceBlob = null;
+        voiceDuration = 0;
+
+        const preview = document.getElementById("vybex-voice-preview");
+        if (preview) {
+            preview.pause();
+            preview.removeAttribute("src");
+            preview.hidden = true;
+        }
+
+        if (voicePreviewUrl) URL.revokeObjectURL(voicePreviewUrl);
+        voicePreviewUrl = null;
+
+        if (button) button.hidden = true;
+
+        showStatus("Voice message sent.");
+        await loadMessages(activeConversation);
+        await loadConversations();
+
+    } catch (error) {
+        showStatus("Voice message not sent: " + error.message);
+    } finally {
+        if (button) button.disabled = false;
+    }
+           }
+               
     async function openConversation(id) {
         const conversation = conversations.find(
             item => item.id === id

@@ -387,6 +387,10 @@ function subscribeToConversation(id) {
                         @${escapeHTML(profile.username || "member")}
                     </small>
                 </div>
+                <div
+    id="vybex-typing-indicator"
+    class="vybex-typing-indicator"
+></div>
 
                 <div
                     class="vybex-chat-messages"

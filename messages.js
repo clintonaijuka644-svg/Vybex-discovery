@@ -202,7 +202,7 @@
         if (ids.length) {
             const result = await supabase
                 .from("vybex_messages")
-                .select("id, conversation_id, sender_id, message_text, created_at")
+                .select("id, conversation_id, sender_id, message_text, created_at, delivered_at, read_at")
                 .in("conversation_id", ids)
                 .order("created_at", { ascending: false });
 

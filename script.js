@@ -140,6 +140,77 @@ document.querySelectorAll('a[href^="#subscriptions/"]').forEach(link => {
 /* VYBEX PLAN SELECTION AND TEST CHECKOUT */
 
 let vybexCheckoutSelection = null;
+    
+/* COUNTRY AND CURRENCY PREFERENCE */
+
+const vybexCurrencies = {
+    UG: "UGX — Ugandan Shilling",
+    US: "USD — US Dollar",
+    GB: "GBP — British Pound",
+    KE: "KES — Kenyan Shilling",
+    TZ: "TZS — Tanzanian Shilling",
+    RW: "RWF — Rwandan Franc",
+    NG: "NGN — Nigerian Naira",
+    GH: "GHS — Ghanaian Cedi",
+    ZA: "ZAR — South African Rand",
+    IN: "INR — Indian Rupee",
+    CA: "CAD — Canadian Dollar",
+    AU: "AUD — Australian Dollar",
+    AE: "AED — UAE Dirham",
+    OTHER: "Currency determined by payment provider"
+};
+
+const countrySelect = document.getElementById(
+    "checkout-country-select"
+);
+
+const currencyNote = document.getElementById(
+    "checkout-currency-note"
+);
+
+function detectVybexCountry() {
+    const timezone = Intl.DateTimeFormat()
+        .resolvedOptions().timeZone;
+
+    if (timezone === "Africa/Kampala") return "UG";
+
+    try {
+        const region = new Intl.Locale(
+            navigator.language
+        ).region;
+
+        if (region && vybexCurrencies[region]) {
+            return region;
+        }
+    } catch (error) {
+        // Use the default country below.
+    }
+
+    return "UG";
+}
+
+function updateVybexCurrency() {
+    if (!countrySelect || !currencyNote) return;
+
+    const country = countrySelect.value;
+
+    currencyNote.textContent =
+        "Currency preference: " + vybexCurrencies[country] +
+        ". Final conversion depends on the payment provider.";
+}
+
+if (countrySelect) {
+    countrySelect.value = detectVybexCountry();
+
+    countrySelect.addEventListener("change", () => {
+        updateVybexCurrency();
+    });
+
+    updateVybexCurrency();
+}
+
+/* END COUNTRY AND CURRENCY PREFERENCE */
+    
 
 document.querySelectorAll(".plan-select").forEach(button => {
 

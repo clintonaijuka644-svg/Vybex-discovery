@@ -1118,6 +1118,7 @@ async function runVybexAIStudio() {
         output.textContent = lastAIStudioOutput;
 
         content.append(heading, provider, output);
+        saveRecentCreation(prompt, lastAIStudioOutput, aiStudioMode.value);
         aiStudioActions.hidden = false;
 
     } catch (error) {

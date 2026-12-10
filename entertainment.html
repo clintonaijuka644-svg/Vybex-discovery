@@ -1,1 +1,576 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>VYBEX | Entertainment</title>
+
+<style>
+:root {
+    --bg: #080b18;
+    --surface: #11182c;
+    --border: #222d49;
+    --text: #ffffff;
+    --muted: #9ba7c2;
+    --blue: #35c8ff;
+    --purple: #a879ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app {
+    width: min(100%, 1000px);
+    margin: auto;
+    padding: 22px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #087dff, #bd55ff);
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.back-link {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 45px 30px;
+    border: 1px solid #33315d;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 25%, #6238a4 0, transparent 35%),
+        linear-gradient(120deg, #111c3c, #17102d);
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 7vw, 53px);
+    line-height: 1.12;
+    margin: 17px 0;
+    max-width: 650px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #35c8ff, #c17cff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #c0c9df;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.search input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    outline: none;
+    background: var(--surface);
+    color: white;
+}
+
+.search input:focus {
+    border-color: var(--blue);
+}
+
+.section-nav {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 27px;
+}
+
+.section-nav button {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #cbd4e8;
+    border-radius: 30px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.section-nav button.active {
+    color: #07111e;
+    background: var(--blue);
+    border-color: var(--blue);
+    font-weight: bold;
+}
+
+.content-section {
+    margin: 30px 0;
+    scroll-margin-top: 20px;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.content-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #151d34, #0c1222);
+    transition: transform .2s, border-color .2s;
+}
+
+.content-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+}
+
+.card-art {
+    min-height: 125px;
+    display: grid;
+    place-items: center;
+    font-size: 43px;
+    background: linear-gradient(135deg, #153d70, #572e86);
+}
+
+.art-movies {
+    background: linear-gradient(135deg, #1b4b70, #552b80);
+}
+
+.art-news {
+    background: linear-gradient(135deg, #71335f, #243d78);
+}
+
+.art-podcast {
+    background: linear-gradient(135deg, #145c62, #393079);
+}
+
+.art-comedy {
+    background: linear-gradient(135deg, #81452d, #6a307e);
+}
+
+.art-creators {
+    background: linear-gradient(135deg, #174f88, #703a8b);
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.card-info p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--blue);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.card-action {
+    display: inline-block;
+    margin-top: 13px;
+    font-size: 11px;
+    color: var(--blue);
+}
+
+.empty-state {
+    display: none;
+    color: var(--muted);
+    padding: 25px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+.content-card[hidden] {
+    display: none;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 45px;
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+@media (max-width: 520px) {
+    .app {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 30px 21px;
+    }
+
+    .content-grid {
+        gap: 10px;
+    }
+
+    .card-art {
+        min-height: 105px;
+    }
+
+    .card-info {
+        padding: 12px;
+    }
+
+    .card-info h3 {
+        font-size: 13px;
+    }
+
+    .card-info p {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">V</div>
+        <div>
+            <h2>VYBEX</h2>
+            <p>Feel the Vibe. Share the World.</p>
+        </div>
+    </div>
+    <a class="back-link" href="index.html">← Main VYBEX</a>
+</header>
+
+<main>
+<section class="hero">
+    <span class="eyebrow">YOUR ENTERTAINMENT WORLD</span>
+    <h1>Discover More.<br><span>Experience Everything.</span></h1>
+    <p>
+        Explore movies, entertainment stories, podcasts,
+        comedy and creative talent from around the world.
+    </p>
+</section>
+
+<div class="search">
+    <input
+        type="search"
+        id="entertainment-search"
+        placeholder="Search entertainment..."
+        autocomplete="off"
+    >
+</div>
+
+<nav class="section-nav" aria-label="Entertainment categories">
+    <button class="active" data-target="movies">Movies</button>
+    <button data-target="news">Celebrity News</button>
+    <button data-target="podcasts">Podcasts</button>
+    <button data-target="comedy">Comedy</button>
+    <button data-target="creators">Creators</button>
+</nav>
+
+<section class="content-section" id="movies">
+    <div class="section-heading">
+        <h2>Movies & Series</h2>
+        <p>Explore films, television series and official trailers.</p>
+    </div>
+    <div class="content-grid">
+        <article class="content-card" data-search="movies films trailers cinema">
+            <div class="card-art art-movies">🎬</div>
+            <div class="card-info">
+                <h3>Movie Discovery</h3>
+                <p>Explore films and discover new stories.</p>
+                <span class="card-tag">MOVIES</span>
+                <br><a class="card-action" href="https://www.themoviedb.org/" target="_blank" rel="noopener">Explore movies ↗</a>
+            </div>
+        </article>
+
+        <article class="content-card" data-search="series television tv shows trailers">
+            <div class="card-art art-movies">📺</div>
+            <div class="card-info">
+                <h3>Series & TV Shows</h3>
+                <p>Find series and television recommendations.</p>
+                <span class="card-tag">SERIES</span>
+                <br><a class="card-action" href="https://www.themoviedb.org/tv" target="_blank" rel="noopener">Explore series ↗</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="content-section" id="news">
+    <div class="section-heading">
+        <h2>Celebrity & Entertainment News</h2>
+        <p>Keep up with entertainment stories and public figures.</p>
+    </div>
+    <div class="content-grid">
+        <article class="content-card" data-search="celebrity entertainment news artists">
+            <div class="card-art art-news">🌟</div>
+            <div class="card-info">
+                <h3>Entertainment Headlines</h3>
+                <p>Discover entertainment reporting and updates.</p>
+                <span class="card-tag">NEWS</span>
+                <br><a class="card-action" href="https://www.bbc.com/culture" target="_blank" rel="noopener">Explore culture ↗</a>
+            </div>
+        </article>
+
+        <article class="content-card" data-search="africa african entertainment news">
+            <div class="card-art art-news">🌍</div>
+            <div class="card-info">
+                <h3>African Spotlight</h3>
+                <p>Discover African arts and entertainment stories.</p>
+                <span class="card-tag">AFRICA</span>
+                <br><a class="card-action" href="https://www.bbc.com/news/world/africa" target="_blank" rel="noopener">Explore Africa ↗</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="content-section" id="podcasts">
+    <div class="section-heading">
+        <h2>Podcasts & Interviews</h2>
+        <p>Discover conversations, interviews and audio programmes.</p>
+    </div>
+    <div class="content-grid">
+        <article class="content-card" data-search="podcasts audio programmes conversations">
+            <div class="card-art art-podcast">🎙️</div>
+            <div class="card-info">
+                <h3>Podcast Discovery</h3>
+                <p>Explore podcasts across different topics.</p>
+                <span class="card-tag">PODCASTS</span>
+                <br><a class="card-action" href="https://podcasts.google.com/" target="_blank" rel="noopener">Explore podcasts ↗</a>
+            </div>
+        </article>
+
+        <article class="content-card" data-search="interviews conversations creators">
+            <div class="card-art art-podcast">🎧</div>
+            <div class="card-info">
+                <h3>Interviews</h3>
+                <p>Discover conversations with interesting people.</p>
+                <span class="card-tag">INTERVIEWS</span>
+                <br><a class="card-action" href="https://www.youtube.com/" target="_blank" rel="noopener">Explore videos ↗</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="content-section" id="comedy">
+    <div class="section-heading">
+        <h2>Comedy & Memes</h2>
+        <p>Enjoy light-hearted entertainment and internet humour.</p>
+    </div>
+    <div class="content-grid">
+        <article class="content-card" data-search="comedy funny videos humour">
+            <div class="card-art art-comedy">😂</div>
+            <div class="card-info">
+                <h3>Comedy Corner</h3>
+                <p>Discover comedy performances and funny videos.</p>
+                <span class="card-tag">COMEDY</span>
+                <br><a class="card-action" href="https://www.youtube.com/" target="_blank" rel="noopener">Explore comedy ↗</a>
+            </div>
+        </article>
+
+        <article class="content-card" data-search="memes jokes internet humour">
+            <div class="card-art art-comedy">🤣</div>
+            <div class="card-info">
+                <h3>Meme Zone</h3>
+                <p>Explore internet memes and everyday humour.</p>
+                <span class="card-tag">MEMES</span>
+                <br><a class="card-action" href="https://giphy.com/" target="_blank" rel="noopener">Explore GIFs ↗</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="content-section" id="creators">
+    <div class="section-heading">
+        <h2>Creator Spotlight</h2>
+        <p>Discover independent creators and creative communities.</p>
+    </div>
+    <div class="content-grid">
+        <article class="content-card" data-search="creators video content digital">
+            <div class="card-art art-creators">📹</div>
+            <div class="card-info">
+                <h3>Video Creators</h3>
+                <p>Discover people creating original video content.</p>
+                <span class="card-tag">CREATORS</span>
+                <br><a class="card-action" href="https://www.youtube.com/" target="_blank" rel="noopener">Discover creators ↗</a>
+            </div>
+        </article>
+
+        <article class="content-card" data-search="artists creative talent art">
+            <div class="card-art art-creators">🎨</div>
+            <div class="card-info">
+                <h3>Creative Talent</h3>
+                <p>Explore artists and creative work from around the world.</p>
+                <span class="card-tag">CREATIVE</span>
+                <br><a class="card-action" href="https://www.behance.net/" target="_blank" rel="noopener">Explore talent ↗</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<div class="empty-state" id="empty-state">
+    No matching entertainment categories found.
+</div>
+
+</main>
+
+<footer class="footer">
+    <strong>VYBEX Entertainment</strong><br>
+    Discover. Explore. Experience.<br>
+    Feel the Vibe. Share the World.
+</footer>
+
+</div>
+
+<script>
+const searchInput = document.getElementById("entertainment-search");
+const cards = document.querySelectorAll(".content-card");
+const sections = document.querySelectorAll(".content-section");
+const emptyState = document.getElementById("empty-state");
+const navButtons = document.querySelectorAll(".section-nav button");
+
+searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let matches = 0;
+
+    cards.forEach(card => {
+        const searchable =
+            (card.dataset.search || "") + " " + card.textContent;
+
+        const visible = searchable.toLowerCase().includes(query);
+        card.hidden = !visible;
+
+        if (visible) matches++;
+    });
+
+    sections.forEach(section => {
+        const visibleCards = section.querySelectorAll(
+            ".content-card:not([hidden])"
+        );
+        section.hidden = visibleCards.length === 0;
+    });
+
+    emptyState.style.display = matches === 0 ? "block" : "none";
+});
+
+navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.target);
+        if (!target) return;
+
+        navButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+});
+</script>
+
+</body>
+  </html>
+  

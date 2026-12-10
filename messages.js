@@ -417,9 +417,26 @@ function subscribeToConversation(id) {
         await loadMessages(id);
 
         document.getElementById("vybex-chat-form")
-            ?.addEventListener("submit", sendMessage);
+    ?.addEventListener("submit", sendMessage);
 
-        subscribeToConversation(id);
+const chatInput = document.getElementById(
+    "vybex-chat-input"
+);
+
+chatInput?.addEventListener("input", () => {
+    if (!realtimeChannel || !currentUser) return;
+
+    realtimeChannel.send({
+        type: "broadcast",
+        event: "typing",
+        payload: {
+            user_id: currentUser.id,
+            is_typing: chatInput.value.trim().length > 0
+        }
+    });
+});
+
+subscribeToConversation(id);
     }
 
     async function sendMessage(event) {

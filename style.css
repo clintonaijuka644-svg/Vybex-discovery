@@ -3772,3 +3772,326 @@ img {
 /* END VYBEX PRIVATE MESSAGING STYLES */
 
    
+/* =================================
+   VYBEX PREMIUM CONNECTIONS DESIGN
+================================= */
+
+#page-connections {
+    color: #eaf1ff;
+}
+
+#page-connections .page-heading {
+    margin-bottom: 25px;
+}
+
+#page-connections .page-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+#page-connections .page-heading p {
+    color: #91a2c1;
+}
+
+.connections-welcome {
+    position: relative;
+    overflow: hidden;
+    min-height: 205px;
+    padding: 32px;
+    border: 1px solid rgba(40, 160, 255, .24);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(0, 195, 255, .2), transparent 35%),
+        linear-gradient(120deg, #111d3c, #101426 75%);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+}
+
+.connections-welcome h2 {
+    font-size: 29px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.connections-welcome p {
+    color: #aabbd8;
+}
+
+.connections-globe {
+    border-color: rgba(42, 197, 255, .55);
+    color: #35caff;
+    box-shadow: 0 0 35px rgba(0, 170, 255, .12);
+}
+
+.connections-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 7px;
+    margin: 26px 0;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 13px;
+    background: #0e1629;
+}
+
+.connection-tab {
+    flex: 1;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 9px;
+    color: #94a4c2;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.connection-tab:hover {
+    color: #fff;
+    background: rgba(255,255,255,.05);
+}
+
+.connection-tab.active {
+    color: #fff;
+    border: 0;
+    background: linear-gradient(110deg, #087bff, #5548e8);
+    box-shadow: 0 5px 18px rgba(8,123,255,.22);
+}
+
+.connections-section-heading h2,
+.connections-content > h2 {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.connections-section-heading p {
+    color: #91a2c1;
+}
+
+/* DISCOVER MEMBER CARDS */
+
+.connection-people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.connection-person-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px 18px;
+    border: 1px solid rgba(115, 150, 210, .15);
+    border-radius: 18px;
+    background: linear-gradient(155deg, #151f38, #0e1527);
+    text-align: center;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.connection-person-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(35, 180, 255, .55);
+}
+
+.connection-person-avatar {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
+    border: 2px solid rgba(48, 190, 255, .5);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087bff, #7442e8);
+    color: white;
+    font-size: 35px;
+    box-shadow: 0 0 25px rgba(0, 145, 255, .18);
+}
+
+.connection-person-card h3 {
+    margin-bottom: 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.connection-person-username {
+    color: #42bfff !important;
+    font-size: 12px;
+}
+
+.connection-person-card > p {
+    color: #a2b0ca;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.connection-person-location {
+    margin: 10px 0 15px;
+}
+
+.connection-action-button {
+    width: 100%;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #087bff, #6244e8);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.connection-action-button:hover {
+    filter: brightness(1.15);
+}
+
+.connection-action-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* REQUEST CARDS */
+
+.connection-requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.connection-request-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid rgba(115,150,210,.15);
+    border-radius: 14px;
+    background: #111b30;
+}
+
+.connection-request-card h3 {
+    color: #fff;
+    font-size: 14px;
+}
+
+.connection-request-card p {
+    margin-top: 5px;
+    color: #91a2c1;
+    font-size: 12px;
+}
+
+.connection-request-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.connection-request-actions button {
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #087bff, #5548e8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.connection-request-actions button:last-child {
+    border: 1px solid rgba(255,255,255,.12);
+    background: #202a40;
+}
+
+.connection-outgoing-heading {
+    margin-top: 25px;
+    color: #fff;
+    font-size: 15px;
+}
+
+/* EMPTY STATES AND STATUS */
+
+.connection-empty-state {
+    padding: 42px 20px;
+    border: 1px dashed rgba(75, 160, 255, .25);
+    border-radius: 17px;
+    background: rgba(16, 30, 55, .55);
+}
+
+.connection-empty-state > span {
+    color: #36c6ff;
+}
+
+.connection-empty-state h3 {
+    color: #fff;
+}
+
+.connection-empty-state p {
+    color: #91a2c1;
+}
+
+.connections-status {
+    margin-top: 12px;
+    color: #42c8ff;
+    font-size: 13px;
+}
+
+/* MOBILE CONNECTIONS */
+
+@media (max-width: 850px) {
+    .connection-people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #page-connections {
+        padding: 20px 14px;
+    }
+
+    .connections-welcome {
+        min-height: 175px;
+        padding: 23px;
+    }
+
+    .connections-welcome h2 {
+        font-size: 23px;
+    }
+
+    .connections-globe {
+        width: 70px;
+        height: 70px;
+        font-size: 40px;
+    }
+
+    .connections-tabs {
+        gap: 4px;
+    }
+
+    .connection-tab {
+        padding: 12px 7px;
+        font-size: 12px;
+    }
+
+    .connection-people-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .connection-person-card {
+        padding: 22px;
+    }
+
+    .connection-request-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .connection-request-actions {
+        width: 100%;
+    }
+
+    .connection-request-actions button {
+        flex: 1;
+    }
+}
+
+/* END PREMIUM CONNECTIONS DESIGN */
+

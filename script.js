@@ -1157,7 +1157,7 @@ async function runVybexAIStudio() {
     } catch (error) {
         console.error("VYBEX AI Studio:", error);
         content.textContent =
-            "AI Studio could not complete this request. Check the backend connection.";
+            "AI Studio Error: " + (error?.message || String(error));
         aiStudioActions.hidden = true;
 
     } finally {

@@ -284,19 +284,32 @@ async function loadMessages(conversationId) {
         }
     }
 
-    target.innerHTML = messages.map(message => `
-        <div class="vybex-message-bubble ${
-            message.sender_id === currentUser.id ? "mine" : "theirs"
-        }">
+    
+target.innerHTML = messages.map(message => {
+    const mine = message.sender_id === currentUser.id;
+
+    const receipt = !mine ? "" : (
+        message.read_at
+            ? '<span class="vybex-message-receipt read">✓✓</span>'
+            : message.delivered_at
+                ? '<span class="vybex-message-receipt delivered">✓✓</span>'
+                : '<span class="vybex-message-receipt sent">✓</span>'
+    );
+
+    return `
+        <div class="vybex-message-bubble ${mine ? "mine" : "theirs"}">
             <p>${escapeHTML(message.message_text)}</p>
             <small>
                 ${new Date(message.created_at).toLocaleString()}
+                ${receipt}
             </small>
         </div>
-    `).join("") || `
-        <p class="messages-status">
-            No messages yet. Start the conversation.
-        </p>`;
+    `;
+}).join("") || `
+    <p class="messages-status">
+        No messages yet. Start the conversation.
+    </p>`;
+
 
     target.scrollTop = target.scrollHeight;
 }

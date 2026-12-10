@@ -4201,3 +4201,24 @@ img {
     background: rgba(35,150,255,.045);
 }
 /* END DAILY MESSAGE ALLOWANCE */
+/* VYBEX DAILY RESET COUNTDOWN */
+.vybex-reset-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+    color: #55c8ff;
+    font-size: 11px;
+}
+
+.vybex-reset-line strong {
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .5px;
+}
+
+.vybex-reset-line small {
+    color: #91a5c5;
+}
+/* END VYBEX DAILY RESET COUNTDOWN */

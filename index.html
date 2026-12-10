@@ -910,17 +910,17 @@
 </section>
 
 <!-- END VYBEX MUSIC PAGE -->
-        
+
 <!-- =================================
-     AI STUDIO PAGE
+     VYBEX MULTI-MODEL AI STUDIO
 ================================== -->
 
 <section class="page-view" id="page-ai-studio" data-view="ai-studio">
 
     <div class="page-heading">
-        <span class="eyebrow">CREATE WITHOUT LIMITS</span>
-        <h1>VYBEX AI Studio</h1>
-        <p>Turn your imagination into new creative experiences.</p>
+        <span class="eyebrow">VYBEX INTELLIGENCE</span>
+        <h1>AI Studio</h1>
+        <p>One creative space. Multiple AI models. Unlimited possibilities.</p>
     </div>
 
     <div class="ai-studio-layout">
@@ -930,31 +930,66 @@
             <div class="workspace-header">
                 <span>✧</span>
                 <div>
-                    <h2>Creative Workspace</h2>
-                    <p>Start with an idea. Let creativity take shape.</p>
+                    <h2>AI Creative Workspace</h2>
+                    <p>Your ideas, powered by VYBEX intelligence.</p>
                 </div>
             </div>
 
-            <label for="ai-idea-input">Describe your idea</label>
+            <label for="ai-studio-mode">Creative mode</label>
+
+            <select id="ai-studio-mode">
+                <option value="assistant">AI Assistant</option>
+                <option value="ideas">Idea Creator</option>
+                <option value="writing">Writing Creator</option>
+                <option value="story">Story Creator</option>
+                <option value="music">Music Creator</option>
+                <option value="visual">Visual Prompt Creator</option>
+            </select>
+
+            <label for="ai-studio-provider">AI model provider</label>
+
+            <select id="ai-studio-provider">
+                <option value="mock">Demo Mode — Test Engine</option>
+                <option value="auto">Automatic Model Selection</option>
+                <option value="openai">OpenAI</option>
+                <option value="gemini">Google Gemini</option>
+            </select>
+
+            <label for="ai-idea-input">Describe what you want to create</label>
 
             <textarea
                 id="ai-idea-input"
-                placeholder="Describe what you want to create..."
+                placeholder="Tell VYBEX AI Studio what you want to create..."
+                maxlength="12000"
             ></textarea>
 
             <div class="ai-workspace-actions">
-                <button type="button" class="ai-primary-button">
-                    ✧ Generate Idea
+
+                <button
+                    type="button"
+                    class="ai-primary-button"
+                    id="ai-studio-generate">
+                    ✧ Generate
                 </button>
-                <button type="button" class="ai-secondary-button">
+
+                <button
+                    type="button"
+                    class="ai-secondary-button"
+                    id="ai-studio-clear">
                     Clear
                 </button>
+
             </div>
 
-            <div class="ai-result-area" id="ai-result-area">
+            <div
+                class="ai-result-area"
+                id="ai-result-area"
+                aria-live="polite">
+
                 <span>✦</span>
                 <h3>Your creative space</h3>
-                <p>Your generated ideas will appear here.</p>
+                <p>Your AI-generated results will appear here.</p>
+
             </div>
 
         </div>
@@ -963,37 +998,45 @@
 
             <h2>Creative Tools</h2>
 
-            <article class="ai-tool-card">
-                <span>✍</span>
+            <button type="button" class="ai-tool-card" data-ai-mode="ideas">
+                <span>✧</span>
                 <div>
                     <h3>Idea Creator</h3>
-                    <p>Develop fresh concepts and inspiration.</p>
+                    <p>Develop concepts and inspiration.</p>
                 </div>
-            </article>
+            </button>
 
-            <article class="ai-tool-card">
+            <button type="button" class="ai-tool-card" data-ai-mode="writing">
+                <span>✍</span>
+                <div>
+                    <h3>Writing Creator</h3>
+                    <p>Create original written content.</p>
+                </div>
+            </button>
+
+            <button type="button" class="ai-tool-card" data-ai-mode="visual">
                 <span>▧</span>
                 <div>
                     <h3>Visual Creator</h3>
-                    <p>Explore visual concepts and designs.</p>
+                    <p>Develop image prompts and designs.</p>
                 </div>
-            </article>
+            </button>
 
-            <article class="ai-tool-card">
+            <button type="button" class="ai-tool-card" data-ai-mode="music">
                 <span>♫</span>
                 <div>
                     <h3>Music Creator</h3>
-                    <p>Explore musical ideas and creativity.</p>
+                    <p>Develop original musical concepts.</p>
                 </div>
-            </article>
+            </button>
 
-            <article class="ai-tool-card">
+            <button type="button" class="ai-tool-card" data-ai-mode="story">
                 <span>▣</span>
                 <div>
                     <h3>Story Creator</h3>
-                    <p>Develop stories and creative narratives.</p>
+                    <p>Build original stories and scripts.</p>
                 </div>
-            </article>
+            </button>
 
         </aside>
 
@@ -1001,6 +1044,7 @@
 
     <div class="recent-creations">
         <h2>Recent Creations</h2>
+
         <div class="recent-creations-empty">
             <span>✧</span>
             <p>Your creative journey starts here.</p>
@@ -1009,7 +1053,8 @@
 
 </section>
 
-<!-- END AI STUDIO PAGE -->
+<!-- END VYBEX MULTI-MODEL AI STUDIO -->
+
             <!-- =================================
      LEARNING HUB PAGE
 ================================== -->

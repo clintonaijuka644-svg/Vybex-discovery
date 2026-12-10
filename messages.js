@@ -750,6 +750,7 @@ subscribeToConversation(id);
 
     async function sendMessage(event) {
     event.preventDefault();
+       showStatus("TEST: Send button handler reached.");
 
     const input = document.getElementById("vybex-chat-input");
     const form = document.getElementById("vybex-chat-form");

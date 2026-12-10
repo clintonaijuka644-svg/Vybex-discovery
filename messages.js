@@ -904,11 +904,34 @@ subscribeToConversation(id);
     }
 
     newButton?.addEventListener(
+       // VYBEX PERMANENT CHAT EVENT HANDLERS
+
+chatArea.addEventListener("submit", event => {
+    if (event.target.id !== "vybex-chat-form") return;
+
+    sendMessage(event);
+});
+
+chatArea.addEventListener("click", event => {
+    const recordButton = event.target.closest("#vybex-record-voice");
+    const voiceButton = event.target.closest("#vybex-send-voice");
+
+    if (recordButton) {
+        toggleVoiceRecording();
+    }
+
+    if (voiceButton) {
+        sendVoiceMessage();
+    }
+});
+
+// END CHAT EVENT HANDLERS
         "click",
         showAcceptedConnections
     );
 
     search?.addEventListener(
+       
         "input",
         renderConversationList
     );

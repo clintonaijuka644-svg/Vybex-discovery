@@ -302,6 +302,12 @@ async function loadMessages(conversationId) {
 }
 
 
+        
+    function subscribeToConversation(id) {
+        if (realtimeChannel) {
+            supabase.removeChannel(realtimeChannel);
+        }
+
         realtimeChannel = supabase
             .channel("vybex-messages-" + id)
             .on(
@@ -316,6 +322,7 @@ async function loadMessages(conversationId) {
             )
             .subscribe();
     }
+
 
     async function openConversation(id) {
         const conversation = conversations.find(

@@ -613,6 +613,57 @@ vybexAudio.addEventListener("error", () => {
     }
 });
 
+/* MANUAL MUSIC TRACK URL */
+
+const manualTrackForm = document.getElementById("manual-track-form");
+
+if (manualTrackForm) {
+    manualTrackForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const title = document.getElementById("manual-track-title").value.trim();
+        const artist = document.getElementById("manual-track-artist").value.trim();
+        const audioUrl = document.getElementById("manual-track-url").value.trim();
+
+        try {
+            const parsedUrl = new URL(audioUrl);
+
+            if (parsedUrl.protocol !== "https:") {
+                throw new Error("Use a secure HTTPS audio URL.");
+            }
+
+            vybexAudio.pause();
+            vybexAudio.src = parsedUrl.href;
+            vybexAudio.load();
+
+            if (playerTrackTitle) playerTrackTitle.textContent = title;
+            if (playerArtistName) playerArtistName.textContent = artist;
+
+            if (playerAudioStatus) {
+                playerAudioStatus.textContent = "LOADING TRACK...";
+            }
+
+            if (playerPlayButton) {
+                playerPlayButton.disabled = false;
+                playerPlayButton.textContent = "▶";
+            }
+
+            if (playerProgress) {
+                playerProgress.value = 0;
+                playerProgress.disabled = false;
+            }
+
+            if (playerCurrentTime) playerCurrentTime.textContent = "0:00";
+            if (playerDuration) playerDuration.textContent = "0:00";
+
+        } catch (error) {
+            if (playerAudioStatus) {
+                playerAudioStatus.textContent = error.message || "INVALID AUDIO URL";
+            }
+        }
+    });
+                          }
+    
    /* =================================
    VYBEX PROFILE EDITOR
 ================================= */

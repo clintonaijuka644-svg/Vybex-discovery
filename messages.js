@@ -742,44 +742,51 @@ subscribeToConversation(id);
     }
 
     async function sendMessage(event) {
-        event.preventDefault();
+    event.preventDefault();
 
-        const input = document.getElementById(
-            "vybex-chat-input"
-        );
+    const input = document.getElementById("vybex-chat-input");
+    const form = document.getElementById("vybex-chat-form");
+    const button = form?.querySelector('button[type="submit"]');
 
-        const messageText = input?.value.trim();
+    const messageText = input?.value.trim();
 
-        if (!messageText || !activeConversation || !currentUser) {
-            return;
-        }
+    if (!messageText || !activeConversation || !currentUser) {
+        showStatus("Enter a message and open a conversation first.");
+        return;
+    }
 
-        const button = event.currentTarget.querySelector("button");
-        button.disabled = true;
+    if (button) button.disabled = true;
 
+    try {
         const { error } = await supabase
             .from("vybex_messages")
             .insert({
                 conversation_id: activeConversation,
                 sender_id: currentUser.id,
-                message_text: messageText
+                message_text: messageText,
+                message_type: "text"
             });
 
-        button.disabled = false;
-
-        if (error) {
-    if (error.message.includes("Daily free text limit")) {
-        showStatus("You've used your 3 free text messages today. VYBEX Premium unlocks unlimited messaging.");
-    } else {
-        showStatus("Message not sent: " + error.message);
-    }
-    return;
-        }
+        if (error) throw error;
 
         input.value = "";
+
         await loadMessages(activeConversation);
         await loadConversations();
-       await refreshDailyAllowance();
+        await refreshDailyAllowance();
+
+        showStatus("Message sent successfully.");
+    } catch (error) {
+        console.error("VYBEX send error:", error);
+
+        if (error.message?.includes("Daily free text limit")) {
+            showStatus("You've used your 3 free text messages today.");
+        } else {
+            showStatus("Message not sent: " + error.message);
+        }
+    } finally {
+        if (button) button.disabled = false;
+    }
     }
 
     async function showAcceptedConnections() {

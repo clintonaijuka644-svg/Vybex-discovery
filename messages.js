@@ -342,6 +342,25 @@ function subscribeToConversation(id) {
             },
             () => loadMessages(id)
         )
+        .on(
+            "broadcast",
+            { event: "typing" },
+            ({ payload }) => {
+                if (!payload || payload.user_id === currentUser?.id) {
+                    return;
+                }
+
+                const indicator = document.getElementById(
+                    "vybex-typing-indicator"
+                );
+
+                if (indicator) {
+                    indicator.textContent = payload.is_typing
+                        ? "Typing..."
+                        : "";
+                }
+            }
+        )
         .subscribe();
 }
 

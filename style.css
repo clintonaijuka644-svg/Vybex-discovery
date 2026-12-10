@@ -4152,3 +4152,43 @@ img {
     font-style: italic;
 }
 /* END TYPING INDICATOR */
+/* VYBEX VOICE MESSAGES */
+
+.vybex-chat-form button {
+    cursor: pointer;
+}
+
+#vybex-record-voice {
+    min-width: 44px;
+    border-radius: 12px;
+    background: rgba(54, 198, 255, .14);
+    color: #36c6ff;
+    border: 1px solid rgba(54, 198, 255, .3);
+}
+
+#vybex-send-voice {
+    background: #087bce;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#vybex-voice-preview,
+.vybex-message-bubble audio {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 8px 0;
+}
+
+.vybex-voice-preview-wrap {
+    padding: 5px 12px;
+}
+
+#vybex-send-voice[hidden],
+#vybex-voice-preview[hidden] {
+    display: none;
+}
+
+/* END VYBEX VOICE MESSAGES */

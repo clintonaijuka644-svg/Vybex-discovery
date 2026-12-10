@@ -717,7 +717,7 @@ if (manualTrackForm) {
     });
 }
 
-                          }
+                          
     
    /* =================================
    VYBEX PROFILE EDITOR

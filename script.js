@@ -106,6 +106,24 @@ if (pageName === "subscriptions" ||
         });
 
     });
+    // HANDLE PACKAGE SUBSCRIPTION BUTTONS
+document.querySelectorAll('a[href^="#subscriptions/"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+        event.preventDefault();
+
+        const route = link.getAttribute("href").substring(1);
+
+        showPage(route);
+
+        history.pushState(
+            { page: route },
+            "",
+            "#" + route
+        );
+    });
+
+});
 
     // Handle browser back and forward buttons
     window.addEventListener("popstate", () => {

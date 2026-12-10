@@ -529,13 +529,13 @@ async function sendVoiceMessage() {
         await loadMessages(activeConversation);
         await loadConversations();
 
-    } catch (error) {
-        if (error.message.includes("Daily free text limit")) {
-    showStatus("You've used your 3 free text messages today. VYBEX Premium unlocks unlimited messaging.");
-} else {
-    showStatus("Message not sent: " + error.message);
-        }
-    } finally {
+} catch (error) {
+    if (error.message.includes("Daily free voice limit")) {
+        showStatus("You've used your 1 free voice note today. VYBEX Premium unlocks unlimited voice messaging.");
+    } else {
+        showStatus("Voice message not sent: " + error.message);
+    }
+} finally {
         if (button) button.disabled = false;
     }
            }
@@ -683,8 +683,12 @@ subscribeToConversation(id);
         button.disabled = false;
 
         if (error) {
-            showStatus("Message not sent: " + error.message);
-            return;
+    if (error.message.includes("Daily free text limit")) {
+        showStatus("You've used your 3 free text messages today. VYBEX Premium unlocks unlimited messaging.");
+    } else {
+        showStatus("Message not sent: " + error.message);
+    }
+    return;
         }
 
         input.value = "";

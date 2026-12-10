@@ -253,15 +253,31 @@ const end = dayEnd.toISOString();
              new Date(plan.premium_expires_at) > new Date());
 
         if (premium) {
-            target.textContent = "♛ Premium · Unlimited messaging";
-            return;
+    target.innerHTML = "♛ Premium · Unlimited messaging";
+
+    if (dailyResetTimer) {
+        clearInterval(dailyResetTimer);
+        dailyResetTimer = null;
+    }
+
+    return;
         }
 
         const textLeft = Math.max(0, 3 - (texts.count || 0));
         const voiceLeft = Math.max(0, 1 - (voices.count || 0));
+target.innerHTML = `
+    <div>
+        Free allowance today:
+        ${textLeft}/3 text messages ·
+        ${voiceLeft}/1 voice note remaining
+    </div>
+    <div class="vybex-reset-line">
+        Resets in <strong id="vybex-reset-countdown">00:00:00</strong>
+        <small>Uganda time</small>
+    </div>
+`;
 
-        target.textContent =
-            `Free allowance today: ${textLeft}/3 text messages · ${voiceLeft}/1 voice note remaining`;
+startDailyResetCountdown(dayEnd);
     } catch (error) {
         target.textContent = "Daily messaging allowance unavailable.";
         console.error(error);

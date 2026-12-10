@@ -1066,7 +1066,40 @@ function displayRecentCreations() {
         details.textContent = item.mode + " • " + item.date;
         output.textContent = item.output;
 
-        card.append(title, details, output);
+        const openButton = document.createElement("button");
+openButton.type = "button";
+openButton.textContent = "Open Creation";
+
+openButton.addEventListener("click", () => {
+    const result = aiStudioResult.querySelector(".ai-result-placeholder");
+
+    result.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Your Saved Creation";
+
+    const savedOutput = document.createElement("p");
+    savedOutput.textContent = item.output;
+    savedOutput.style.whiteSpace = "pre-wrap";
+
+    result.append(heading, savedOutput);
+
+    lastAIStudioPrompt = item.prompt;
+    lastAIStudioOutput = item.output;
+    aiStudioActions.hidden = false;
+});
+
+const reuseButton = document.createElement("button");
+reuseButton.type = "button";
+reuseButton.textContent = "Reuse Prompt";
+
+reuseButton.addEventListener("click", () => {
+    aiStudioInput.value = item.prompt;
+    aiStudioMode.value = item.mode;
+    aiStudioInput.focus();
+});
+
+card.append(title, details, output, openButton, reuseButton);
         container.appendChild(card);
     });
 }

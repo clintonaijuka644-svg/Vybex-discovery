@@ -699,13 +699,7 @@ async function sendVoiceMessage() {
         await loadMessages(id);
        await refreshDailyAllowance();
 
-        document.getElementById("vybex-chat-form")
-    ?.addEventListener("submit", sendMessage);
-       document.getElementById("vybex-record-voice")
-    ?.addEventListener("click", toggleVoiceRecording);
 
-document.getElementById("vybex-send-voice")
-    ?.addEventListener("click", sendVoiceMessage);
 
 const chatInput = document.getElementById(
     "vybex-chat-input"

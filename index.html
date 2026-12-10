@@ -610,67 +610,91 @@
         Explore music by choosing a genre.
     </div>
 
+<!-- VYBEX MUSIC CATALOGUE -->
+<section class="music-catalogue-section">
 
-    <!-- VYBEX MUSIC CATALOGUE -->
-    <section class="music-catalogue-section">
-
-        <div class="music-section-heading">
-            <div>
-                <span class="eyebrow">THE VYBEX MUSIC LIBRARY</span>
-                <h2>Discover Tracks</h2>
-                <p>Find music from different genres and artists.</p>
-            </div>
-            <span class="music-section-note">MUSIC LIBRARY</span>
+    <div class="music-section-heading">
+        <div>
+            <span class="eyebrow">VYBEX MUSIC</span>
+            <h2>Discover Your Sound</h2>
+            <p>Explore music from different genres and artists.</p>
         </div>
+        <span class="music-section-note">VYBEX LIBRARY</span>
+    </div>
 
-        <div id="music-catalogue-grid" class="music-catalogue-grid">
+    <div class="vybex-music-search">
+        <input
+            type="search"
+            id="vybex-music-search"
+            placeholder="Search tracks, artists or genres..."
+            autocomplete="off"
+        >
+        <span>⌕</span>
+    </div>
+
+    <div class="music-discovery-heading">
+        <h3>Made for your vibe</h3>
+        <p>Choose a sound and explore.</p>
+    </div>
+
+    <div id="music-catalogue-grid" class="music-catalogue-grid">
 
         <article class="music-track-card music-catalogue-card"
-    data-genre="afrobeats"
-    data-track-title="Demo Track 01"
-    data-track-artist="VYBEX Demo Artist">
-    <div class="music-track-art track-art-one">
-        <span>♫</span>
-    </div>
-    <div class="music-track-info">
-        <h3>Demo Track 01</h3>
-        <p>VYBEX Demo Artist</p>
-        <span>AFROBEATS · AUDIO COMING SOON</span>
-    </div>
-</article>
+            data-genre="afrobeats"
+            data-track-title="Demo Track 01"
+            data-track-artist="VYBEX Demo Artist">
+            <div class="music-track-art track-art-one">
+                <span>♫</span>
+                <small>01</small>
+            </div>
+            <div class="music-track-info">
+                <h3>Afro Vibes</h3>
+                <p>VYBEX Demo Artist</p>
+                <span>AFROBEATS · DEMO</span>
+            </div>
+        </article>
 
-<article class="music-track-card music-catalogue-card"
-    data-genre="gospel"
-    data-track-title="Demo Track 02"
-    data-track-artist="VYBEX Demo Artist">
-    <div class="music-track-art track-art-two">
-        <span>✧</span>
-    </div>
-    <div class="music-track-info">
-        <h3>Demo Track 02</h3>
-        <p>VYBEX Demo Artist</p>
-        <span>GOSPEL · AUDIO COMING SOON</span>
-    </div>
-</article>
-<article class="music-track-card music-catalogue-card"
-    data-genre="hip-hop"
-    data-track-title="Demo Track 03"
-    data-track-artist="VYBEX Demo Artist">
-    <div class="music-track-art track-art-three">
-        <span>♪</span>
-    </div>
-    <div class="music-track-info">
-        <h3>Demo Track 03</h3>
-        <p>VYBEX Demo Artist</p>
-        <span>HIP-HOP · AUDIO COMING SOON</span>
-    </div>
-</article>
+        <article class="music-track-card music-catalogue-card"
+            data-genre="gospel"
+            data-track-title="Demo Track 02"
+            data-track-artist="VYBEX Demo Artist">
+            <div class="music-track-art track-art-two">
+                <span>✧</span>
+                <small>02</small>
+            </div>
+            <div class="music-track-info">
+                <h3>Heavenly Sounds</h3>
+                <p>VYBEX Demo Artist</p>
+                <span>GOSPEL · DEMO</span>
+            </div>
+        </article>
 
+        <article class="music-track-card music-catalogue-card"
+            data-genre="hip-hop"
+            data-track-title="Demo Track 03"
+            data-track-artist="VYBEX Demo Artist">
+            <div class="music-track-art track-art-three">
+                <span>♪</span>
+                <small>03</small>
+            </div>
+            <div class="music-track-info">
+                <h3>Urban Motion</h3>
+                <p>VYBEX Demo Artist</p>
+                <span>HIP-HOP · DEMO</span>
+            </div>
+        </article>
 
-        </div>
+    </div>
 
-    </section>
-    <!-- END VYBEX MUSIC CATALOGUE -->
+    <p id="vybex-music-search-status"
+       class="music-genre-status"
+       aria-live="polite">
+       Three demo tracks available.
+    </p>
+
+</section>
+<!-- END VYBEX MUSIC CATALOGUE -->
+
     <!-- VYBEX MUSIC PLAYER -->
 <section class="music-player-section">
 

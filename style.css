@@ -5635,3 +5635,70 @@ img {
     font-weight: bold;
     cursor: pointer;
 }
+/* VYBEX MUSIC DISCOVERY UPGRADE */
+
+.vybex-music-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 28px;
+    padding: 0 16px;
+    min-height: 52px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 15px;
+    background: #11182c;
+    color: #a98cff;
+}
+
+.vybex-music-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 13px;
+}
+
+.vybex-music-search input::placeholder {
+    color: #8992aa;
+}
+
+.vybex-music-search span {
+    font-size: 25px;
+}
+
+.music-discovery-heading {
+    margin-bottom: 14px;
+}
+
+.music-discovery-heading h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.music-discovery-heading p {
+    color: #929bb5;
+    font-size: 12px;
+}
+
+.music-track-art {
+    position: relative;
+    overflow: hidden;
+}
+
+.music-track-art small {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-size: 9px;
+    opacity: .7;
+}
+
+.music-catalogue-card {
+    cursor: pointer;
+}
+
+.music-catalogue-card[hidden] {
+    display: none !important;
+}

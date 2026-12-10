@@ -4808,3 +4808,164 @@ img {
 }
 
 /* END VYBEX MEMBERSHIP BENEFITS DESIGN */
+/* =================================
+   VYBEX CENTRAL SUBSCRIPTION DESIGN
+================================= */
+
+#page-subscriptions {
+    padding: 30px 16px 60px;
+}
+
+.subscription-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.subscription-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subscription-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: rgba(0, 190, 255, 0.12);
+    color: #36cfff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.subscription-heading h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(27px, 6vw, 38px);
+    color: #ffffff;
+}
+
+.subscription-heading p {
+    color: #aab4cc;
+    font-size: 14px;
+}
+
+.subscription-package {
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #151d35, #0c1224);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.subscription-package[hidden] {
+    display: none !important;
+}
+
+.subscription-package h2 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.subscription-package > p {
+    color: #aab4cc;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.subscription-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    margin-top: 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.subscription-option h3 {
+    margin: 0 0 5px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.subscription-option p {
+    margin: 0;
+    color: #aab4cc;
+    font-size: 12px;
+}
+
+.subscription-option strong {
+    color: #43d5ff;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* PLUS */
+.subscription-package[data-package="plus"] {
+    border-color: rgba(40,160,255,0.45);
+}
+
+.subscription-package[data-package="plus"] h2 {
+    color: #48baff;
+}
+
+/* PREMIUM */
+.subscription-package[data-package="premium"] {
+    border-color: rgba(170,100,255,0.5);
+}
+
+.subscription-package[data-package="premium"] h2 {
+    color: #c49aff;
+}
+
+.subscription-package[data-package="premium"] .subscription-option strong {
+    color: #c49aff;
+}
+
+/* ELITE */
+.subscription-package[data-package="elite"] {
+    background: linear-gradient(145deg, #211b0d, #0c0c0c);
+    border-color: rgba(225,185,75,0.55);
+}
+
+.subscription-package[data-package="elite"] h2 {
+    color: #e7c56b;
+}
+
+.subscription-package[data-package="elite"] .subscription-option strong {
+    color: #e7c56b;
+}
+
+.subscription-notice {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    color: #9ba8c2;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    #page-subscriptions {
+        padding: 22px 12px 45px;
+    }
+
+    .subscription-package {
+        padding: 17px;
+    }
+
+    .subscription-option {
+        padding: 14px 11px;
+    }
+
+    .subscription-option strong {
+        font-size: 13px;
+    }
+}
+
+/* END VYBEX CENTRAL SUBSCRIPTION DESIGN */

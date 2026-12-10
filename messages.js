@@ -149,7 +149,84 @@ const preview = !item.lastMessage
                 </p>
             </div>`;
     }
+async function refreshDailyAllowance() {
+    const target = document.getElementById(
+        "vybex-daily-allowance"
+    );
 
+    if (!target || !currentUser) return;
+
+    target.textContent = "Checking today's messaging allowance...";
+
+    try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Africa/Kampala",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).formatToParts(new Date());
+
+        const date = Object.fromEntries(
+            parts.map(part => [part.type, part.value])
+        );
+
+        const dayStart = new Date(
+            `${date.year}-${date.month}-${date.day}T00:00:00+03:00`
+        );
+
+        const start = dayStart.toISOString();
+        const end = new Date(
+            dayStart.getTime() + 86400000
+        ).toISOString();
+
+        const [membership, texts, voices] = await Promise.all([
+            supabase
+                .from("vybex_memberships")
+                .select("plan_status, premium_expires_at")
+                .eq("user_id", currentUser.id)
+                .maybeSingle(),
+
+            supabase
+                .from("vybex_messages")
+                .select("id", { count: "exact", head: true })
+                .eq("sender_id", currentUser.id)
+                .eq("message_type", "text")
+                .gte("created_at", start)
+                .lt("created_at", end),
+
+            supabase
+                .from("vybex_messages")
+                .select("id", { count: "exact", head: true })
+                .eq("sender_id", currentUser.id)
+                .eq("message_type", "voice")
+                .gte("created_at", start)
+                .lt("created_at", end)
+        ]);
+
+        if (membership.error || texts.error || voices.error) {
+            throw new Error("Could not retrieve your messaging allowance.");
+        }
+
+        const plan = membership.data;
+        const premium = plan?.plan_status === "premium" &&
+            (!plan.premium_expires_at ||
+             new Date(plan.premium_expires_at) > new Date());
+
+        if (premium) {
+            target.textContent = "♛ Premium · Unlimited messaging";
+            return;
+        }
+
+        const textLeft = Math.max(0, 3 - (texts.count || 0));
+        const voiceLeft = Math.max(0, 1 - (voices.count || 0));
+
+        target.textContent =
+            `Free allowance today: ${textLeft}/3 text messages · ${voiceLeft}/1 voice note remaining`;
+    } catch (error) {
+        target.textContent = "Daily messaging allowance unavailable.";
+        console.error(error);
+    }
+                               }
     async function loadConversations() {
         if (!currentUser) {
             conversations = [];

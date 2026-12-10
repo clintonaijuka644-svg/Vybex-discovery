@@ -315,26 +315,35 @@ target.innerHTML = messages.map(message => {
 }
 
 
-        
-    function subscribeToConversation(id) {
-        if (realtimeChannel) {
-            supabase.removeChannel(realtimeChannel);
-        }
-
-        realtimeChannel = supabase
-            .channel("vybex-messages-" + id)
-            .on(
-                "postgres_changes",
-                {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "vybex_messages",
-                    filter: "conversation_id=eq." + id
-                },
-                () => loadMessages(id)
-            )
-            .subscribe();
+function subscribeToConversation(id) {
+    if (realtimeChannel) {
+        supabase.removeChannel(realtimeChannel);
     }
+
+    realtimeChannel = supabase
+        .channel("vybex-messages-" + id)
+        .on(
+            "postgres_changes",
+            {
+                event: "INSERT",
+                schema: "public",
+                table: "vybex_messages",
+                filter: "conversation_id=eq." + id
+            },
+            () => loadMessages(id)
+        )
+        .on(
+            "postgres_changes",
+            {
+                event: "UPDATE",
+                schema: "public",
+                table: "vybex_messages",
+                filter: "conversation_id=eq." + id
+            },
+            () => loadMessages(id)
+        )
+        .subscribe();
+}
 
 
     async function openConversation(id) {

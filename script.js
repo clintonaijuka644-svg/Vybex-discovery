@@ -484,16 +484,23 @@ function formatPlayerTime(seconds) {
     return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-// Load the test audio when a catalogue card is selected.
+/* LOAD SELECTED VYBEX MUSIC TRACK */
+
 musicCatalogueCards.forEach(card => {
     card.addEventListener("click", () => {
 
+        const trackTitle =
+            card.dataset.trackTitle || "Untitled Track";
+
+        const trackArtist =
+            card.dataset.trackArtist || "Unknown Artist";
+
         if (playerTrackTitle) {
-            playerTrackTitle.textContent = "VYBEX Audio Test";
+            playerTrackTitle.textContent = trackTitle;
         }
 
         if (playerArtistName) {
-            playerArtistName.textContent = "VYBEX Test Library";
+            playerArtistName.textContent = trackArtist;
         }
 
         const artwork = card.querySelector(".music-track-art");
@@ -522,10 +529,26 @@ musicCatalogueCards.forEach(card => {
             playerProgress.value = 0;
         }
 
-        if (playerCurrentTime) playerCurrentTime.textContent = "0:00";
-        if (playerDuration) playerDuration.textContent = "0:00";
+        if (playerCurrentTime) {
+            playerCurrentTime.textContent = "0:00";
+        }
+
+        if (playerDuration) {
+            playerDuration.textContent = "0:00";
+        }
+
+        const playerSection =
+            document.querySelector(".music-player-section");
+
+        if (playerSection) {
+            playerSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
     });
 });
+
 
 // Play and pause.
 if (playerPlayButton) {

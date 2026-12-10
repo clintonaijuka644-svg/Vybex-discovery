@@ -4608,3 +4608,203 @@ img {
 
 /* END VYBEX ELITE DESIGN */
 
+/* =================================
+   VYBEX MEMBERSHIP BENEFITS DESIGN
+================================== */
+
+#page-membership-benefits {
+    color: #edf2ff;
+}
+
+#page-membership-benefits .page-heading .eyebrow {
+    color: #48caff;
+}
+
+#page-membership-benefits .page-heading h1 {
+    color: #ffffff;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 800;
+}
+
+#page-membership-benefits .page-heading p {
+    color: #a9bad5;
+    line-height: 1.7;
+}
+
+.membership-intro {
+    margin: 30px 0 22px;
+    text-align: center;
+}
+
+.membership-intro h2 {
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.membership-intro p {
+    color: #9eafca;
+    font-size: 13px;
+}
+
+.membership-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.membership-plan {
+    padding: 22px 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #151e32, #0d1424);
+    border: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.membership-plan:hover {
+    transform: translateY(-4px);
+}
+
+.membership-plan-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 14px;
+}
+
+.membership-plan h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.membership-plan > p {
+    color: #aab9d0;
+    font-size: 12px;
+    line-height: 1.6;
+    min-height: 38px;
+}
+
+.membership-plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    flex: 1;
+}
+
+.membership-plan li {
+    color: #d0daeb;
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.membership-plan li::before {
+    content: "✓";
+    margin-right: 8px;
+    font-weight: 800;
+}
+
+.membership-plan-button {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+.membership-plan-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+/* PLUS */
+
+.plus-plan {
+    border-color: rgba(35,160,255,.35);
+}
+
+.plus-plan .membership-plan-label,
+.plus-plan li::before {
+    color: #42caff;
+}
+
+.plus-plan .membership-plan-button {
+    background: linear-gradient(110deg, #087bff, #00bce8);
+    color: #ffffff;
+}
+
+/* PREMIUM */
+
+.premium-plan {
+    border-color: rgba(170,130,255,.4);
+    background: linear-gradient(145deg, #201a38, #111326);
+}
+
+.premium-plan .membership-plan-label,
+.premium-plan li::before {
+    color: #c5a2ff;
+}
+
+.premium-plan .membership-plan-button {
+    background: linear-gradient(110deg, #7650d8, #b17aff);
+    color: #ffffff;
+}
+
+/* ELITE */
+
+.elite-plan {
+    border-color: rgba(225,180,75,.4);
+    background: linear-gradient(145deg, #261f12, #12100c);
+}
+
+.elite-plan .membership-plan-label,
+.elite-plan li::before {
+    color: #edc45f;
+}
+
+.elite-plan .membership-plan-button {
+    background: linear-gradient(110deg, #a97819, #edc45f);
+    color: #171107;
+}
+
+/* MEMBERSHIP NOTE */
+
+.membership-note {
+    margin: 24px auto 10px;
+    max-width: 650px;
+    text-align: center;
+    color: #899bb7;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .membership-comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .membership-plan {
+        padding: 22px;
+    }
+
+    .membership-plan > p {
+        min-height: auto;
+    }
+
+    .membership-plan li {
+        font-size: 12px;
+    }
+}
+
+/* END VYBEX MEMBERSHIP BENEFITS DESIGN */

@@ -1154,10 +1154,24 @@ async function runVybexAIStudio() {
         saveRecentCreation(prompt, lastAIStudioOutput, aiStudioMode.value);
         aiStudioActions.hidden = false;
 
-    } catch (error) {
+        } catch (error) {
         console.error("VYBEX AI Studio:", error);
-        content.textContent =
-            "AI Studio Error: " + (error?.message || String(error));
+
+        let detail = error?.message || String(error);
+
+        try {
+            if (error?.context?.clone) {
+                const responseBody = await error.context.clone().json();
+                detail =
+                    responseBody?.error ||
+                    responseBody?.message ||
+                    JSON.stringify(responseBody);
+            }
+        } catch (parseError) {
+            console.log("Could not read detailed error response.");
+        }
+
+        content.textContent = "AI Studio Error: " + detail;
         aiStudioActions.hidden = true;
 
     } finally {

@@ -70,6 +70,18 @@ if (pageName === "subscriptions" ||
                 page === targetPage
             );
         });
+        // SHOW ONLY THE SELECTED SUBSCRIPTION PACKAGE
+if (pageName === "subscriptions") {
+    document.querySelectorAll(
+        "#page-subscriptions .subscription-package"
+    ).forEach(packageSection => {
+
+        packageSection.hidden =
+            packageSection.dataset.package !==
+            window.vybexSelectedPackage;
+
+    });
+}
 
         // Highlight the selected navigation link
         navigationLinks.forEach(link => {

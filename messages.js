@@ -107,10 +107,11 @@
             const profile = item.profile || {};
             const name = profile.display_name ||
                 profile.username || "VYBEX member";
-
-            const preview = item.lastMessage?.message_text ||
-                "Start a conversation";
-
+const preview = !item.lastMessage
+    ? "Start a conversation"
+    : item.lastMessage.message_type === "voice"
+        ? "🎤 Voice message"
+        : item.lastMessage.message_text;
             return `
                 <button
                     type="button"

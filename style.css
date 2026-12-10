@@ -4969,3 +4969,176 @@ img {
 }
 
 /* END VYBEX CENTRAL SUBSCRIPTION DESIGN */
+
+/* =================================
+   VYBEX PAYMENT METHODS DESIGN
+================================= */
+
+.payment-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 35px 20px 55px;
+}
+
+.payment-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.payment-heading h1 {
+    color: #ffffff;
+    font-size: 30px;
+    margin: 15px 0 8px;
+}
+
+.payment-heading p {
+    color: #aab4cc;
+    font-size: 14px;
+}
+
+.payment-order-summary {
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #142440, #101629);
+    border: 1px solid rgba(67,213,255,0.3);
+    margin-bottom: 25px;
+}
+
+.payment-order-summary h2 {
+    font-size: 16px;
+    color: #ffffff;
+    margin: 0 0 15px;
+}
+
+.payment-order-summary p {
+    color: #b8c4dc;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.payment-order-summary strong {
+    display: block;
+    color: #43d5ff;
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+.payment-method-list {
+    display: grid;
+    gap: 13px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    color: #ffffff;
+    background: #121a2c;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-method:hover,
+.payment-method.selected {
+    border-color: #43d5ff;
+    background: #172a40;
+}
+
+.payment-method-icon {
+    font-size: 27px;
+}
+
+.payment-method > span:nth-child(2) {
+    flex: 1;
+}
+
+.payment-method strong,
+.payment-method small {
+    display: block;
+}
+
+.payment-method strong {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.payment-method small {
+    color: #aab4cc;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.payment-method-status {
+    padding: 15px;
+    margin-top: 22px;
+    border-radius: 12px;
+    color: #aab4cc;
+    background: rgba(255,255,255,0.04);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.checkout-back-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #43d5ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.subscription-option.plan-select {
+    width: 100%;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.subscription-option.plan-select > span:first-child {
+    flex: 1;
+}
+
+.subscription-option.plan-select strong,
+.subscription-option.plan-select small {
+    display: block;
+}
+
+.subscription-option.plan-select small {
+    margin-top: 5px;
+    color: #aab4cc;
+    font-size: 12px;
+}
+
+.subscription-option.plan-select b {
+    color: #43d5ff;
+    white-space: nowrap;
+}
+
+.subscription-option.plan-select:hover {
+    border-color: #43d5ff;
+    background: rgba(67,213,255,0.09);
+}
+
+@media (max-width: 480px) {
+    .payment-container {
+        padding: 25px 13px 40px;
+    }
+
+    .payment-heading h1 {
+        font-size: 25px;
+    }
+
+    .payment-method {
+        padding: 15px 12px;
+    }
+}
+
+/* END VYBEX PAYMENT METHODS DESIGN */
+

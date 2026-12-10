@@ -25,6 +25,7 @@
     let conversations = [];
     let activeConversation = null;
     let realtimeChannel = null;
+   let typingTimer = null;
 
     const escapeHTML = value =>
         String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -426,6 +427,8 @@ const chatInput = document.getElementById(
 chatInput?.addEventListener("input", () => {
     if (!realtimeChannel || !currentUser) return;
 
+    clearTimeout(typingTimer);
+
     realtimeChannel.send({
         type: "broadcast",
         event: "typing",
@@ -434,6 +437,17 @@ chatInput?.addEventListener("input", () => {
             is_typing: chatInput.value.trim().length > 0
         }
     });
+
+    typingTimer = setTimeout(() => {
+        realtimeChannel?.send({
+            type: "broadcast",
+            event: "typing",
+            payload: {
+                user_id: currentUser.id,
+                is_typing: false
+            }
+        });
+    }, 1500);
 });
 
 subscribeToConversation(id);

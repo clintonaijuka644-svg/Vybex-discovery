@@ -235,7 +235,12 @@ document.querySelectorAll(".plan-select").forEach(button => {
             planName + " Plan · " + duration;
 
         document.getElementById("checkout-price").textContent =
-            "UGX " + price.toLocaleString("en-UG");
+    "UGX " + price.toLocaleString("en-UG");
+
+document.getElementById("checkout-reference-note").textContent =
+    "Reference price in UGX. Your payment provider will determine any supported currency conversion.";
+
+updateVybexCurrency();
 
         document.getElementById("checkout-back-link").href =
             "#subscriptions/" + packageName.toLowerCase();

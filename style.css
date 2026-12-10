@@ -3569,4 +3569,206 @@ img {
 }
 
 /* END VYBEX PROFILE ACCOUNT GATE */
+
+/* =================================
+   VYBEX PRIVATE MESSAGING STYLES
+================================= */
+
+.messages-status {
+    color: #8da4c8;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.vybex-conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.vybex-conversation-item:hover,
+.vybex-conversation-item.active {
+    background: rgba(35,120,255,0.13);
+}
+
+.vybex-message-avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#087bff,#853cff);
+    color: white;
+    font-weight: 800;
+}
+
+.vybex-conversation-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vybex-conversation-copy strong {
+    color: #fff;
+    font-size: 13px;
+}
+
+.vybex-conversation-copy small {
+    overflow: hidden;
+    color: #91a2c1;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vybex-chat-panel {
+    display: flex;
+    height: 100%;
+    min-height: 430px;
+    flex-direction: column;
+}
+
+.vybex-chat-header {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 17px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.vybex-chat-header strong {
+    color: white;
+    font-size: 15px;
+}
+
+.vybex-chat-header small {
+    color: #91a2c1;
+    font-size: 11px;
+}
+
+.vybex-chat-messages {
+    display: flex;
+    flex: 1;
+    min-height: 250px;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.vybex-message-bubble {
+    max-width: 78%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.vybex-message-bubble.mine {
+    align-self: flex-end;
+    background: linear-gradient(120deg,#087bff,#5145db);
+    color: white;
+}
+
+.vybex-message-bubble.theirs {
+    align-self: flex-start;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: #141d32;
+    color: #e8efff;
+}
+
+.vybex-message-bubble p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.vybex-message-bubble small {
+    display: block;
+    margin-top: 7px;
+    color: rgba(255,255,255,0.65);
+    font-size: 9px;
+}
+
+.vybex-chat-form {
+    display: flex;
+    gap: 9px;
+    padding: 13px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.vybex-chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid rgba(120,150,200,0.2);
+    border-radius: 10px;
+    outline: none;
+    background: #0c1427;
+    color: white;
+}
+
+.vybex-chat-form button,
+.vybex-start-chat {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(110deg,#087bff,#7540ed);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vybex-chat-form button:disabled {
+    opacity: 0.5;
+}
+
+.vybex-new-chat {
+    padding: 20px;
+}
+
+.vybex-new-chat h2 {
+    color: white;
+    font-size: 18px;
+}
+
+.vybex-new-chat > p {
+    color: #91a2c1;
+    font-size: 12px;
+}
+
+#vybex-accepted-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.vybex-start-chat {
+    width: 100%;
+    text-align: left;
+}
+
+@media (max-width: 650px) {
+    .vybex-chat-panel {
+        min-height: 380px;
+    }
+
+    .vybex-message-bubble {
+        max-width: 88%;
+    }
+}
+
+/* END VYBEX PRIVATE MESSAGING STYLES */
+
    

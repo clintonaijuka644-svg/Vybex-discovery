@@ -28,7 +28,28 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     function showPage(pageName) {
+// PROTECT SUBSCRIPTION PAGE
+if (pageName === "subscriptions" ||
+    pageName.startsWith("subscriptions/")) {
 
+    const selectedPackage = pageName.split("/")[1];
+
+    if (!["plus", "premium", "elite"].includes(selectedPackage)) {
+        alert(
+            "VYBEX Subscription Access\n\n" +
+            "Please choose a membership package first.\n\n" +
+            "Select Plus, Premium or Elite to continue."
+        );
+
+        history.replaceState(
+            { page: "membership-benefits" },
+            "",
+            "#membership-benefits"
+        );
+
+        pageName = "membership-benefits";
+    }
+}
         const targetPage = Array.from(pages).find(
             page => page.dataset.view === pageName
         );

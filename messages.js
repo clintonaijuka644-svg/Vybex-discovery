@@ -651,6 +651,12 @@ async function sendVoiceMessage() {
                 >
                     <p>Loading messages...</p>
                 </div>
+                <div
+    id="vybex-daily-allowance"
+    class="vybex-daily-allowance"
+>
+    Checking today's messaging allowance...
+</div>
 
                 
 <div

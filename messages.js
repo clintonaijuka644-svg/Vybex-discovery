@@ -1,1 +1,531 @@
 
+/* =================================
+   VYBEX PRIVATE MESSAGING
+================================= */
+
+(() => {
+    "use strict";
+
+    const supabase = window.vybexSupabase;
+    const list = document.getElementById("messages-list");
+    const chatArea = document.querySelector(
+        "#page-messages .messages-chat-area"
+    );
+    const search = document.getElementById("message-search");
+    const newButton = document.querySelector(
+        "#page-messages .messages-sidebar-header button"
+    );
+
+    if (!supabase || !list || !chatArea) {
+        console.error("VYBEX Messages could not initialize.");
+        return;
+    }
+
+    let currentUser = null;
+    let conversations = [];
+    let activeConversation = null;
+    let realtimeChannel = null;
+
+    const escapeHTML = value =>
+        String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+
+    function showStatus(message) {
+        let element = document.getElementById(
+            "vybex-message-status"
+        );
+
+        if (!element) {
+            element = document.createElement("p");
+            element.id = "vybex-message-status";
+            element.className = "messages-status";
+
+            document.querySelector(
+                "#page-messages .page-heading"
+            )?.appendChild(element);
+        }
+
+        element.textContent = message;
+    }
+
+    function otherUserId(conversation) {
+        return conversation.user_one === currentUser.id
+            ? conversation.user_two
+            : conversation.user_one;
+    }
+
+    async function getProfiles(ids) {
+        if (!ids.length) return {};
+
+        const { data, error } = await supabase
+            .from("vybex_profiles")
+            .select("id, display_name, username")
+            .in("id", ids);
+
+        if (error) throw error;
+
+        return Object.fromEntries(
+            (data || []).map(profile => [profile.id, profile])
+        );
+    }
+
+    function renderConversationList() {
+        const query = (search?.value || "")
+            .trim()
+            .toLowerCase();
+
+        const filtered = conversations.filter(item => {
+            const profile = item.profile || {};
+
+            return !query || [
+                profile.display_name,
+                profile.username
+            ].some(value =>
+                String(value || "")
+                    .toLowerCase()
+                    .includes(query)
+            );
+        });
+
+        if (!filtered.length) {
+            list.innerHTML = `
+                <div class="messages-empty">
+                    <span>✉</span>
+                    <h3>No conversations yet</h3>
+                    <p>Your accepted connections will appear here.</p>
+                </div>`;
+            return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+            const profile = item.profile || {};
+            const name = profile.display_name ||
+                profile.username || "VYBEX member";
+
+            const preview = item.lastMessage?.message_text ||
+                "Start a conversation";
+
+            return `
+                <button
+                    type="button"
+                    class="vybex-conversation-item ${
+                        activeConversation === item.id ? "active" : ""
+                    }"
+                    data-conversation-id="${escapeHTML(item.id)}"
+                >
+                    <span class="vybex-message-avatar">
+                        ${escapeHTML(name.charAt(0).toUpperCase())}
+                    </span>
+                    <span class="vybex-conversation-copy">
+                        <strong>${escapeHTML(name)}</strong>
+                        <small>${escapeHTML(preview)}</small>
+                    </span>
+                </button>`;
+        }).join("");
+
+        list.querySelectorAll("[data-conversation-id]")
+            .forEach(button => {
+                button.addEventListener("click", () => {
+                    openConversation(button.dataset.conversationId);
+                });
+            });
+    }
+
+    function showEmptyChat() {
+        chatArea.innerHTML = `
+            <div class="messages-chat-empty">
+                <div class="messages-chat-icon">✉</div>
+                <h2>Your conversations start here</h2>
+                <p>
+                    Choose New message to contact one of your
+                    accepted connections.
+                </p>
+            </div>`;
+    }
+
+    async function loadConversations() {
+        if (!currentUser) {
+            conversations = [];
+
+            list.innerHTML = `
+                <div class="messages-empty">
+                    <span>🔒</span>
+                    <h3>Sign in to view messages</h3>
+                    <p>Your private conversations are available after signing in.</p>
+                </div>`;
+
+            chatArea.innerHTML = `
+                <div class="messages-chat-empty">
+                    <h2>Private messaging</h2>
+                    <p>Sign in to continue.</p>
+                </div>`;
+
+            showStatus("");
+            return;
+        }
+
+        showStatus("Loading your conversations...");
+
+        const { data, error } = await supabase
+            .from("vybex_conversations")
+            .select("id, user_one, user_two, created_at")
+            .or(
+                `user_one.eq.${currentUser.id},user_two.eq.${currentUser.id}`
+            )
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            showStatus("Could not load conversations: " + error.message);
+            return;
+        }
+
+        const rows = data || [];
+        let profiles = {};
+
+        try {
+            profiles = await getProfiles([
+                ...new Set(rows.map(otherUserId))
+            ]);
+        } catch (error) {
+            showStatus("Could not load member profiles: " + error.message);
+            return;
+        }
+
+        let messages = [];
+        const ids = rows.map(row => row.id);
+
+        if (ids.length) {
+            const result = await supabase
+                .from("vybex_messages")
+                .select("id, conversation_id, sender_id, message_text, created_at")
+                .in("conversation_id", ids)
+                .order("created_at", { ascending: false });
+
+            if (!result.error) {
+                messages = result.data || [];
+            }
+        }
+
+        conversations = rows.map(row => ({
+            ...row,
+            profile: profiles[otherUserId(row)] || {},
+            lastMessage: messages.find(
+                message => message.conversation_id === row.id
+            ) || null
+        }));
+
+        showStatus("");
+        renderConversationList();
+
+        if (activeConversation &&
+            conversations.some(row => row.id === activeConversation)) {
+            await openConversation(activeConversation);
+        } else if (!conversations.length) {
+            showEmptyChat();
+        }
+    }
+
+    async function loadMessages(conversationId) {
+        const target = document.getElementById(
+            "vybex-chat-messages"
+        );
+
+        if (!target) return;
+
+        const { data, error } = await supabase
+            .from("vybex_messages")
+            .select("id, sender_id, message_text, created_at")
+            .eq("conversation_id", conversationId)
+            .order("created_at", { ascending: true });
+
+        if (error) {
+            target.textContent =
+                "Could not load messages: " + error.message;
+            return;
+        }
+
+        target.innerHTML = (data || []).map(message => `
+            <div class="vybex-message-bubble ${
+                message.sender_id === currentUser.id ? "mine" : "theirs"
+            }">
+                <p>${escapeHTML(message.message_text)}</p>
+                <small>
+                    ${new Date(message.created_at).toLocaleString()}
+                </small>
+            </div>
+        `).join("") || `
+            <p class="messages-status">
+                No messages yet. Start the conversation.
+            </p>`;
+
+        target.scrollTop = target.scrollHeight;
+    }
+
+    function subscribeToConversation(id) {
+        if (realtimeChannel) {
+            supabase.removeChannel(realtimeChannel);
+        }
+
+        realtimeChannel = supabase
+            .channel("vybex-messages-" + id)
+            .on(
+                "postgres_changes",
+                {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "vybex_messages",
+                    filter: "conversation_id=eq." + id
+                },
+                () => loadMessages(id)
+            )
+            .subscribe();
+    }
+
+    async function openConversation(id) {
+        const conversation = conversations.find(
+            item => item.id === id
+        );
+
+        if (!conversation) return;
+
+        activeConversation = id;
+        renderConversationList();
+
+        const profile = conversation.profile || {};
+        const name = profile.display_name ||
+            profile.username || "VYBEX member";
+
+        chatArea.innerHTML = `
+            <div class="vybex-chat-panel">
+                <div class="vybex-chat-header">
+                    <strong>${escapeHTML(name)}</strong>
+                    <small>
+                        @${escapeHTML(profile.username || "member")}
+                    </small>
+                </div>
+
+                <div
+                    class="vybex-chat-messages"
+                    id="vybex-chat-messages"
+                >
+                    <p>Loading messages...</p>
+                </div>
+
+                <form
+                    class="vybex-chat-form"
+                    id="vybex-chat-form"
+                >
+                    <input
+                        id="vybex-chat-input"
+                        maxlength="5000"
+                        autocomplete="off"
+                        placeholder="Write a message..."
+                        required
+                    >
+                    <button type="submit">Send</button>
+                </form>
+            </div>`;
+
+        await loadMessages(id);
+
+        document.getElementById("vybex-chat-form")
+            ?.addEventListener("submit", sendMessage);
+
+        subscribeToConversation(id);
+    }
+
+    async function sendMessage(event) {
+        event.preventDefault();
+
+        const input = document.getElementById(
+            "vybex-chat-input"
+        );
+
+        const messageText = input?.value.trim();
+
+        if (!messageText || !activeConversation || !currentUser) {
+            return;
+        }
+
+        const button = event.currentTarget.querySelector("button");
+        button.disabled = true;
+
+        const { error } = await supabase
+            .from("vybex_messages")
+            .insert({
+                conversation_id: activeConversation,
+                sender_id: currentUser.id,
+                message_text: messageText
+            });
+
+        button.disabled = false;
+
+        if (error) {
+            showStatus("Message not sent: " + error.message);
+            return;
+        }
+
+        input.value = "";
+        await loadMessages(activeConversation);
+        await loadConversations();
+    }
+
+    async function showAcceptedConnections() {
+        if (!currentUser) {
+            showStatus("Please sign in first.");
+            return;
+        }
+
+        showStatus("Loading accepted connections...");
+
+        const { data: links, error } = await supabase
+            .from("vybex_connections")
+            .select("requester_id, recipient_id")
+            .eq("status", "accepted")
+            .or(
+                `requester_id.eq.${currentUser.id},recipient_id.eq.${currentUser.id}`
+            );
+
+        if (error) {
+            showStatus("Could not load connections: " + error.message);
+            return;
+        }
+
+        const ids = [...new Set((links || []).map(link =>
+            link.requester_id === currentUser.id
+                ? link.recipient_id
+                : link.requester_id
+        ))];
+
+        if (!ids.length) {
+            chatArea.innerHTML = `
+                <div class="messages-chat-empty">
+                    <h2>No accepted connections yet</h2>
+                    <p>
+                        You can message someone after they accept
+                        your VYBEX connection request.
+                    </p>
+                </div>`;
+            showStatus("");
+            return;
+        }
+
+        let profiles;
+
+        try {
+            profiles = await getProfiles(ids);
+        } catch (error) {
+            showStatus("Could not load profiles: " + error.message);
+            return;
+        }
+
+        chatArea.innerHTML = `
+            <div class="vybex-new-chat">
+                <h2>Start a conversation</h2>
+                <p>Only accepted connections can be messaged.</p>
+                <div id="vybex-accepted-list"></div>
+            </div>`;
+
+        const target = document.getElementById(
+            "vybex-accepted-list"
+        );
+
+        ids.forEach(id => {
+            const profile = profiles[id] || {};
+            const name = profile.display_name ||
+                profile.username || "VYBEX member";
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "vybex-start-chat";
+            button.textContent = name +
+                (profile.username ? "  @" + profile.username : "");
+
+            button.addEventListener("click", () => {
+                startConversation(id);
+            });
+
+            target.appendChild(button);
+        });
+
+        showStatus("");
+    }
+
+    async function startConversation(otherId) {
+        const pair = [currentUser.id, otherId].sort();
+
+        const { data: existing, error: findError } = await supabase
+            .from("vybex_conversations")
+            .select("id")
+            .eq("user_one", pair[0])
+            .eq("user_two", pair[1])
+            .maybeSingle();
+
+        if (findError) {
+            showStatus("Could not check conversation: " + findError.message);
+            return;
+        }
+
+        let conversationId = existing?.id;
+
+        if (!conversationId) {
+            const { data, error } = await supabase
+                .from("vybex_conversations")
+                .insert({
+                    user_one: pair[0],
+                    user_two: pair[1]
+                })
+                .select("id")
+                .single();
+
+            if (error) {
+                showStatus("Could not start conversation: " + error.message);
+                return;
+            }
+
+            conversationId = data.id;
+        }
+
+        await loadConversations();
+        await openConversation(conversationId);
+    }
+
+    newButton?.addEventListener(
+        "click",
+        showAcceptedConnections
+    );
+
+    search?.addEventListener(
+        "input",
+        renderConversationList
+    );
+
+    supabase.auth.getSession().then(({ data, error }) => {
+        if (error) {
+            showStatus("Could not check sign-in status.");
+            return;
+        }
+
+        currentUser = data.session?.user || null;
+        loadConversations();
+    });
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        activeConversation = null;
+
+        if (realtimeChannel) {
+            supabase.removeChannel(realtimeChannel);
+            realtimeChannel = null;
+        }
+
+        loadConversations();
+    });
+
+})();
+                               

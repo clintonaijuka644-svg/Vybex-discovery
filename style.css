@@ -4142,3 +4142,13 @@ img {
     color: #36a8ff;
 }
 /* END MESSAGE RECEIPTS */
+/* VYBEX TYPING INDICATOR */
+.vybex-typing-indicator {
+    min-height: 20px;
+    padding: 3px 14px;
+    color: #36c6ff;
+    font-size: 12px;
+    font-weight: 600;
+    font-style: italic;
+}
+/* END TYPING INDICATOR */

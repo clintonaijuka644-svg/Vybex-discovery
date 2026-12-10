@@ -230,46 +230,77 @@
         }
     }
 
-    async function loadMessages(conversationId) {
-        const target = document.getElementById(
-            "vybex-chat-messages"
-        );
+async function loadMessages(conversationId) {
+    const target = document.getElementById(
+        "vybex-chat-messages"
+    );
 
-        if (!target) return;
+    if (!target || !currentUser) return;
 
-        const { data, error } = await supabase
-            .from("vybex_messages")
-            .select("id, sender_id, message_text, created_at, delivered_at, read_at")
-            .eq("conversation_id", conversationId)
-            .order("created_at", { ascending: true });
+    const { data, error } = await supabase
+        .from("vybex_messages")
+        .select("id, sender_id, message_text, created_at, delivered_at, read_at")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
 
-        if (error) {
-            target.textContent =
-                "Could not load messages: " + error.message;
-            return;
-        }
-
-        target.innerHTML = (data || []).map(message => `
-            <div class="vybex-message-bubble ${
-                message.sender_id === currentUser.id ? "mine" : "theirs"
-            }">
-                <p>${escapeHTML(message.message_text)}</p>
-                <small>
-                    ${new Date(message.created_at).toLocaleString()}
-                </small>
-            </div>
-        `).join("") || `
-            <p class="messages-status">
-                No messages yet. Start the conversation.
-            </p>`;
-
-        target.scrollTop = target.scrollHeight;
+    if (error) {
+        target.textContent =
+            "Could not load messages: " + error.message;
+        return;
     }
 
-    function subscribeToConversation(id) {
-        if (realtimeChannel) {
-            supabase.removeChannel(realtimeChannel);
+    const messages = data || [];
+
+    const unreadIds = messages
+        .filter(message =>
+            message.sender_id !== currentUser.id &&
+            !message.read_at
+        )
+        .map(message => message.id);
+
+    if (unreadIds.length) {
+        const now = new Date().toISOString();
+
+        const { error: receiptError } = await supabase
+            .from("vybex_messages")
+            .update({
+                delivered_at: now,
+                read_at: now
+            })
+            .in("id", unreadIds);
+
+        if (!receiptError) {
+            messages.forEach(message => {
+                if (unreadIds.includes(message.id)) {
+                    message.delivered_at = now;
+                    message.read_at = now;
+                }
+            });
+        } else {
+            console.error(
+                "Could not update message receipts:",
+                receiptError
+            );
         }
+    }
+
+    target.innerHTML = messages.map(message => `
+        <div class="vybex-message-bubble ${
+            message.sender_id === currentUser.id ? "mine" : "theirs"
+        }">
+            <p>${escapeHTML(message.message_text)}</p>
+            <small>
+                ${new Date(message.created_at).toLocaleString()}
+            </small>
+        </div>
+    `).join("") || `
+        <p class="messages-status">
+            No messages yet. Start the conversation.
+        </p>`;
+
+    target.scrollTop = target.scrollHeight;
+}
+
 
         realtimeChannel = supabase
             .channel("vybex-messages-" + id)

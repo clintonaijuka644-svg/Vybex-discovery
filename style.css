@@ -5593,3 +5593,45 @@ img {
 }
 
 /* END PREMIUM AI STUDIO DESIGN */
+/* VYBEX MANUAL TRACK FORM */
+
+.manual-track-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,220,255,0.2);
+    border-radius: 14px;
+}
+
+.manual-track-form h4 {
+    margin: 0 0 4px;
+    color: #00d9ff;
+}
+
+.manual-track-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 9px;
+    background: #101629;
+    color: white;
+    outline: none;
+}
+
+.manual-track-form input:focus {
+    border-color: #00d9ff;
+}
+
+.manual-track-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #087bff, #00d9ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}

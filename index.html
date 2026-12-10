@@ -699,6 +699,38 @@
                 </div>
                 <span class="player-audio-status">AUDIO COMING SOON</span>
             </div>
+            
+<form id="manual-track-form" class="manual-track-form">
+
+    <h4>Add a Track Manually</h4>
+
+    <input
+        type="text"
+        id="manual-track-title"
+        placeholder="Track title"
+        required
+    >
+
+    <input
+        type="text"
+        id="manual-track-artist"
+        placeholder="Artist name"
+        required
+    >
+
+    <input
+        type="url"
+        id="manual-track-url"
+        placeholder="Direct MP3 audio URL"
+        required
+    >
+
+    <button type="submit">
+        Load Track
+    </button>
+
+</form>
+            
 
             <div class="player-progress-area">
                 <span id="player-current-time">0:00</span>

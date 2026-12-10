@@ -214,12 +214,42 @@ if (countrySelect) {
 
 document.querySelectorAll(".plan-select").forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
 
         const packageName = button.dataset.package;
         const planName = button.dataset.plan;
         const duration = button.dataset.duration;
         const price = Number(button.dataset.price);
+        // REQUEST SECURE TEST CHECKOUT
+const { data: sessionData } =
+    await vybexSupabase.auth.getSession();
+
+const accessToken = sessionData.session?.access_token;
+
+if (!accessToken) {
+    alert("Please sign in before continuing.");
+    return;
+}
+
+const { data: checkoutData, error: checkoutError } =
+    await vybexSupabase.functions.invoke("create-payment", {
+        body: {
+            packageName,
+            planName
+        }
+    });
+
+if (checkoutError || !checkoutData?.success) {
+    alert(
+        checkoutData?.error ||
+        checkoutError?.message ||
+        "Could not validate your subscription."
+    );
+    return;
+}
+
+document.getElementById("payment-method-status").textContent =
+    "Plan verified for test checkout. No payment has been processed.";
 
         vybexCheckoutSelection = {
             packageName,

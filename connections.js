@@ -112,7 +112,7 @@
             const [profileResult, connections] = await Promise.all([
                 supabase
                     .from("vybex_profiles")
-                    .select("id, display_name, username, bio, country, interests")
+                    .select("id, display_name, username, bio, country, interests, avatar_url")
                     .neq("id", currentUser.id),
 
                 getConnections()

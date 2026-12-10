@@ -545,25 +545,54 @@ async function sendVoiceMessage() {
                     <p>Loading messages...</p>
                 </div>
 
-                <form
-                    class="vybex-chat-form"
-                    id="vybex-chat-form"
-                >
-                    <input
-                        id="vybex-chat-input"
-                        maxlength="5000"
-                        autocomplete="off"
-                        placeholder="Write a message..."
-                        required
-                    >
-                    <button type="submit">Send</button>
-                </form>
+                
+<div
+    class="vybex-voice-preview-wrap"
+>
+    <audio
+        id="vybex-voice-preview"
+        controls
+        hidden
+    ></audio>
+</div>
+
+<form
+    class="vybex-chat-form"
+    id="vybex-chat-form"
+>
+    <button
+        type="button"
+        id="vybex-record-voice"
+        title="Record voice message"
+    >🎙</button>
+
+    <input
+        id="vybex-chat-input"
+        maxlength="5000"
+        autocomplete="off"
+        placeholder="Write a message..."
+    >
+
+    <button type="submit">Send</button>
+
+    <button
+        type="button"
+        id="vybex-send-voice"
+        hidden
+    >Send voice</button>
+</form>
+
             </div>`;
 
         await loadMessages(id);
 
         document.getElementById("vybex-chat-form")
     ?.addEventListener("submit", sendMessage);
+       document.getElementById("vybex-record-voice")
+    ?.addEventListener("click", toggleVoiceRecording);
+
+document.getElementById("vybex-send-voice")
+    ?.addEventListener("click", sendVoiceMessage);
 
 const chatInput = document.getElementById(
     "vybex-chat-input"

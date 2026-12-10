@@ -1005,29 +1005,33 @@ if (authForm) {
    VYBEX AI STUDIO ENGINE CONNECTION
 ===================================== */
 
+
 const aiStudioInput = document.getElementById("ai-idea-input");
 const aiStudioMode = document.getElementById("ai-studio-mode");
 const aiStudioProvider = document.getElementById("ai-studio-provider");
 const aiStudioGenerate = document.getElementById("ai-studio-generate");
 const aiStudioClear = document.getElementById("ai-studio-clear");
 const aiStudioResult = document.getElementById("ai-result-area");
+const aiStudioActions = document.getElementById("ai-result-actions");
+
+let lastAIStudioPrompt = "";
+let lastAIStudioOutput = "";
 
 async function runVybexAIStudio() {
-
     const prompt = aiStudioInput?.value.trim();
+    const content = aiStudioResult.querySelector(".ai-result-placeholder");
 
     if (!prompt) {
-        aiStudioResult.textContent = "Please describe what you want to create.";
+        content.textContent = "Please describe what you want to create.";
         aiStudioInput?.focus();
         return;
     }
 
     aiStudioGenerate.disabled = true;
     aiStudioGenerate.textContent = "Generating...";
-    aiStudioResult.textContent = "VYBEX AI Studio is processing your request...";
+    content.textContent = "VYBEX AI Studio is processing your request...";
 
     try {
-
         const { data, error } = await vybexSupabase.functions.invoke(
             "vybex-ai-studio",
             {
@@ -1040,12 +1044,14 @@ async function runVybexAIStudio() {
         );
 
         if (error) throw error;
-
         if (!data || !data.success) {
             throw new Error(data?.error || "Generation failed.");
         }
 
-        aiStudioResult.innerHTML = "";
+        lastAIStudioPrompt = prompt;
+        lastAIStudioOutput = data.output || "No output received.";
+
+        content.innerHTML = "";
 
         const heading = document.createElement("h3");
         heading.textContent = "Your VYBEX Creation";
@@ -1055,36 +1061,51 @@ async function runVybexAIStudio() {
 
         const output = document.createElement("p");
         output.style.whiteSpace = "pre-wrap";
-        output.textContent = data.output || "No output received.";
+        output.textContent = lastAIStudioOutput;
 
-        aiStudioResult.append(heading, provider, output);
+        content.append(heading, provider, output);
+        aiStudioActions.hidden = false;
 
     } catch (error) {
-
         console.error("VYBEX AI Studio:", error);
-
-        aiStudioResult.textContent =
-            "AI Studio could not complete this request. Check the backend connection and provider configuration.";
+        content.textContent =
+            "AI Studio could not complete this request. Check the backend connection.";
+        aiStudioActions.hidden = true;
 
     } finally {
-
         aiStudioGenerate.disabled = false;
         aiStudioGenerate.textContent = "✧ Generate";
-
     }
 }
 
-if (aiStudioGenerate) {
-    aiStudioGenerate.addEventListener("click", runVybexAIStudio);
-}
+aiStudioGenerate?.addEventListener("click", runVybexAIStudio);
 
-if (aiStudioClear) {
-    aiStudioClear.addEventListener("click", () => {
-        aiStudioInput.value = "";
-        aiStudioResult.innerHTML =
-            "<span>✦</span><h3>Your creative space</h3><p>Your generated results will appear here.</p>";
-    });
-}
+aiStudioClear?.addEventListener("click", () => {
+    aiStudioInput.value = "";
+    lastAIStudioPrompt = "";
+    lastAIStudioOutput = "";
+    aiStudioResult.querySelector(".ai-result-placeholder").innerHTML =
+        "<span>✦</span><h3>Your creative space</h3><p>Your AI-generated results will appear here.</p>";
+    aiStudioActions.hidden = true;
+});
+
+document.getElementById("ai-copy-result")?.addEventListener("click", async () => {
+    if (!lastAIStudioOutput) return;
+
+    try {
+        await navigator.clipboard.writeText(lastAIStudioOutput);
+        document.getElementById("ai-copy-result").textContent = "Copied!";
+    } catch {
+        document.getElementById("ai-copy-result").textContent = "Copy unavailable";
+    }
+});
+
+document.getElementById("ai-regenerate")?.addEventListener("click", () => {
+    if (lastAIStudioPrompt) {
+        aiStudioInput.value = lastAIStudioPrompt;
+        runVybexAIStudio();
+    }
+});
 
 document.querySelectorAll("[data-ai-mode]").forEach(button => {
     button.addEventListener("click", () => {
@@ -1094,7 +1115,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 });
 
 /* END VYBEX AI STUDIO ENGINE CONNECTION */
-    
+
     
 
 });

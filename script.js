@@ -613,44 +613,96 @@ vybexAudio.addEventListener("error", () => {
     }
 });
 
-/* MANUAL MUSIC TRACK URL */
+/* MANUAL MUSIC TRACK URL + EXTERNAL MUSIC EMBEDS */
 
 const manualTrackForm = document.getElementById("manual-track-form");
 
 if (manualTrackForm) {
+    const embedArea = document.createElement("div");
+    embedArea.id = "external-music-embed";
+    embedArea.style.display = "none";
+    embedArea.style.marginTop = "16px";
+    manualTrackForm.insertAdjacentElement("afterend", embedArea);
+
     manualTrackForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
         const title = document.getElementById("manual-track-title").value.trim();
         const artist = document.getElementById("manual-track-artist").value.trim();
-        const audioUrl = document.getElementById("manual-track-url").value.trim();
+        const enteredUrl = document.getElementById("manual-track-url").value.trim();
 
         try {
-            const parsedUrl = new URL(audioUrl);
+            const parsedUrl = new URL(enteredUrl);
 
             if (parsedUrl.protocol !== "https:") {
-                throw new Error("Use a secure HTTPS audio URL.");
+                throw new Error("Please use a secure HTTPS link.");
             }
+
+            const isSongLink =
+                parsedUrl.hostname === "song.link" ||
+                parsedUrl.hostname === "www.song.link" ||
+                parsedUrl.hostname === "album.link" ||
+                parsedUrl.hostname === "www.album.link";
 
             vybexAudio.pause();
-            vybexAudio.src = parsedUrl.href;
-            vybexAudio.load();
+            embedArea.innerHTML = "";
+            embedArea.style.display = "none";
 
-            if (playerTrackTitle) playerTrackTitle.textContent = title;
-            if (playerArtistName) playerArtistName.textContent = artist;
+            if (isSongLink) {
+                const embedFrame = document.createElement("iframe");
 
-            if (playerAudioStatus) {
-                playerAudioStatus.textContent = "LOADING TRACK...";
-            }
+                embedFrame.src =
+                    "https://embed.odesli.co/?url=" +
+                    encodeURIComponent(parsedUrl.href) +
+                    "&theme=dark";
 
-            if (playerPlayButton) {
-                playerPlayButton.disabled = false;
-                playerPlayButton.textContent = "▶";
-            }
+                embedFrame.title = "External music player";
+                embedFrame.width = "100%";
+                embedFrame.height = "160";
+                embedFrame.style.border = "0";
+                embedFrame.style.borderRadius = "12px";
+                embedFrame.loading = "lazy";
+                embedFrame.allow = "autoplay; encrypted-media";
 
-            if (playerProgress) {
-                playerProgress.value = 0;
-                playerProgress.disabled = false;
+                embedArea.appendChild(embedFrame);
+                embedArea.style.display = "block";
+
+                if (playerAudioStatus) {
+                    playerAudioStatus.textContent = "EXTERNAL MUSIC PLAYER";
+                }
+
+                if (playerTrackTitle) playerTrackTitle.textContent = title;
+                if (playerArtistName) playerArtistName.textContent = artist;
+
+                if (playerPlayButton) {
+                    playerPlayButton.disabled = true;
+                }
+
+                if (playerProgress) {
+                    playerProgress.disabled = true;
+                    playerProgress.value = 0;
+                }
+
+            } else {
+                vybexAudio.src = parsedUrl.href;
+                vybexAudio.load();
+
+                if (playerTrackTitle) playerTrackTitle.textContent = title;
+                if (playerArtistName) playerArtistName.textContent = artist;
+
+                if (playerAudioStatus) {
+                    playerAudioStatus.textContent = "DIRECT AUDIO READY";
+                }
+
+                if (playerPlayButton) {
+                    playerPlayButton.disabled = false;
+                    playerPlayButton.textContent = "▶";
+                }
+
+                if (playerProgress) {
+                    playerProgress.disabled = false;
+                    playerProgress.value = 0;
+                }
             }
 
             if (playerCurrentTime) playerCurrentTime.textContent = "0:00";
@@ -658,10 +710,13 @@ if (manualTrackForm) {
 
         } catch (error) {
             if (playerAudioStatus) {
-                playerAudioStatus.textContent = error.message || "INVALID AUDIO URL";
+                playerAudioStatus.textContent =
+                    error.message || "INVALID MUSIC LINK";
             }
         }
     });
+}
+
                           }
     
    /* =================================

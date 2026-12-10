@@ -694,11 +694,13 @@ async function sendVoiceMessage() {
     >Send voice</button>
 </form>
 
-            </div>`;
-// CHAT BUTTON EVENT LISTENERS
+            </div>`;// CHAT BUTTON EVENT LISTENERS
 const chatForm = document.getElementById("vybex-chat-form");
 
 chatForm?.addEventListener("submit", sendMessage);
+
+chatForm?.querySelector('button[type="submit"]')
+    ?.addEventListener("click", sendMessage);
 
 document.getElementById("vybex-record-voice")
     ?.addEventListener("click", toggleVoiceRecording);

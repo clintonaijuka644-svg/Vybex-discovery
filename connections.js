@@ -149,7 +149,11 @@
 
             discoverArea.innerHTML = profiles.map(profile => `
                 <article class="connection-person-card">
-                    <div class="connection-person-avatar">◎</div>
+                    <div class="connection-person-avatar">
+    ${profile.avatar_url && /^https?:\/\//i.test(profile.avatar_url)
+        ? `<img src="${escapeHTML(profile.avatar_url)}" alt="Profile photo">`
+        : "◎"}
+</div>
                     <h3>${escapeHTML(
                         profile.display_name ||
                         profile.username ||
@@ -164,6 +168,15 @@
                     <p class="connection-person-location">
                         ${escapeHTML(profile.country || "")}
                     </p>
+                    ${profile.interests
+    ? `<p class="connection-person-interests">
+        Interests: ${escapeHTML(
+            Array.isArray(profile.interests)
+                ? profile.interests.join(", ")
+                : profile.interests
+        )}
+    </p>`
+    : ""}
                     <button
                         type="button"
                         class="connection-action-button"

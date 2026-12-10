@@ -239,7 +239,7 @@
 
         const { data, error } = await supabase
             .from("vybex_messages")
-            .select("id, sender_id, message_text, created_at")
+            .select("id, sender_id, message_text, created_at, delivered_at, read_at")
             .eq("conversation_id", conversationId)
             .order("created_at", { ascending: true });
 

@@ -778,6 +778,7 @@ subscribeToConversation(id);
         input.value = "";
         await loadMessages(activeConversation);
         await loadConversations();
+       await refreshDailyAllowance();
     }
 
     async function showAcceptedConnections() {

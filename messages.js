@@ -26,6 +26,45 @@
     let activeConversation = null;
     let realtimeChannel = null;
    let typingTimer = null;
+   let dailyResetTimer = null;
+
+function startDailyResetCountdown(dayEnd) {
+    if (dailyResetTimer) {
+        clearInterval(dailyResetTimer);
+    }
+
+    const updateTimer = () => {
+        const target = document.getElementById(
+            "vybex-reset-countdown"
+        );
+
+        if (!target) {
+            clearInterval(dailyResetTimer);
+            dailyResetTimer = null;
+            return;
+        }
+
+        const remaining = Math.max(
+            0,
+            Math.floor((dayEnd.getTime() - Date.now()) / 1000)
+        );
+
+        const hours = String(Math.floor(remaining / 3600)).padStart(2, "0");
+        const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+        const seconds = String(remaining % 60).padStart(2, "0");
+
+        target.textContent = `${hours}:${minutes}:${seconds}`;
+
+        if (remaining === 0) {
+            clearInterval(dailyResetTimer);
+            dailyResetTimer = null;
+            refreshDailyAllowance();
+        }
+    };
+
+    updateTimer();
+    dailyResetTimer = setInterval(updateTimer, 1000);
+}
 
     const escapeHTML = value =>
         String(value ?? "").replace(/[&<>"']/g, char => ({

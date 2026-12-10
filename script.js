@@ -382,72 +382,77 @@ if (exploreForm && exploreInput && exploreStatus) {
 
 }
 
-/* VYBEX MUSIC GENRE FILTER */
+/* VYBEX MUSIC GENRE FILTER AND SEARCH */
 
-const musicGenreButtons = document.querySelectorAll(
-    ".music-genre-btn"
-);
+const musicGenreButtons = document.querySelectorAll(".music-genre-btn");
+const musicGenreStatus = document.getElementById("music-genre-status");
+const musicCatalogueCards = document.querySelectorAll(".music-catalogue-card");
+const musicSearchInput = document.getElementById("vybex-music-search");
+const musicSearchStatus = document.getElementById("vybex-music-search-status");
 
-const musicGenreStatus = document.getElementById(
-    "music-genre-status"
-);
+let activeMusicGenre = "all";
+let musicSearchQuery = "";
 
-const musicCatalogueCards = document.querySelectorAll(
-    ".music-catalogue-card"
-);
+function filterVybexMusic() {
+    let visibleTracks = 0;
 
-if (musicGenreButtons.length && musicGenreStatus) {
+    musicCatalogueCards.forEach(card => {
+        const genre = (card.dataset.genre || "").toLowerCase();
+        const title = (card.dataset.trackTitle || "").toLowerCase();
+        const artist = (card.dataset.trackArtist || "").toLowerCase();
 
-    function filterMusicByGenre(genre) {
+        const matchesGenre =
+            activeMusicGenre === "all" || genre === activeMusicGenre;
 
-        let visibleTracks = 0;
+        const matchesSearch =
+            !musicSearchQuery ||
+            title.includes(musicSearchQuery) ||
+            artist.includes(musicSearchQuery) ||
+            genre.includes(musicSearchQuery);
 
-        musicCatalogueCards.forEach(card => {
+        const visible = matchesGenre && matchesSearch;
+        card.hidden = !visible;
 
-            const matches =
-                genre === "all" || card.dataset.genre === genre;
+        if (visible) visibleTracks++;
+    });
 
-            card.hidden = !matches;
-
-            if (matches) visibleTracks++;
-
-        });
-
-        if (genre === "all") {
-            musicGenreStatus.textContent =
-                visibleTracks + " demo tracks in the music catalogue.";
-        } else if (visibleTracks > 0) {
-            const selectedButton = Array.from(musicGenreButtons)
-                .find(button => button.dataset.genre === genre);
-
-            musicGenreStatus.textContent =
-                visibleTracks + " demo track(s) in " +
-                selectedButton.textContent.trim() + ".";
+    if (musicGenreStatus) {
+        if (visibleTracks === 0) {
+            musicGenreStatus.textContent = "No matching tracks found.";
         } else {
             musicGenreStatus.textContent =
-                "No tracks in this genre yet. More music is coming soon.";
+                visibleTracks + " track(s) found in the catalogue.";
         }
     }
 
-    musicGenreButtons.forEach(button => {
+    if (musicSearchStatus) {
+        musicSearchStatus.textContent = musicSearchQuery
+            ? visibleTracks + " search result(s) found."
+            : "Search the VYBEX music catalogue.";
+    }
+}
 
-        button.addEventListener("click", () => {
+musicGenreButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        activeMusicGenre = button.dataset.genre || "all";
 
-            const genre = button.dataset.genre;
-
-            musicGenreButtons.forEach(item => {
-                item.classList.toggle("active", item === button);
-            });
-
-            filterMusicByGenre(genre);
-
+        musicGenreButtons.forEach(item => {
+            item.classList.toggle("active", item === button);
         });
 
+        filterVybexMusic();
     });
+});
 
-    filterMusicByGenre("all");
-
+if (musicSearchInput) {
+    musicSearchInput.addEventListener("input", () => {
+        musicSearchQuery = musicSearchInput.value.trim().toLowerCase();
+        filterVybexMusic();
+    });
 }
+
+filterVybexMusic();
+
 
    
 

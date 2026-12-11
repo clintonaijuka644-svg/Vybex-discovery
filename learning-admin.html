@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Learning Hub Manager | VYBEX</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b18;color:#f5f7ff;font-family:Arial,sans-serif}
+.wrap{width:min(100% - 28px,900px);margin:28px auto 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:1px;color:#4bdcff;font-size:23px}
+.top a,.btn{border:1px solid #34415e;border-radius:12px;padding:10px 14px;color:#fff;text-decoration:none;background:#141d32}
+h1{font-size:clamp(27px,6vw,38px);margin:8px 0}
+.muted{color:#aab6d0;line-height:1.6}
+.panel{background:#111a2d;border:1px solid #293754;border-radius:18px;padding:20px;margin:18px 0}
+input,textarea,select{width:100%;background:#080f20;border:1px solid #34415e;color:#fff;border-radius:10px;padding:13px;font:inherit;margin:7px 0 14px}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:13px;color:#c8d2e8;font-weight:bold}
+button{cursor:pointer;font:inherit}
+.primary{background:linear-gradient(110deg,#087bc7,#5b49c9);border:0;color:white;border-radius:11px;padding:12px 17px;font-weight:bold}
+.danger{background:#3b1825;border:1px solid #7d3048;color:#ffdce5;border-radius:9px;padding:8px 11px}
+.status{padding:12px;border-radius:10px;background:#0b2432;color:#9eeaff;margin:12px 0;white-space:pre-wrap}
+.hidden{display:none!important}
+.item{border:1px solid #2c3954;background:#0d1527;border-radius:13px;padding:15px;margin:12px 0}
+.item h3{margin:0 0 7px}
+.meta{font-size:12px;color:#9eacc7;margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.panel{padding:15px}.top{align-items:flex-start}.top a{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+<div class="brand">VYBEX</div>
+<a href="index.html#learning">← Learning Hub</a>
+</header>
+
+<section>
+<p class="muted">PRIVATE PUBLISHING WORKSPACE</p>
+<h1>Learning Hub Manager</h1>
+<p class="muted">Manage learning content across all six VYBEX categories.</p>
+</section>
+
+<div id="message" class="status hidden" role="status"></div>
+
+<section id="login-panel" class="panel">
+<h2>Administrator sign in</h2>
+<p class="muted">Use your authorised VYBEX account.</p>
+
+<form id="login-form">
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="username" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+
+<button class="primary" id="login-button" type="submit">Sign in</button>
+</form>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="panel">
+<div class="top">
+<h2 id="form-heading">Add a learning resource</h2>
+<button class="btn" id="signout-button" type="button">Sign out</button>
+</div>
+
+<form id="resource-form">
+<input id="resource-id" type="hidden">
+
+<label for="title">Resource title</label>
+<input id="title" maxlength="180" required placeholder="Enter a title">
+
+<label for="category">Learning Hub section</label>
+<select id="category" required>
+<option value="health-sciences">Health Sciences</option>
+<option value="technology">Technology</option>
+<option value="science">Science</option>
+<option value="business">Business</option>
+<option value="arts-creativity">Arts & Creativity</option>
+<option value="general-knowledge">General Knowledge</option>
+</select>
+
+<label for="content-type">Content type</label>
+<select id="content-type">
+<option value="article">Article / Lesson</option>
+<option value="video">Video</option>
+<option value="image">Image / Gallery</option>
+<option value="research">Research</option>
+<option value="link">External resource</option>
+<option value="course">Course / Guide</option>
+</select>
+
+<label for="description">Short description</label>
+<textarea id="description" placeholder="Briefly describe this resource."></textarea>
+
+<label for="content">Main content or resource URL</label>
+<textarea id="content" placeholder="Write your learning material or paste a resource URL."></textarea>
+
+<label for="cover-image">Cover image URL (optional)</label>
+<input id="cover-image" type="url" placeholder="https://...">
+
+<label for="status">Publishing status</label>
+<select id="status">
+<option value="draft">Save as draft</option>
+<option value="published">Publish now</option>
+</select>
+
+<div class="actions">
+<button class="primary" id="save-button" type="submit">Save resource</button>
+<button class="btn hidden" id="cancel-edit" type="button">Cancel edit</button>
+</div>
+</form>
+</div>
+
+<div class="panel">
+<h2>Your resources</h2>
+<p class="muted">View, edit and delete your drafts and published resources.</p>
+<div id="resource-list" class="muted">Loading resources…</div>
+</div>
+
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://qmhhiggazbfekxspcogt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1fyQLrapatb2aoIUAbgNyw_SdNr3Bl2";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(text) {
+    $("message").textContent = text;
+    $("message").classList.remove("hidden");
+}
+
+function clearMessage() {
+    $("message").textContent = "";
+    $("message").classList.add("hidden");
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
+
+function showLogin() {
+    $("login-panel").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+}
+
+function showDashboard() {
+    $("login-panel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+}
+
+async function verifyAdmin() {
+    const { data: { user }, error: userError } = await db.auth.getUser();
+
+    if (userError || !user) {
+        showLogin();
+        return false;
+    }
+
+    const { data, error } = await db.rpc("is_learning_hub_admin");
+
+    if (error) {
+        showLogin();
+        message("Administrator verification failed: " + error.message);
+        return false;
+    }
+
+    if (data !== true) {
+        await db.auth.signOut();
+        showLogin();
+        message("This account is not authorised to manage the Learning Hub.");
+        return false;
+    }
+
+    showDashboard();
+    await loadResources();
+    return true;
+}
+
+async function loadResources() {
+    $("resource-list").textContent = "Loading resources…";
+
+    const { data, error } = await db
+        .from("learning_resources")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        $("resource-list").textContent = "Could not load resources: " + error.message;
+        return;
+    }
+
+    if (!data.length) {
+        $("resource-list").textContent = "No resources yet. Add your first resource above.";
+        return;
+    }
+
+    $("resource-list").innerHTML = data.map(item => `
+        <article class="item">
+            <h3>${escapeHtml(item.title)}</h3>
+            <div class="meta">
+                ${escapeHtml(item.category)} ·
+                ${escapeHtml(item.content_type)} ·
+                ${escapeHtml(item.status)}
+            </div>
+            <p class="muted">${escapeHtml(item.description || "No description added.")}</p>
+            <div class="actions">
+                <button class="btn" type="button" data-edit="${item.id}">Edit</button>
+                <button class="danger" type="button" data-delete="${item.id}">Delete</button>
+            </div>
+        </article>
+    `).join("");
+
+    $("resource-list").querySelectorAll("[data-edit]").forEach(button => {
+        button.addEventListener("click", () => {
+            editResource(data.find(item => item.id === button.dataset.edit));
+        });
+    });
+
+    $("resource-list").querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", () => {
+            deleteResource(button.dataset.delete);
+        });
+    });
+}
+
+function resetForm() {
+    $("resource-form").reset();
+    $("resource-id").value = "";
+    $("form-heading").textContent = "Add a learning resource";
+    $("save-button").textContent = "Save resource";
+    $("cancel-edit").classList.add("hidden");
+}
+
+function editResource(item) {
+    if (!item) return;
+
+    $("resource-id").value = item.id;
+    $("title").value = item.title || "";
+    $("category").value = item.category;
+    $("content-type").value = item.content_type || "article";
+    $("description").value = item.description || "";
+    $("content").value = item.content || "";
+    $("cover-image").value = item.cover_image || "";
+    $("status").value = item.status;
+
+    $("form-heading").textContent = "Edit learning resource";
+    $("save-button").textContent = "Update resource";
+    $("cancel-edit").classList.remove("hidden");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteResource(id) {
+    if (!confirm("Delete this learning resource permanently?")) return;
+
+    const { error } = await db
+        .from("learning_resources")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        message("Delete failed: " + error.message);
+        return;
+    }
+
+    message("Resource deleted.");
+    await loadResources();
+}
+
+$("login-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    clearMessage();
+
+    $("login-button").disabled = true;
+    $("login-button").textContent = "Signing in…";
+
+    const { error } = await db.auth.signInWithPassword({
+        email: $("email").value.trim(),
+        password: $("password").value
+    });
+
+    $("login-button").disabled = false;
+    $("login-button").textContent = "Sign in";
+
+    if (error) {
+        message("Sign in failed: " + error.message);
+        return;
+    }
+
+    await verifyAdmin();
+});
+
+$("resource-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    clearMessage();
+
+    $("save-button").disabled = true;
+    $("save-button").textContent = "Saving…";
+
+    const { data: { user }, error: userError } = await db.auth.getUser();
+
+    if (userError || !user) {
+        $("save-button").disabled = false;
+        $("save-button").textContent = "Save resource";
+        message("Your session has expired. Please sign in again.");
+        showLogin();
+        return;
+    }
+
+    const status = $("status").value;
+
+    const record = {
+        title: $("title").value.trim(),
+        category: $("category").value,
+        content_type: $("content-type").value,
+        description: $("description").value.trim(),
+        content: $("content").value.trim(),
+        cover_image: $("cover-image").value.trim() || null,
+        status: status,
+        updated_at: new Date().toISOString(),
+        published_at: status === "published" ? new Date().toISOString() : null
+    };
+
+    const id = $("resource-id").value;
+    let result;
+
+    if (id) {
+        result = await db
+            .from("learning_resources")
+            .update(record)
+            .eq("id", id);
+    } else {
+        record.created_by = user.id;
+        result = await db
+            .from("learning_resources")
+            .insert(record);
+    }
+
+    $("save-button").disabled = false;
+    $("save-button").textContent = id ? "Update resource" : "Save resource";
+
+    if (result.error) {
+        message("Could not save resource: " + result.error.message);
+        return;
+    }
+
+    resetForm();
+
+    message(
+        status === "published"
+        ? "Resource published successfully."
+        : "Draft saved successfully."
+    );
+
+    await loadResources();
+});
+
+$("cancel-edit").addEventListener("click", resetForm);
+
+$("signout-button").addEventListener("click", async () => {
+    await db.auth.signOut();
+    showLogin();
+    message("You have signed out.");
+});
+
+db.auth.getSession().then(({ data, error }) => {
+    if (error) {
+        showLogin();
+        message("Could not check your session.");
+        return;
+    }
+
+    if (data.session) {
+        verifyAdmin();
+    } else {
+        showLogin();
+    }
+});
+
+db.auth.onAuthStateChange((_event, session) => {
+    if (!session) showLogin();
+});
+</script>
+</body>
+  </html>
+  

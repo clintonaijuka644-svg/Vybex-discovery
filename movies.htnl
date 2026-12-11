@@ -1,1 +1,491 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>VYBEX | Movie Discovery</title>
+
+<style>
+:root {
+    --bg:#080b18;
+    --surface:#11182c;
+    --border:#263451;
+    --text:#fff;
+    --muted:#a6b1ca;
+    --blue:#35c8ff;
+    --purple:#ad78ff;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button,input {
+    font:inherit;
+}
+
+.app {
+    width:min(100%,1000px);
+    margin:auto;
+    padding:18px;
+}
+
+.topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    font-size:23px;
+    font-weight:900;
+    background:linear-gradient(135deg,#087dff,#bd55ff);
+}
+
+.brand h2 {
+    font-size:19px;
+    letter-spacing:2px;
+}
+
+.brand p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+
+.back {
+    padding:11px 13px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--blue);
+    font-size:12px;
+}
+
+.hero {
+    padding:38px 24px;
+    border:1px solid #39345f;
+    border-radius:23px;
+    background:
+      radial-gradient(circle at 85% 15%,#703cb0 0,transparent 35%),
+      linear-gradient(120deg,#10254b,#211039);
+}
+
+.eyebrow {
+    color:var(--blue);
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.hero h1 {
+    font-size:clamp(32px,7vw,50px);
+    line-height:1.15;
+    margin:15px 0;
+}
+
+.hero h1 span {
+    color:#b98aff;
+}
+
+.hero p {
+    color:#c0c9df;
+    font-size:13px;
+    line-height:1.8;
+    max-width:520px;
+}
+
+.search-area {
+    margin:25px 0 15px;
+}
+
+.search-area input {
+    width:100%;
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--surface);
+    color:white;
+    outline:none;
+}
+
+.search-area input:focus {
+    border-color:var(--blue);
+}
+
+.filters {
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:5px 0 15px;
+}
+
+.filters button {
+    flex-shrink:0;
+    padding:10px 15px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:var(--surface);
+    color:#d0d8e9;
+    cursor:pointer;
+    font-size:11px;
+}
+
+.filters button.active {
+    background:var(--blue);
+    color:#07111e;
+    border-color:var(--blue);
+    font-weight:bold;
+}
+
+.heading {
+    margin:20px 0 15px;
+}
+
+.heading h2 {
+    font-size:21px;
+    margin-bottom:6px;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.movie-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.movie-card {
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:17px;
+    background:var(--surface);
+}
+
+.poster {
+    min-height:155px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%,#35c8ff55,transparent 45%),
+      linear-gradient(145deg,#172c54,#321c50);
+}
+
+.poster span {
+    font-size:42px;
+    filter:drop-shadow(0 5px 12px #0008);
+}
+
+.movie-info {
+    padding:14px;
+}
+
+.movie-info h3 {
+    font-size:15px;
+    margin-bottom:7px;
+}
+
+.movie-meta {
+    color:var(--blue);
+    font-size:10px;
+    margin-bottom:9px;
+}
+
+.movie-info p {
+    color:#c0c9df;
+    font-size:11px;
+    line-height:1.6;
+    min-height:53px;
+}
+
+.details-link {
+    display:inline-block;
+    margin-top:13px;
+    padding:9px 11px;
+    border:1px solid #35c8ff66;
+    border-radius:9px;
+    color:var(--blue);
+    font-size:10px;
+}
+
+.details-link:hover {
+    background:var(--blue);
+    color:#07111e;
+}
+
+.movie-card[hidden] {
+    display:none;
+}
+
+.empty {
+    display:none;
+    padding:25px;
+    border:1px dashed var(--border);
+    border-radius:14px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:15px;
+}
+
+.notice {
+    margin-top:25px;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+.footer {
+    margin-top:40px;
+    padding:23px 0;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+@media(max-width:520px) {
+    .app {
+        padding:14px;
+    }
+
+    .hero {
+        padding:29px 19px;
+    }
+
+    .movie-grid {
+        gap:10px;
+    }
+
+    .poster {
+        min-height:125px;
+    }
+
+    .movie-info {
+        padding:11px;
+    }
+
+    .movie-info h3 {
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">V</div>
+        <div>
+            <h2>VYBEX</h2>
+            <p>Feel the Vibe. Share the World.</p>
+        </div>
+    </div>
+
+    <a class="back" href="entertainment.html">← Entertainment</a>
+</header>
+
+<main>
+
+<section class="hero">
+    <span class="eyebrow">VYBEX ENTERTAINMENT</span>
+    <h1>Movie <span>Discovery.</span></h1>
+    <p>
+        Discover films, explore different genres and find
+        your next movie experience.
+    </p>
+</section>
+
+<div class="search-area">
+    <input
+        type="search"
+        id="movie-search"
+        placeholder="Search movies or genres..."
+        autocomplete="off">
+</div>
+
+<nav class="filters" aria-label="Movie genres">
+    <button class="active" data-filter="all">All Movies</button>
+    <button data-filter="action">Action</button>
+    <button data-filter="adventure">Adventure</button>
+    <button data-filter="animation">Animation</button>
+    <button data-filter="drama">Drama</button>
+    <button data-filter="science fiction">Sci-Fi</button>
+</nav>
+
+<div class="heading">
+    <h2>Explore Movies 🎬</h2>
+    <p>Browse our starter collection and search for a title.</p>
+</div>
+
+<section class="movie-grid" id="movie-grid">
+
+    <article class="movie-card" data-genre="action science fiction" data-search="black panther wakanda action science fiction marvel">
+        <div class="poster"><span>🐾</span></div>
+        <div class="movie-info">
+            <h3>Black Panther</h3>
+            <div class="movie-meta">2018 · Action / Sci-Fi</div>
+            <p>A superhero story set in the fictional African nation of Wakanda.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=Black%20Panther" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+    <article class="movie-card" data-genre="animation adventure" data-search="inside out animation adventure family">
+        <div class="poster"><span>🌈</span></div>
+        <div class="movie-info">
+            <h3>Inside Out</h3>
+            <div class="movie-meta">2015 · Animation</div>
+            <p>An animated adventure exploring emotions and growing up.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=Inside%20Out" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+    <article class="movie-card" data-genre="adventure action" data-search="jurassic world adventure action dinosaurs">
+        <div class="poster"><span>🦖</span></div>
+        <div class="movie-info">
+            <h3>Jurassic World</h3>
+            <div class="movie-meta">2015 · Adventure</div>
+            <p>A dinosaur theme park becomes the setting for an adventure.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=Jurassic%20World" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+    <article class="movie-card" data-genre="drama adventure" data-search="the pursuit of happyness drama family">
+        <div class="poster"><span>🌅</span></div>
+        <div class="movie-info">
+            <h3>The Pursuit of Happyness</h3>
+            <div class="movie-meta">2006 · Drama</div>
+            <p>A father works towards a better future for himself and his son.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=The%20Pursuit%20of%20Happyness" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+    <article class="movie-card" data-genre="science fiction action" data-search="interstellar science fiction adventure space">
+        <div class="poster"><span>🚀</span></div>
+        <div class="movie-info">
+            <h3>Interstellar</h3>
+            <div class="movie-meta">2014 · Sci-Fi</div>
+            <p>A science-fiction journey involving space, time and humanity.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=Interstellar" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+    <article class="movie-card" data-genre="animation adventure" data-search="finding nemo animation adventure ocean">
+        <div class="poster"><span>🐠</span></div>
+        <div class="movie-info">
+            <h3>Finding Nemo</h3>
+            <div class="movie-meta">2003 · Animation</div>
+            <p>An ocean adventure about a father searching for his son.</p>
+            <a class="details-link" href="https://www.themoviedb.org/search?query=Finding%20Nemo" target="_blank" rel="noopener">Movie information ↗</a>
+        </div>
+    </article>
+
+</section>
+
+<div class="empty" id="empty">
+    No movies match your search.
+</div>
+
+<div class="notice">
+    <strong>About this collection</strong><br>
+    This is VYBEX's starter movie catalogue. Movie information links
+    open external search pages. VYBEX does not host or stream these films.
+</div>
+
+</main>
+
+<footer class="footer">
+    <strong>VYBEX Movie Discovery</strong><br>
+    Discover. Explore. Experience.<br>
+    Feel the Vibe. Share the World.
+</footer>
+
+</div>
+
+<script>
+const search = document.getElementById("movie-search");
+const movieCards = document.querySelectorAll(".movie-card");
+const filterButtons = document.querySelectorAll(".filters button");
+const empty = document.getElementById("empty");
+
+let activeFilter = "all";
+
+function updateMovies() {
+    const query = search.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    movieCards.forEach(card => {
+        const text = (card.dataset.search + " " + card.textContent).toLowerCase();
+        const genres = card.dataset.genre.split(" ");
+
+        const matchesSearch = text.includes(query);
+        const matchesGenre =
+            activeFilter === "all" || genres.includes(activeFilter);
+
+        const visible = matchesSearch && matchesGenre;
+
+        card.hidden = !visible;
+
+        if (visible) visibleCount++;
+    });
+
+    empty.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", updateMovies);
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        updateMovies();
+    });
+});
+</script>
+
+</body>
+</html>
+

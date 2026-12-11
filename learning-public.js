@@ -186,33 +186,7 @@
     function start() {
         addStyles();
 
-        // Main VYBEX Learning Hub
-        const mainLibrary = document.querySelector(
-            "#page-learning .learning-resources"
-        );
-
-        if (mainLibrary) {
-            const heading = mainLibrary.querySelector("h2");
-            if (heading) heading.textContent = "Published Learning Resources";
-
-            const oldContent = mainLibrary.querySelector(
-                ".learning-empty-state"
-            );
-            if (oldContent) oldContent.remove();
-
-            let list = document.getElementById(
-                "vh-main-resource-list"
-            );
-
-            if (!list) {
-                list = document.createElement("div");
-                list.id = "vh-main-resource-list";
-                list.className = "vh-resource-list";
-                mainLibrary.appendChild(list);
-            }
-
-            loadResources(null, list);
-        }
+      
 
         // Standalone category pages
         const path = location.pathname.toLowerCase();

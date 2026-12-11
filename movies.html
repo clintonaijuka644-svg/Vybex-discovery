@@ -193,22 +193,22 @@ button,input {
     border-radius:17px;
     background:var(--surface);
 }
-
 .poster {
-    min-height:155px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    text-align:center;
-    background:
-      radial-gradient(circle at 20% 20%,#35c8ff55,transparent 45%),
-      linear-gradient(145deg,#172c54,#321c50);
+    height:250px;
+    overflow:hidden;
+    background:#17213b;
 }
 
-.poster span {
-    font-size:42px;
-    filter:drop-shadow(0 5px 12px #0008);
+.poster img {
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    transition:transform .35s;
+}
+
+.movie-card:hover .poster img {
+    transform:scale(1.05);
 }
 
 .movie-info {
@@ -361,7 +361,9 @@ button,input {
 <section class="movie-grid" id="movie-grid">
 
     <article class="movie-card" data-genre="action science fiction" data-search="black panther wakanda action science fiction marvel">
-        <div class="poster"><span>🐾</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Night city cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>Black Panther</h3>
             <div class="movie-meta">2018 · Action / Sci-Fi</div>
@@ -371,7 +373,9 @@ button,input {
     </article>
 
     <article class="movie-card" data-genre="animation adventure" data-search="inside out animation adventure family">
-        <div class="poster"><span>🌈</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500" alt="Colourful lights cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>Inside Out</h3>
             <div class="movie-meta">2015 · Animation</div>
@@ -381,7 +385,9 @@ button,input {
     </article>
 
     <article class="movie-card" data-genre="adventure action" data-search="jurassic world adventure action dinosaurs">
-        <div class="poster"><span>🦖</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Nature adventure cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>Jurassic World</h3>
             <div class="movie-meta">2015 · Adventure</div>
@@ -391,7 +397,9 @@ button,input {
     </article>
 
     <article class="movie-card" data-genre="drama adventure" data-search="the pursuit of happyness drama family">
-        <div class="poster"><span>🌅</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=500" alt="City cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>The Pursuit of Happyness</h3>
             <div class="movie-meta">2006 · Drama</div>
@@ -401,7 +409,9 @@ button,input {
     </article>
 
     <article class="movie-card" data-genre="science fiction action" data-search="interstellar science fiction adventure space">
-        <div class="poster"><span>🚀</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=500" alt="Galaxy cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>Interstellar</h3>
             <div class="movie-meta">2014 · Sci-Fi</div>
@@ -411,7 +421,9 @@ button,input {
     </article>
 
     <article class="movie-card" data-genre="animation adventure" data-search="finding nemo animation adventure ocean">
-        <div class="poster"><span>🐠</span></div>
+        <div class="poster">
+    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500" alt="Ocean cinematic artwork" loading="lazy">
+        </div>
         <div class="movie-info">
             <h3>Finding Nemo</h3>
             <div class="movie-meta">2003 · Animation</div>

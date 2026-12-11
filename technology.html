@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Learning | VYBEX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b18;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(100% - 32px, 900px);
+            margin: auto;
+            padding: 25px 0 55px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #43d9ff;
+        }
+
+        .back {
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #343b56;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .hero {
+            padding: 35px 25px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #102b55, #32165a, #10182f);
+            border: 1px solid #35436e;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #54dcff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 7vw, 48px);
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #d0d8ec;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .section-title {
+            margin: 30px 0 17px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .section-title p {
+            color: #9ca8c5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .topic {
+            background: #11182b;
+            border: 1px solid #26334f;
+            border-radius: 17px;
+            padding: 20px;
+            min-height: 150px;
+        }
+
+        .topic-icon {
+            font-size: 27px;
+            margin-bottom: 13px;
+            display: block;
+        }
+
+        .topic h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .topic p {
+            color: #aeb9d0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .resources {
+            display: grid;
+            gap: 13px;
+        }
+
+        .resource {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: #11182b;
+            border: 1px solid #26334f;
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #fff;
+            transition: .2s;
+        }
+
+        .resource:hover {
+            border-color: #39cfff;
+            transform: translateY(-2px);
+        }
+
+        .resource h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .resource p {
+            color: #aeb9d0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            color: #43d9ff;
+            font-size: 22px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #77839f;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 520px) {
+            .topics {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 28px 20px;
+            }
+
+            .resource {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="topbar">
+            <div class="brand">VYBEX</div>
+            <a class="back" href="index.html">← Back to VYBEX</a>
+        </header>
+
+        <section class="hero">
+            <span class="eyebrow">VYBEX LEARNING HUB</span>
+            <h1>Explore Technology.</h1>
+            <p>
+                Discover the digital world through programming,
+                computer skills, web development, artificial
+                intelligence and innovation.
+            </p>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2>Explore Technology</h2>
+                <p>Discover different areas of technology and digital knowledge.</p>
+            </div>
+
+            <div class="topics">
+
+                <article class="topic">
+                    <span class="topic-icon">💻</span>
+                    <h3>Computer Basics</h3>
+                    <p>Understand computers, operating systems, files and everyday digital tools.</p>
+                </article>
+
+                <article class="topic">
+                    <span class="topic-icon">⌨️</span>
+                    <h3>Programming & Coding</h3>
+                    <p>Discover programming concepts and learn how software is created.</p>
+                </article>
+
+                <article class="topic">
+                    <span class="topic-icon">🌐</span>
+                    <h3>Web Development</h3>
+                    <p>Explore how websites are designed and built using web technologies.</p>
+                </article>
+
+                <article class="topic">
+                    <span class="topic-icon">🤖</span>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Learn about AI, machine learning and how intelligent systems work.</p>
+                </article>
+
+                <article class="topic">
+                    <span class="topic-icon">🔐</span>
+                    <h3>Cybersecurity</h3>
+                    <p>Understand online safety, privacy and responsible digital security.</p>
+                </article>
+
+                <article class="topic">
+                    <span class="topic-icon">🚀</span>
+                    <h3>Digital Innovation</h3>
+                    <p>Explore new technologies and how they are changing the world.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h2>Learning Resources</h2>
+                <p>Explore these educational platforms to develop your skills.</p>
+            </div>
+
+            <div class="resources">
+
+                <a class="resource" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <h3>freeCodeCamp</h3>
+                        <p>Free coding lessons and practical programming projects.</p>
+                    </div>
+                    <span class="arrow">↗</span>
+                </a>
+
+                <a class="resource" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <h3>MDN Web Docs</h3>
+                        <p>Learn HTML, CSS, JavaScript and web development.</p>
+                    </div>
+                    <span class="arrow">↗</span>
+                </a>
+
+                <a class="resource" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <h3>Scratch</h3>
+                        <p>Explore creative coding through interactive projects.</p>
+                    </div>
+                    <span class="arrow">↗</span>
+                </a>
+
+                <a class="resource" href="https://edu.gcfglobal.org/en/" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <h3>GCFGlobal</h3>
+                        <p>Learn computer basics and practical digital skills.</p>
+                    </div>
+                    <span class="arrow">↗</span>
+                </a>
+
+                <a class="resource" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <h3>Microsoft Learn</h3>
+                        <p>Explore technology training and practical learning paths.</p>
+                    </div>
+                    <span class="arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            VYBEX — Feel the Vibe. Share the World.
+        </footer>
+
+    </main>
+</body>
+                                         </html>
+                                         

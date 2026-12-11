@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Discovery Centre | VYBEX</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080b18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: min(100% - 30px, 950px);
+    margin: auto;
+    padding: 24px 0 55px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.brand {
+    color: #48dfff;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #35415d;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 35px 24px;
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 85% 20%, #6540a8 0, transparent 32%),
+        linear-gradient(120deg, #102b55, #17133d 65%, #10182f);
+    border: 1px solid #39436d;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #56e2ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 7vw, 52px);
+    margin: 16px 0;
+}
+
+.hero p {
+    max-width: 620px;
+    color: #d4ddf2;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.hero-art {
+    font-size: 62px;
+    margin-top: 20px;
+    letter-spacing: 10px;
+}
+
+.section-heading {
+    margin: 32px 0 17px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #aab6d0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.discovery-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #303d5d;
+    background: linear-gradient(145deg, #172541, #101629);
+}
+
+.discovery-card:nth-child(2) {
+    background: linear-gradient(145deg, #26304c, #15172e);
+}
+
+.discovery-card:nth-child(3) {
+    background: linear-gradient(145deg, #162e43, #101629);
+}
+
+.discovery-card:nth-child(4) {
+    background: linear-gradient(145deg, #302047, #151629);
+}
+
+.discovery-card:nth-child(5) {
+    background: linear-gradient(145deg, #173a42, #101629);
+}
+
+.discovery-card:nth-child(6) {
+    background: linear-gradient(145deg, #302b4c, #101629);
+}
+
+.card-icon {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.discovery-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.discovery-card p {
+    color: #bdc9df;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.feature-panel {
+    border: 1px solid #303d5d;
+    border-radius: 19px;
+    padding: 22px;
+    background: #11182b;
+    margin-top: 15px;
+}
+
+.feature-panel h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.feature-panel p {
+    color: #b5c0d8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.resource-list {
+    display: grid;
+    gap: 12px;
+}
+
+.resource {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #303d5d;
+    border-radius: 15px;
+    background: #11182b;
+    color: white;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.resource:hover {
+    border-color: #48dfff;
+    transform: translateY(-2px);
+}
+
+.resource h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.resource p {
+    color: #aebbd3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.arrow {
+    color: #48dfff;
+    font-size: 22px;
+}
+
+.notice {
+    border-left: 3px solid #48dfff;
+    background: #11182b;
+    padding: 16px;
+    margin-top: 25px;
+    border-radius: 8px;
+    color: #b9c6dc;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #7886a3;
+    font-size: 12px;
+}
+
+@media (max-width: 540px) {
+    .discovery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px 20px;
+    }
+
+    .discovery-card {
+        min-height: 155px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header class="topbar">
+    <div class="brand">VYBEX</div>
+    <a href="index.html" class="back">← Back to VYBEX</a>
+</header>
+
+<section class="hero">
+    <span class="eyebrow">VYBEX LEARNING HUB</span>
+    <h1>Discover the Science of Everything.</h1>
+    <p>
+        Explore extraordinary discoveries, scientific experiments,
+        space missions, research breakthroughs and the ideas
+        shaping our future.
+    </p>
+    <div class="hero-art">🔬 🪐 🧬</div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Explore the Discovery Centre</h2>
+        <p>Science beyond the classroom. Discover the world through real research and exploration.</p>
+    </div>
+
+    <div class="discovery-grid">
+
+        <article class="discovery-card">
+            <span class="card-icon">💡</span>
+            <h3>Amazing Discoveries</h3>
+            <p>Explore remarkable scientific discoveries that changed how we understand our world.</p>
+        </article>
+
+        <article class="discovery-card">
+            <span class="card-icon">🧪</span>
+            <h3>Experiments & Demonstrations</h3>
+            <p>Discover science through safe demonstrations, investigations and practical learning.</p>
+        </article>
+
+        <article class="discovery-card">
+            <span class="card-icon">🚀</span>
+            <h3>Space Exploration</h3>
+            <p>Travel through our solar system, explore distant galaxies and follow space missions.</p>
+        </article>
+
+        <article class="discovery-card">
+            <span class="card-icon">🧬</span>
+            <h3>Research Breakthroughs</h3>
+            <p>Discover important research and scientific developments from around the world.</p>
+        </article>
+
+        <article class="discovery-card">
+            <span class="card-icon">🌍</span>
+            <h3>Science in Real Life</h3>
+            <p>See how science influences health, the environment, food, transport and everyday life.</p>
+        </article>
+
+        <article class="discovery-card">
+            <span class="card-icon">🔮</span>
+            <h3>Future Science</h3>
+            <p>Explore emerging ideas in robotics, biotechnology, energy and future innovation.</p>
+        </article>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Explore Real Science</h2>
+        <p>Visit science organisations and discover their original educational content.</p>
+    </div>
+
+    <div class="resource-list">
+
+        <a class="resource" href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>NASA Science</h3>
+                <p>Discover planets, Earth science, the Sun and the universe.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="resource" href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>European Space Agency</h3>
+                <p>Explore space missions, discoveries and scientific images.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="resource" href="https://www.sciencedaily.com/" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>ScienceDaily</h3>
+                <p>Read reports about scientific research and discoveries.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="resource" href="https://www.exploratorium.edu/" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>Exploratorium</h3>
+                <p>Explore interactive science learning and demonstrations.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="resource" href="https://www.nationalgeographic.com/science" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>National Geographic Science</h3>
+                <p>Discover nature, wildlife, Earth and scientific exploration.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+        <a class="resource" href="https://www.youtube.com/@NASA" target="_blank" rel="noopener noreferrer">
+            <div>
+                <h3>NASA Videos</h3>
+                <p>Watch space missions, science explainers and educational videos.</p>
+            </div>
+            <span class="arrow">↗</span>
+        </a>
+
+    </div>
+</section>
+
+<div class="notice">
+    VYBEX shares links to external educational sources. Their articles,
+    videos and materials are provided by those organisations and may
+    have their own access and usage conditions. Experiments should
+    only be attempted with appropriate adult supervision.
+</div>
+
+<footer class="footer">
+    VYBEX — Feel the Vibe. Share the World.
+</footer>
+
+</main>
+</body>
+  </html>
+  

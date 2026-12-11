@@ -454,6 +454,27 @@ document.querySelectorAll("[data-format]").forEach(button => {
         updateArticlePreview();
     });
 });
+    $("insert-image").addEventListener("click", () => {
+    const url = prompt("Paste the image URL:");
+    if (!url) return;
+
+    if (!/^https?:\/\/\S+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(url)) {
+        alert("Please enter a direct image URL ending in jpg, png, webp or gif.");
+        return;
+    }
+
+    const alt = prompt("Enter a short image description:") || "Article image";
+    const textarea = $("content");
+    const image = `![${alt}](${url})`;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+
+    textarea.setRangeText("\n" + image + "\n", start, end, "end");
+
+    textarea.focus();
+    updateArticlePreview();
+});
                                                 
 
 $("login-form").addEventListener("submit", async event => {

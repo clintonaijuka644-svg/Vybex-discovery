@@ -243,56 +243,91 @@ h1{
   })[c]);
  }
 
- function formatContent(raw){
-  const lines=String(raw||"").replace(/\r/g,"").split("\n");
-  let html="",paragraph=[],list=null;
+ 
+function formatContent(raw) {
+    const lines = String(raw || "").replace(/\r/g, "").split("\n");
+    let html = "", paragraph = [], list = null;
 
-  function closeParagraph(){
-   if(paragraph.length){
-    html+="<p>"+paragraph.map(escapeHTML).join(" ")+"</p>";
-    paragraph=[];
-   }
-  }
+    function closeParagraph() {
+        if (paragraph.length) {
+            html += "<p>" + paragraph.map(escapeHTML).join(" ") + "</p>";
+            paragraph = [];
+        }
+    }
 
-  function closeList(){
-   if(list){html+=list==="ul"?"</ul>":"</ol>";list=null;}
-  }
+    function closeList() {
+        if (list) {
+            html += list === "ul" ? "</ul>" : "</ol>";
+            list = null;
+        }
+    }
 
-  for(const original of lines){
-   const line=original.trim();
+    for (const original of lines) {
+        const line = original.trim();
 
-   if(!line){
-    closeParagraph();closeList();continue;
-   }
+        if (!line) {
+            closeParagraph();
+            closeList();
+            continue;
+        }
 
-   if(line.startsWith("### ")){
-    closeParagraph();closeList();
-    html+="<h3>"+escapeHTML(line.slice(4))+"</h3>";
-   }else if(line.startsWith("## ")){
-    closeParagraph();closeList();
-    html+="<h2>"+escapeHTML(line.slice(3))+"</h2>";
-   }else if(line.startsWith("# ")){
-    closeParagraph();closeList();
-    html+="<h2>"+escapeHTML(line.slice(2))+"</h2>";
-   }else if(line.startsWith("> ")){
-    closeParagraph();closeList();
-    html+="<blockquote>"+escapeHTML(line.slice(2))+"</blockquote>";
-   }else if(/^[-*]\s+/.test(line)){
+        const imageMatch = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
+
+        if (imageMatch) {
+            closeParagraph();
+            closeList();
+
+            html += `<figure style="margin:24px 0;">
+                <img
+                    src="${escapeHTML(imageMatch[2])}"
+                    alt="${escapeHTML(imageMatch[1])}"
+                    loading="lazy"
+                    style="display:block;width:100%;height:auto;border-radius:12px;"
+                >
+                <figcaption style="text-align:center;font-size:14px;color:#777;margin-top:8px;">
+                    ${escapeHTML(imageMatch[1])}
+                </figcaption>
+            </figure>`;
+        } else if (line.startsWith("### ")) {
+            closeParagraph(); closeList();
+            html += "<h3>" + escapeHTML(line.slice(4)) + "</h3>";
+        } else if (line.startsWith("## ")) {
+            closeParagraph(); closeList();
+            html += "<h2>" + escapeHTML(line.slice(3)) + "</h2>";
+        } else if (line.startsWith("# ")) {
+            closeParagraph(); closeList();
+            html += "<h2>" + escapeHTML(line.slice(2)) + "</h2>";
+        } else if (line.startsWith("> ")) {
+            closeParagraph(); closeList();
+            html += "<blockquote>" + escapeHTML(line.slice(2)) + "</blockquote>";
+        } else if (/^[-*]\s+/.test(line)) {
+            closeParagraph();
+            if (list !== "ul") {
+                closeList();
+                html += "<ul>";
+                list = "ul";
+            }
+            html += "<li>" + escapeHTML(line.replace(/^[-*]\s+/, "")) + "</li>";
+        } else if (/^\d+[.)]\s+/.test(line)) {
+            closeParagraph();
+            if (list !== "ol") {
+                closeList();
+                html += "<ol>";
+                list = "ol";
+            }
+            html += "<li>" + escapeHTML(line.replace(/^\d+[.)]\s+/, "")) + "</li>";
+        } else {
+            closeList();
+            paragraph.push(line);
+        }
+    }
+
     closeParagraph();
-    if(list!=="ul"){closeList();html+="<ul>";list="ul";}
-    html+="<li>"+escapeHTML(line.replace(/^[-*]\s+/,""))+"</li>";
-   }else if(/^\d+[.)]\s+/.test(line)){
-    closeParagraph();
-    if(list!=="ol"){closeList();html+="<ol>";list="ol";}
-    html+="<li>"+escapeHTML(line.replace(/^\d+[.)]\s+/,""))+"</li>";
-   }else{
-    closeList();paragraph.push(line);
-   }
-  }
+    closeList();
 
-  closeParagraph();closeList();
-  return html||"<p>No article content has been added yet.</p>";
- }
+    return html || "<p>No article content has been added yet.</p>";
+}
+
 
  function updateProgress(){
   const max=document.documentElement.scrollHeight-innerHeight;

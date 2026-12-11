@@ -5,284 +5,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b18">
-<title>VYBEX Digital Textbook</title>
+<title>VYBEX Article Reader</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 :root{
- --outside:#080b18;
- --paper:#faf8f1;
- --ink:#292b30;
- --muted:#77766f;
- --accent:#164e72;
- --rule:#dedbd1;
+ --dark:#080b18;
+ --paper:#fffefa;
+ --ink:#292d35;
+ --muted:#777b83;
+ --blue:#245c83;
+ --line:#e7e5df;
 }
 body{
- margin:0;
- background:var(--outside);
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:var(--dark);
+ color:white;font-family:Arial,sans-serif
 }
-a{text-decoration:none;color:inherit}
 .progress-track{
  position:fixed;top:0;left:0;width:100%;
- height:3px;background:#1b2940;z-index:50
+ height:3px;background:#1b2940;z-index:20
 }
 #progress{
- height:100%;width:0;
- background:linear-gradient(90deg,#48dfff,#9276ff)
+ width:0;height:100%;
+ background:linear-gradient(90deg,#48dfff,#9875ff)
 }
-.site-header{
- height:68px;
- display:flex;align-items:center;justify-content:space-between;
- width:min(100% - 32px,1050px);
- margin:auto;
+.header{
+ width:min(100% - 32px,1000px);
+ height:70px;margin:auto;
+ display:flex;align-items:center;
+ justify-content:space-between
 }
-.brand{font-size:23px;font-weight:900;color:#48dfff;letter-spacing:1px}
-.back-link{
- border:1px solid #34415e;border-radius:25px;
- padding:9px 14px;font-size:12px;color:#dce7f7
+.brand{font-size:24px;font-weight:900;color:#48dfff;letter-spacing:1px}
+.back{
+ color:#e4edff;border:1px solid #34415e;
+ border-radius:25px;padding:9px 15px;
+ font-size:12px;text-decoration:none
 }
-.page-shell{
- width:min(100% - 24px,900px);
- margin:22px auto 60px;
+.reader{
+ width:min(100% - 20px,850px);
+ margin:20px auto 55px
 }
-.book-toolbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:15px;color:#9cabc4;font-size:12px
+.reader-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:14px;
+ color:#a9b8d1;font-size:11px;letter-spacing:1px
 }
-.book-toolbar button{
- border:1px solid #34415e;background:#111a2d;
- color:#e8efff;padding:9px 13px;border-radius:20px;
- font-size:12px
-}
-.book{
+.paper{
  background:var(--paper);
  color:var(--ink);
- width:100%;
- max-width:820px;
+ border-radius:3px;
+ box-shadow:0 18px 65px #0007;
+ overflow:hidden
+}
+.paper-inner{
+ max-width:740px;
  margin:auto;
- min-height:900px;
- box-shadow:0 18px 60px #0007;
- border:1px solid #e5e0d4;
+ padding:clamp(27px,7vw,75px) clamp(23px,7vw,70px)
 }
-.book-inner{
- padding:clamp(28px,7vw,76px);
+.article-category{
+ color:var(--blue);
+ font-size:11px;font-weight:bold;
+ letter-spacing:2px;text-transform:uppercase
 }
-.book-topline{
- display:flex;justify-content:space-between;gap:12px;
- border-bottom:1px solid var(--rule);
- padding-bottom:13px;
- color:var(--muted);
- font-family:Georgia,serif;
- font-size:10px;
- letter-spacing:1.5px;
- text-transform:uppercase
-}
-.book-category{
- text-align:center;
- margin-top:55px;
- color:var(--accent);
- text-transform:uppercase;
- font-size:11px;
- font-weight:bold;
- letter-spacing:2.5px
-}
-.book-title{
- text-align:center;
+h1{
  font-family:Georgia,'Times New Roman',serif;
- font-size:clamp(30px,6vw,47px);
- line-height:1.17;
- font-weight:normal;
- margin:19px 0 12px;
- color:#202b35
+ font-size:clamp(31px,6vw,47px);
+ line-height:1.2;font-weight:normal;
+ color:#202d3b;margin:17px 0
 }
-.book-description{
- max-width:570px;
- margin:0 auto;
- text-align:center;
- color:#73736e;
+.description{
  font-family:Georgia,serif;
- font-size:15px;
- line-height:1.8
+ color:#71757b;font-size:17px;
+ line-height:1.75;margin-bottom:22px
 }
-.book-cover{
- display:block;
- width:100%;
- max-height:360px;
- object-fit:cover;
- margin:35px auto 0;
+.article-meta{
+ display:flex;flex-wrap:wrap;gap:15px;
+ color:#85858a;font-size:11px;
+ padding-bottom:22px;
+ border-bottom:1px solid var(--line)
 }
-.book-divider{
- width:65px;height:2px;background:var(--accent);
- margin:35px auto
-}
-.reading-content{
+.article-body{
+ padding-top:27px;
  font-family:Georgia,'Times New Roman',serif;
- font-size:16px;
- line-height:1.95;
- color:#303239;
- overflow-wrap:anywhere;
+ font-size:17px;line-height:1.95;
+ color:#333740;overflow-wrap:anywhere
 }
-.reading-content p{
- margin:0 0 20px;
- text-align:justify;
+.article-body p{
+ margin:0 0 23px;text-align:justify
 }
-.reading-content h2{
- font-family:Georgia,serif;
- font-size:25px;
- line-height:1.35;
- color:#203d54;
- margin:38px 0 17px;
- border-bottom:1px solid var(--rule);
- padding-bottom:9px
+.article-body h2{
+ font-size:27px;line-height:1.35;
+ color:#203e56;margin:42px 0 17px;
+ font-weight:normal
 }
-.reading-content h3{
- font-family:Georgia,serif;
- font-size:20px;
- color:#315a70;
- margin:29px 0 12px
+.article-body h3{
+ font-size:21px;color:#315d7b;
+ margin:30px 0 13px
 }
-.reading-content ul,.reading-content ol{
- padding-left:27px;margin:12px 0 24px
+.article-body ul,.article-body ol{
+ padding-left:27px;margin:15px 0 25px
 }
-.reading-content li{margin-bottom:10px}
-.reading-content blockquote{
- margin:25px 0;
- padding:18px 22px;
- background:#eeece3;
- border-left:4px solid var(--accent);
- color:#41464c;
- font-style:italic
+.article-body li{margin-bottom:10px}
+.article-body blockquote{
+ margin:30px 0;padding:20px 23px;
+ background:#f0f3f2;
+ border-left:4px solid #32678a;
+ color:#45535d;font-style:italic
 }
-.reading-content img{
- max-width:100%;height:auto;display:block;
- margin:25px auto;border-radius:3px
+.article-body strong{color:#253c50}
+.article-body img{
+ display:block;max-width:100%;
+ height:auto;margin:25px auto;border-radius:5px
 }
-.learning-note{
- background:#edf1ee;
- border:1px solid #d4dfd7;
- padding:19px 21px;
- margin:28px 0;
+.article-end{
+ border-top:1px solid var(--line);
+ margin-top:45px;padding-top:20px;
+ color:#85858a;font-size:11px;
+ display:flex;justify-content:space-between
 }
-.learning-note strong{
- display:block;color:#20523f;
- font-family:Arial,sans-serif;
- font-size:11px;letter-spacing:1px;
- margin-bottom:8px;text-transform:uppercase
+.navigation{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;margin-top:20px
 }
-.book-footer{
- margin-top:65px;
- padding-top:17px;
- border-top:1px solid var(--rule);
- display:flex;justify-content:space-between;
- color:#77766f;
- font-family:Georgia,serif;font-size:11px
+.navigation a{
+ padding:17px;border:1px solid #293b59;
+ background:#111a2d;border-radius:12px;
+ color:#edf3ff;text-decoration:none;font-size:13px
 }
-.book-navigation{
- max-width:820px;margin:20px auto 0;
- display:grid;grid-template-columns:1fr 1fr;gap:12px
-}
-.book-navigation a{
- background:#111a2d;border:1px solid #2a3956;
- border-radius:12px;padding:14px;color:#e9f1ff;
- font-size:12px
-}
-.book-navigation span{
+.navigation span{
  display:block;color:#48dfff;
  font-size:10px;margin-bottom:7px
 }
-.book-navigation strong{font-weight:normal}
-.loading{
- color:#7a7b76;text-align:center;
- padding:50px 10px;font-family:Georgia,serif
+.navigation strong{font-weight:normal}
+.footer{
+ text-align:center;color:#7786a2;
+ font-size:11px;padding:30px 10px
 }
-.site-footer{
- text-align:center;color:#7886a3;
- font-size:11px;padding:35px 10px
+.status{
+ color:#777b83;text-align:center;
+ padding:45px 10px;font-family:Georgia,serif
 }
 @media(max-width:600px){
- .site-header{height:60px}
- .page-shell{width:calc(100% - 16px);margin-top:12px}
- .book{min-height:700px}
- .book-inner{padding:27px 22px}
- .book-category{margin-top:40px}
- .reading-content{font-size:15px;line-height:1.9}
- .reading-content h2{font-size:22px}
- .book-topline{font-size:9px}
- .book-navigation{grid-template-columns:1fr}
+ .header{height:60px}
+ .reader{margin-top:12px}
+ .article-body{font-size:16px;line-height:1.9}
+ .article-body h2{font-size:24px}
+ .navigation{grid-template-columns:1fr}
 }
 @media print{
  body{background:white}
- .site-header,.book-toolbar,.progress-track,
- .book-navigation,.site-footer{display:none}
- .page-shell{width:100%;margin:0}
- .book{box-shadow:none;border:0;max-width:none}
- .book-inner{padding:20mm}
+ .header,.reader-top,.progress-track,.navigation,.footer{display:none}
+ .reader{width:100%;margin:0}
+ .paper{box-shadow:none}
+ .paper-inner{max-width:none;padding:15mm}
 }
 </style>
 </head>
 
 <body>
-<div class="progress-track"><div id="progress"></div></div>
+<div class="progress-track">
+ <div id="progress"></div>
+</div>
 
-<header class="site-header">
+<header class="header">
  <div class="brand">VYBEX</div>
- <a href="index.html#learning" class="back-link" id="back-link">← Learning Hub</a>
+ <a href="index.html#learning" id="back-link" class="back">← Learning Hub</a>
 </header>
 
-<main class="page-shell">
+<main class="reader">
 
- <div class="book-toolbar">
-  <span>VYBEX DIGITAL TEXTBOOK</span>
-  <button type="button" onclick="window.print()">Print / Save PDF</button>
+ <div class="reader-top">
+  <span>VYBEX ARTICLE READER</span>
+  <span>READING SPACE</span>
  </div>
 
- <article class="book">
-  <div class="book-inner">
+ <article class="paper">
+  <div class="paper-inner">
 
-   <div class="book-topline">
-    <span>VYBEX ACADEMIC EDITION</span>
-    <span id="chapter-label">LEARNING MATERIAL</span>
+   <div class="article-category" id="category">LEARNING HUB</div>
+
+   <h1 id="title">Loading article...</h1>
+
+   <p class="description" id="description"></p>
+
+   <div class="article-meta">
+    <span id="content-type">ARTICLE</span>
+    <span id="reading-time">Calculating reading time...</span>
+    <span>VYBEX LEARNING HUB</span>
    </div>
 
-   <div class="book-category" id="category">LEARNING HUB</div>
-
-   <h1 class="book-title" id="title">Loading textbook...</h1>
-
-   <p class="book-description" id="description"></p>
-
-   <img id="cover" class="book-cover" hidden alt="Textbook cover">
-
-   <div class="book-divider"></div>
-
-   <section class="reading-content" id="content">
-    <p class="loading">Preparing your reading space...</p>
+   <section class="article-body" id="content">
+    <p class="status">Preparing article...</p>
    </section>
 
-   <div class="book-footer">
-    <span>VYBEX ACADEMIC EDITION</span>
-    <span id="page-number">— 1 —</span>
+   <div class="article-end">
+    <span>VYBEX LEARNING HUB</span>
+    <span>END OF ARTICLE</span>
    </div>
 
   </div>
  </article>
 
- <nav class="book-navigation">
+ <nav class="navigation">
   <a id="previous" href="#">
-   <span>← PREVIOUS RESOURCE</span>
-   <strong>Previous reading</strong>
+   <span>← PREVIOUS ARTICLE</span>
+   <strong>Previous article</strong>
   </a>
   <a id="next" href="#">
-   <span>NEXT RESOURCE →</span>
-   <strong>Next reading</strong>
+   <span>NEXT ARTICLE →</span>
+   <strong>Next article</strong>
   </a>
  </nav>
 
 </main>
 
-<footer class="site-footer">
+<footer class="footer">
  VYBEX — Feel the Vibe. Share the World.
 </footer>
 
@@ -305,12 +243,9 @@ a{text-decoration:none;color:inherit}
   })[c]);
  }
 
- // Format plain text entered in the publishing dashboard.
  function formatContent(raw){
   const lines=String(raw||"").replace(/\r/g,"").split("\n");
-  let html="";
-  let paragraph=[];
-  let listType=null;
+  let html="",paragraph=[],list=null;
 
   function closeParagraph(){
    if(paragraph.length){
@@ -320,19 +255,14 @@ a{text-decoration:none;color:inherit}
   }
 
   function closeList(){
-   if(listType){
-    html+=listType==="ul"?"</ul>":"</ol>";
-    listType=null;
-   }
+   if(list){html+=list==="ul"?"</ul>":"</ol>";list=null;}
   }
 
   for(const original of lines){
    const line=original.trim();
 
    if(!line){
-    closeParagraph();
-    closeList();
-    continue;
+    closeParagraph();closeList();continue;
    }
 
    if(line.startsWith("### ")){
@@ -349,28 +279,25 @@ a{text-decoration:none;color:inherit}
     html+="<blockquote>"+escapeHTML(line.slice(2))+"</blockquote>";
    }else if(/^[-*]\s+/.test(line)){
     closeParagraph();
-    if(listType!=="ul"){closeList();html+="<ul>";listType="ul";}
+    if(list!=="ul"){closeList();html+="<ul>";list="ul";}
     html+="<li>"+escapeHTML(line.replace(/^[-*]\s+/,""))+"</li>";
    }else if(/^\d+[.)]\s+/.test(line)){
     closeParagraph();
-    if(listType!=="ol"){closeList();html+="<ol>";listType="ol";}
+    if(list!=="ol"){closeList();html+="<ol>";list="ol";}
     html+="<li>"+escapeHTML(line.replace(/^\d+[.)]\s+/,""))+"</li>";
    }else{
-    closeList();
-    paragraph.push(line);
+    closeList();paragraph.push(line);
    }
   }
 
-  closeParagraph();
-  closeList();
-
-  return html||"<p>No detailed learning content has been added yet.</p>";
+  closeParagraph();closeList();
+  return html||"<p>No article content has been added yet.</p>";
  }
 
  function updateProgress(){
   const max=document.documentElement.scrollHeight-innerHeight;
-  const value=max>0?Math.min(100,Math.round(scrollY/max*100)):0;
-  el("progress").style.width=value+"%";
+  const percent=max>0?Math.min(100,Math.round(scrollY/max*100)):0;
+  el("progress").style.width=percent+"%";
  }
 
  addEventListener("scroll",updateProgress);
@@ -378,40 +305,36 @@ a{text-decoration:none;color:inherit}
 
  async function load(){
   if(!id){
-   el("title").textContent="Textbook unavailable";
-   el("content").innerHTML='<p>Please select a resource from the Learning Hub.</p>';
+   el("title").textContent="Article unavailable";
+   el("content").innerHTML='<p>Please select an article from the Learning Hub.</p>';
    return;
   }
 
   const {data,error}=await db
    .from("learning_resources")
-   .select("id,title,description,content,content_type,cover_image,category")
+   .select("id,title,description,content,content_type,category")
    .eq("id",id)
    .eq("status","published")
    .single();
 
   if(error||!data){
-   el("title").textContent="Resource unavailable";
-   el("content").innerHTML="<p>This resource could not be found or is no longer published.</p>";
+   el("title").textContent="Article unavailable";
+   el("content").innerHTML="<p>This article could not be found or is no longer published.</p>";
    return;
   }
 
-  document.title=data.title+" | VYBEX Textbook";
+  document.title=data.title+" | VYBEX";
   el("title").textContent=data.title;
   el("description").textContent=data.description||"";
   el("category").textContent=(data.category||"Learning Hub").replace(/-/g," ");
-  el("chapter-label").textContent=data.content_type||"LEARNING MATERIAL";
-
+  el("content-type").textContent=(data.content_type||"article").toUpperCase();
   el("content").innerHTML=formatContent(data.content);
 
-  if(data.cover_image){
-   el("cover").src=data.cover_image;
-   el("cover").hidden=false;
-  }
+  const words=(data.content||"").trim().split(/\s+/).filter(Boolean).length;
+  el("reading-time").textContent=Math.max(1,Math.ceil(words/200))+" min read";
 
   const category=data.category||requestedCategory;
   const subjectUrl="learning-category.html?category="+encodeURIComponent(category);
-
   el("back-link").href=subjectUrl;
 
   const {data:resources}=await db

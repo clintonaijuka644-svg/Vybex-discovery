@@ -5,106 +5,219 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b18">
-<title>Learning Resource | VYBEX</title>
+<title>VYBEX | Learning</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080b18;color:#fff;font-family:Arial,sans-serif}
-.container{width:min(100% - 30px,850px);margin:auto;padding:22px 0 60px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.brand{font-size:24px;font-weight:900;color:#48dfff}
-.back{color:white;text-decoration:none;border:1px solid #35415d;padding:10px 14px;border-radius:20px;font-size:13px}
-.article{background:#11182b;border:1px solid #303d5d;border-radius:20px;overflow:hidden}
-.cover{width:100%;max-height:420px;object-fit:cover;display:block}
-.content{padding:clamp(20px,5vw,38px)}
-.type{color:#48dfff;text-transform:uppercase;font-size:11px;font-weight:bold;letter-spacing:1px}
-h1{font-size:clamp(27px,6vw,40px);line-height:1.2;margin:15px 0}
-.description{color:#b9c6dc;line-height:1.8;font-size:15px;margin-bottom:25px}
-.divider{height:1px;background:#303d5d;margin:24px 0}
-.article-content{font-size:15px;line-height:1.95;color:#e0e7f5;overflow-wrap:anywhere;white-space:pre-wrap}
-.status{color:#b9c6dc;padding:30px 0;line-height:1.7}
-footer{text-align:center;color:#7886a3;font-size:12px;margin-top:35px}
+:root{--bg:#080b18;--panel:#111a30;--line:#273754;--cyan:#48dfff;--muted:#a9b8d1}
+body{background:var(--bg);color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:#18243a;z-index:20}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#48dfff,#8c72ff)}
+.container{width:min(100% - 32px,900px);margin:auto;padding-bottom:70px}
+header{height:75px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--cyan)}
+.back{border:1px solid var(--line);border-radius:30px;padding:9px 15px;font-size:13px}
+.hero{padding:35px 0 25px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(31px,7vw,54px);line-height:1.13;margin:17px 0}
+.description{font-size:16px;color:#b9c7dc;max-width:700px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:23px;color:var(--muted);font-size:12px}
+.cover-wrap{margin:15px 0 32px;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.cover{width:100%;max-height:430px;object-fit:cover;display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:35px}
+.article{min-width:0}
+.article-content{font-size:16px;line-height:1.95;color:#dce5f5;overflow-wrap:anywhere}
+.article-content h2{font-size:25px;color:#fff;margin:34px 0 13px;line-height:1.3}
+.article-content h3{font-size:20px;color:var(--cyan);margin:27px 0 10px}
+.article-content p{margin:0 0 19px}
+.article-content ul,.article-content ol{padding-left:25px;margin:10px 0 22px}
+.article-content li{margin-bottom:9px}
+.article-content img{max-width:100%;height:auto;border-radius:14px;margin:15px 0}
+.article-content blockquote{border-left:3px solid var(--cyan);background:#111a30;padding:17px 20px;border-radius:0 12px 12px 0;margin:22px 0;color:#d8eaff}
+.sidebar{position:sticky;top:25px;align-self:start;background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px}
+.sidebar h3{font-size:14px;margin-bottom:13px}
+.sidebar p{font-size:12px;color:var(--muted);line-height:1.8}
+.sidebar-line{height:1px;background:var(--line);margin:15px 0}
+.sidebar a{color:var(--cyan);font-size:12px}
+.navigation{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:45px}
+.nav-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.nav-card span{display:block;font-size:11px;color:var(--cyan);margin-bottom:7px}
+.nav-card strong{font-size:13px}
+footer{text-align:center;color:#71809d;font-size:12px;margin-top:50px}
+.status{padding:35px 0;color:var(--muted)}
+@media(max-width:650px){
+ .layout{grid-template-columns:1fr;gap:25px}
+ .sidebar{position:static}
+ .hero{padding-top:25px}
+ .article-content{font-size:15px}
+ .navigation{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+<div class="progress-track"><div id="progress"></div></div>
+
 <main class="container">
 <header>
 <div class="brand">VYBEX</div>
 <a class="back" id="back-link" href="index.html#learning">← Learning Hub</a>
 </header>
 
-<div id="reading-area">
-<p class="status">Loading learning resource...</p>
+<section class="hero">
+<div class="eyebrow" id="category">LEARNING HUB</div>
+<h1 id="title">Loading resource...</h1>
+<p class="description" id="description"></p>
+<div class="meta">
+<span id="type">Learning resource</span>
+<span id="reading-time">Reading material</span>
+</div>
+</section>
+
+<div class="cover-wrap" id="cover-wrap" hidden>
+<img id="cover" class="cover" alt="Learning resource cover">
 </div>
 
-<footer>VYBEX — Feel the Vibe. Share the World.</footer>
+<div class="layout">
+<article class="article">
+<div class="article-content" id="content">
+<p class="status">Loading learning content...</p>
+</div>
+
+<div class="navigation">
+<a class="nav-card" id="previous" href="#">
+<span>← PREVIOUS RESOURCE</span>
+<strong>Previous</strong>
+</a>
+<a class="nav-card" id="next" href="#">
+<span>NEXT RESOURCE →</span>
+<strong>Next</strong>
+</a>
+</div>
+</article>
+
+<aside class="sidebar">
+<h3>YOUR LEARNING SPACE</h3>
+<p>Explore knowledge, build understanding and grow your skills with VYBEX Learning Hub.</p>
+<div class="sidebar-line"></div>
+<h3>READING PROGRESS</h3>
+<p id="progress-label">0% completed</p>
+<div class="sidebar-line"></div>
+<a id="subject-link" href="index.html#learning">← Back to subject</a>
+</aside>
+</div>
+
+<footer>VYBEX LEARNING HUB · Feel the Vibe. Share the World.</footer>
 </main>
 
 <script>
 (() => {
-const SUPABASE_URL = "https://qmhhiggazbfekxspcogt.supabase.co";
-const SUPABASE_KEY = "sb_publishable_1fyQLrapatb2aoIUAbgNyw_SdNr3Bl2";
-
+const URL = "https://qmhhiggazbfekxspcogt.supabase.co";
+const KEY = "sb_publishable_1fyQLrapatb2aoIUAbgNyw_SdNr3Bl2";
 const params = new URLSearchParams(location.search);
 const id = params.get("id");
-const category = params.get("category") || "";
+const requestedCategory = params.get("category") || "";
+const db = window.supabase.createClient(URL,KEY);
 
-const area = document.getElementById("reading-area");
-document.getElementById("back-link").href =
-"learning-category.html?category=" + encodeURIComponent(category);
+const el = id => document.getElementById(id);
 
-function escapeHTML(value) {
-return String(value || "").replace(/[&<>"']/g, c => ({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-})[c]);
+function safe(value){
+ return String(value || "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
 }
 
-async function loadResource() {
-if (!id) {
-area.innerHTML = '<p class="status">No resource was selected. Please return and choose a resource.</p>';
-return;
+function updateProgress(){
+ const max = document.documentElement.scrollHeight-innerHeight;
+ const percent = max>0 ? Math.min(100,Math.round(scrollY/max*100)) : 100;
+ el("progress").style.width=percent+"%";
+ el("progress-label").textContent=percent+"% completed";
 }
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+addEventListener("scroll",updateProgress);
+addEventListener("resize",updateProgress);
 
-const {data,error} = await db
-.from("learning_resources")
-.select("id,title,description,content,content_type,cover_image,category")
-.eq("id",id)
-.eq("status","published")
-.single();
+async function load(){
+ if(!id){
+  el("content").innerHTML='<p class="status">No resource selected.</p>';
+  return;
+ }
 
-if (error || !data) {
-area.innerHTML = '<p class="status">This resource could not be found or is no longer published.</p>';
-return;
+ const {data,error}=await db
+ .from("learning_resources")
+ .select("id,title,description,content,content_type,cover_image,category,published_at,created_at")
+ .eq("id",id)
+ .eq("status","published")
+ .single();
+
+ if(error || !data){
+  el("title").textContent="Resource unavailable";
+  el("content").innerHTML='<p class="status">This resource could not be found or is no longer published.</p>';
+  return;
+ }
+
+ document.title=data.title+" | VYBEX Learning Hub";
+ el("title").textContent=data.title;
+ el("description").textContent=data.description||"Explore this learning resource.";
+ el("category").textContent=(data.category||"Learning Hub").replace(/-/g," ");
+ el("type").textContent=data.content_type||"Learning resource";
+
+ const textContent=data.content||"";
+ const words=textContent.trim().split(/\s+/).filter(Boolean).length;
+ el("reading-time").textContent=Math.max(1,Math.ceil(words/200))+" min read";
+
+ if(data.cover_image){
+  el("cover").src=data.cover_image;
+  el("cover").alt=data.title;
+  el("cover-wrap").hidden=false;
+ }
+
+ // Existing plain-text content is displayed safely.
+ // Rich formatting can be added through the publishing editor later.
+ el("content").textContent=textContent||"No detailed content has been added yet.";
+
+ const category=data.category||requestedCategory;
+ const subjectUrl="learning-category.html?category="+encodeURIComponent(category);
+ el("back-link").href=subjectUrl;
+ el("subject-link").href=subjectUrl;
+
+ const {data:resources}=await db
+  .from("learning_resources")
+  .select("id,title")
+  .eq("status","published")
+  .eq("category",category)
+  .order("published_at",{ascending:false});
+
+ if(resources && resources.length>1){
+  const index=resources.findIndex(item=>item.id===data.id);
+  const previous=resources[index+1];
+  const next=resources[index-1];
+
+  if(previous){
+   el("previous").href="learning-resource.html?id="+encodeURIComponent(previous.id)+"&category="+encodeURIComponent(category);
+   el("previous").querySelector("strong").textContent=previous.title;
+  }else{
+   el("previous").style.visibility="hidden";
+  }
+
+  if(next){
+   el("next").href="learning-resource.html?id="+encodeURIComponent(next.id)+"&category="+encodeURIComponent(category);
+   el("next").querySelector("strong").textContent=next.title;
+  }else{
+   el("next").style.visibility="hidden";
+  }
+ }else{
+  el("previous").style.visibility="hidden";
+  el("next").style.visibility="hidden";
+ }
+
+ updateProgress();
 }
 
-document.title = data.title + " | VYBEX Learning Hub";
-
-const image = data.cover_image
-? `<img class="cover" src="${escapeHTML(data.cover_image)}" alt="${escapeHTML(data.title)}">`
-: "";
-
-area.innerHTML = `
-<article class="article">
-${image}
-<div class="content">
-<span class="type">${escapeHTML(data.content_type || "Learning resource")}</span>
-<h1>${escapeHTML(data.title)}</h1>
-<p class="description">${escapeHTML(data.description)}</p>
-<div class="divider"></div>
-<div class="article-content">${escapeHTML(data.content || "No detailed content has been added yet.")}</div>
-</div>
-</article>
-`;
-
-document.getElementById("back-link").href =
-"learning-category.html?category=" + encodeURIComponent(data.category || category);
-}
-
-loadResource();
+load();
 })();
 </script>
 </body>
-  </html>
-  
+</html>

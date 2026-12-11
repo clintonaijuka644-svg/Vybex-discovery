@@ -30,7 +30,61 @@ button{cursor:pointer;font:inherit}
 .meta{font-size:12px;color:#9eacc7;margin-bottom:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:520px){.panel{padding:15px}.top{align-items:flex-start}.top a{font-size:12px}}
+.editor-toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:8px 0;
+}
+
+.editor-toolbar button{
+    background:#1b2942;
+    color:#eaf5ff;
+    border:1px solid #405577;
+    border-radius:8px;
+    padding:9px 13px;
+    font-weight:bold;
+}
+
+.editor-toolbar button:active{
+    background:#087bc7;
+}
+
+.article-preview{
+    background:#fff;
+    color:#252525;
+    border-radius:12px;
+    padding:22px;
+    min-height:150px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+    margin:12px 0 20px;
+}
+
+.article-preview h2{
+    font-size:25px;
+    margin:20px 0 10px;
+}
+
+.article-preview h3{
+    font-size:20px;
+    margin:17px 0 8px;
+}
+
+.article-preview blockquote{
+    border-left:4px solid #087bc7;
+    margin:15px 0;
+    padding:10px 15px;
+    background:#eef6ff;
+}
+
+.article-preview p{
+    margin:12px 0;
+}
+
+
 </style>
+    
 </head>
 <body>
 <main class="wrap">
@@ -100,8 +154,23 @@ button{cursor:pointer;font:inherit}
 <label for="description">Short description</label>
 <textarea id="description" placeholder="Briefly describe this resource."></textarea>
 
-<label for="content">Main content or resource URL</label>
-<textarea id="content" placeholder="Write your learning material or paste a resource URL."></textarea>
+<label for="content">Article content</label>
+
+<div class="editor-toolbar">
+    <button type="button" data-format="h2">Heading</button>
+    <button type="button" data-format="h3">Subheading</button>
+    <button type="button" data-format="bold"><b>B</b></button>
+    <button type="button" data-format="italic"><i>I</i></button>
+    <button type="button" data-format="ul">• List</button>
+    <button type="button" data-format="quote">Quote</button>
+</div>
+
+<textarea id="content" placeholder="Start writing your article here..."></textarea>
+
+<h3>Live article preview</h3>
+<div id="article-preview" class="article-preview">
+    Your article preview will appear here as you write.
+</div>
 
 <label for="cover-image">Cover image URL (optional)</label>
 <input id="cover-image" type="url" placeholder="https://...">
@@ -284,6 +353,97 @@ async function deleteResource(id) {
     message("Resource deleted.");
     await loadResources();
 }
+    
+function updateArticlePreview() {
+    const content = $("content").value.trim();
+    const preview = $("article-preview");
+
+    if (!content) {
+        preview.textContent = "Your article preview will appear here as you write.";
+        return;
+    }
+
+    const escape = value => escapeHtml(value)
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+    preview.innerHTML = content.split("\n").map(line => {
+        const value = line.trim();
+
+        if (!value) return "";
+
+        if (value.startsWith("### "))
+            return `<h3>${escape(value.slice(4))}</h3>`;
+
+        if (value.startsWith("## ") || value.startsWith("# "))
+            return `<h2>${escape(value.replace(/^#+ /, ""))}</h2>`;
+
+        if (value.startsWith("> "))
+            return `<blockquote>${escape(value.slice(2))}</blockquote>`;
+
+        if (value.startsWith("- ") || value.startsWith("* "))
+            return `<p>• ${escape(value.slice(2))}</p>`;
+
+        if (/^\d+[.)] /.test(value))
+            return `<p>${escape(value)}</p>`;
+
+        return `<p>${escape(value)}</p>`;
+    }).join("");
+}
+
+$("content").addEventListener("input", updateArticlePreview);
+
+document.querySelectorAll("[data-format]").forEach(button => {
+    button.addEventListener("click", () => {
+        const textarea = $("content");
+        const type = button.dataset.format;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selected = textarea.value.slice(start, end);
+        let insertion = "";
+        let cursorStart = start;
+        let cursorEnd;
+
+        if (type === "bold" || type === "italic") {
+            const marker = type === "bold" ? "**" : "*";
+            const text = selected || "your text";
+            insertion = marker + text + marker;
+            cursorStart = start + marker.length;
+            cursorEnd = cursorStart + text.length;
+        } else {
+            const prefix = {
+                h2: "## ",
+                h3: "### ",
+                ul: "- ",
+                quote: "> "
+            }[type];
+
+            const lineStart = textarea.value.lastIndexOf("\n", start - 1) + 1;
+            const lineEnd = textarea.value.indexOf("\n", end);
+            const actualEnd = lineEnd === -1 ? textarea.value.length : lineEnd;
+            const selectedLines = textarea.value.slice(lineStart, actualEnd);
+
+            insertion = selectedLines.split("\n")
+                .map(line => prefix + line)
+                .join("\n");
+
+            cursorStart = lineStart;
+            cursorEnd = lineStart + insertion.length;
+        }
+
+        textarea.setRangeText(insertion, start, end, "select");
+
+        if (type !== "bold" && type !== "italic") {
+            textarea.setSelectionRange(cursorStart, cursorEnd);
+        } else {
+            textarea.setSelectionRange(cursorStart, cursorEnd);
+        }
+
+        textarea.focus();
+        updateArticlePreview();
+    });
+});
+                                                
 
 $("login-form").addEventListener("submit", async event => {
     event.preventDefault();

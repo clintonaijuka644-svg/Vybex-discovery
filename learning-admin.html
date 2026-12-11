@@ -372,6 +372,16 @@ function updateArticlePreview() {
         const value = line.trim();
 
         if (!value) return "";
+        const imageMatch = value.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
+
+if (imageMatch) {
+    return `<figure>
+        <img src="${escapeHtml(imageMatch[2])}"
+             alt="${escapeHtml(imageMatch[1])}"
+             style="width:100%;height:auto;border-radius:10px;">
+        <figcaption>${escapeHtml(imageMatch[1])}</figcaption>
+    </figure>`;
+}
 
         if (value.startsWith("### "))
             return `<h3>${escape(value.slice(4))}</h3>`;

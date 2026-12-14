@@ -145,8 +145,30 @@ document.title = `${data.title} | VYBEX Gaming`;
             <article class="article-content">
                 ${formatContent(data.content)}
             </article>
-        `;
-    }
+                `;
+
+        const shareButton = document.getElementById("share-article");
+        const shareStatus = document.getElementById("share-status");
+
+        shareButton.addEventListener("click", async () => {
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: data.title,
+                        text: data.description || "Read this article on VYBEX.",
+                        url: articleLink
+                    });
+                } else {
+                    await navigator.clipboard.writeText(articleLink);
+                    shareStatus.textContent = "Link copied successfully!";
+                }
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    shareStatus.textContent = "Unable to share. Try copying the link.";
+                }
+            }
+        });
+                       }
 
     loadArticle();
 })();

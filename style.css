@@ -5702,3 +5702,77 @@ img {
 .music-catalogue-card[hidden] {
     display: none !important;
 }
+/* VYBEX GAMING CENTRE */
+#gaming {
+    padding: 22px 16px;
+}
+
+.gaming-header {
+    padding: 25px 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #111b3b, #24104a, #082d45);
+    border: 1px solid rgba(0, 220, 255, .2);
+    margin-bottom: 20px;
+}
+
+.gaming-tag {
+    color: #00e5ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gaming-header h2 {
+    color: white;
+    font-size: 27px;
+    margin: 12px 0 8px;
+}
+
+.gaming-header p {
+    color: #c2cce5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.gaming-navigation {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 5px 0 14px;
+    scrollbar-width: none;
+}
+
+.gaming-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.gaming-tab {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: 1px solid #263653;
+    border-radius: 22px;
+    background: #101a2e;
+    color: #cbd5e1;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gaming-tab.active {
+    background: linear-gradient(100deg, #087cf0, #00c9d8);
+    color: white;
+    border-color: transparent;
+}
+
+.gaming-welcome {
+    padding: 25px 18px;
+    border-radius: 16px;
+    background: #111a2c;
+    border: 1px solid #263653;
+    color: white;
+}
+
+.gaming-welcome p {
+    color: #aebbd0;
+    line-height: 1.6;
+    font-size: 14px;
+}

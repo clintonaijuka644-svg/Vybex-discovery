@@ -95,8 +95,18 @@
 
         const image = safeURL(data.cover_image);
 
-        document.title = `${data.title} | VYBEX Gaming`;
+// Calculate estimated reading time
+const wordCount = (data.content || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
 
+const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+
+// Prepare article sharing
+const articleLink = window.location.href;
+
+document.title = `${data.title} | VYBEX Gaming`;
         display.innerHTML = `
             ${image ? `
                 <img class="article-cover"

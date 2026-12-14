@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clintonaijuka644-svg.github.io/Vybex-discovery/sitemap.xml

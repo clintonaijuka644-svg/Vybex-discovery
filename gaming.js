@@ -198,42 +198,38 @@
 
         document.head.appendChild(style);
     }
+   function resourceCard(item) {
+    const imageURL = safeURL(item.cover_image);
 
-    function resourceCard(item) {
-        const imageURL = safeURL(item.cover_image);
+    const image = imageURL
+        ? `<img src="${escapeHTML(imageURL)}"
+                alt="${escapeHTML(item.title)}"
+                loading="lazy">`
+        : "";
 
-        const image = imageURL
-            ? `<img src="${escapeHTML(imageURL)}"
-                    alt="${escapeHTML(item.title)}"
-                    loading="lazy">`
-            : "";
+    const articleURL =
+        `gaming-article.html?id=${encodeURIComponent(item.id)}`;
 
-        const article = item.content
-            ? `<details>
-                <summary>Read full article</summary>
-                <div class="gaming-article-content">
-                    ${renderArticle(item.content)}
-                </div>
-               </details>`
-            : "";
+    return `
+        <article class="gaming-resource-card">
+            ${image}
 
-        return `
-            <article class="gaming-resource-card">
-                ${image}
+            <div class="gaming-resource-body">
+                <span class="gaming-resource-type">
+                    ${escapeHTML(item.content_type || "Article")}
+                </span>
 
-                <div class="gaming-resource-body">
-                    <span class="gaming-resource-type">
-                        ${escapeHTML(item.content_type || "Article")}
-                    </span>
+                <h3>${escapeHTML(item.title)}</h3>
 
-                    <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.description || "")}</p>
 
-                    <p>${escapeHTML(item.description || "")}</p>
-
-                    ${article}
-                </div>
-            </article>
-        `;
+                <a href="${articleURL}"
+                   style="color:#00d9ff;font-weight:bold;text-decoration:none">
+                    Read full article →
+                </a>
+            </div>
+        </article>
+    `;
     }
 
     async function renderSection(name) {

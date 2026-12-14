@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B18">
+    <title>Gaming Universe | VYBEX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080B18;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .gaming-page {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            padding: 20px 16px 50px;
+        }
+
+        .gaming-back {
+            display: inline-block;
+            color: #00d9ff;
+            text-decoration: none;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .gaming-hero {
+            padding: 35px 22px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #111b3b, #24104a, #082d45);
+            border: 1px solid rgba(0, 220, 255, .2);
+        }
+
+        .gaming-tag {
+            color: #00e5ff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .gaming-hero h1 {
+            font-size: clamp(27px, 6vw, 40px);
+            margin: 14px 0 10px;
+        }
+
+        .gaming-hero p {
+            color: #c2cce5;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .gaming-navigation {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+
+        .gaming-navigation::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gaming-tab {
+            flex-shrink: 0;
+            padding: 11px 17px;
+            border: 1px solid #263653;
+            border-radius: 25px;
+            background: #101a2e;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .gaming-tab.active {
+            background: linear-gradient(100deg, #087cf0, #00c9d8);
+            color: white;
+            border-color: transparent;
+        }
+
+        .gaming-welcome {
+            padding: 23px;
+            background: #111a2c;
+            border: 1px solid #263653;
+            border-radius: 16px;
+        }
+
+        .gaming-welcome p,
+        .gaming-topic p {
+            color: #aebbd0;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .gaming-topic-list {
+            display: grid;
+            gap: 13px;
+            margin-top: 16px;
+        }
+
+        .gaming-topic {
+            padding: 20px;
+            border-radius: 15px;
+            background: #101a2e;
+            border: 1px solid #263653;
+        }
+
+        .gaming-topic h3 {
+            margin: 0 0 9px;
+            font-size: 17px;
+        }
+
+        .gaming-topic span {
+            color: #00d9ff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            padding: 30px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="gaming-page">
+
+        <a href="index.html" class="gaming-back">← Back to VYBEX</a>
+
+        <header class="gaming-hero">
+            <span class="gaming-tag">VYBEX GAMING</span>
+            <h1>Gaming Universe 🎮</h1>
+            <p>
+                Discover games, explore gaming culture,
+                follow esports and expand your gaming knowledge.
+            </p>
+        </header>
+
+        <nav class="gaming-navigation">
+            <button class="gaming-tab active" data-gaming="discover">Discover</button>
+            <button class="gaming-tab" data-gaming="news">Gaming News</button>
+            <button class="gaming-tab" data-gaming="reviews">Reviews</button>
+            <button class="gaming-tab" data-gaming="guides">Guides</button>
+            <button class="gaming-tab" data-gaming="esports">Esports</button>
+        </nav>
+
+        <section id="gaming-content">
+            <div class="gaming-welcome">
+                <h2>Welcome to Gaming Universe</h2>
+                <p>Your gaming discovery destination.</p>
+            </div>
+        </section>
+
+        <footer>
+            VYBEX — Feel the Vibe. Share the World.
+        </footer>
+
+    </main>
+
+    <script src="gaming.js?v=1" defer></script>
+</body>
+  </html>
+  

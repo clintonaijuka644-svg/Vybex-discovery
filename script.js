@@ -1486,3 +1486,96 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     
 
 });
+/* =================================
+   VYBEX GAMING CENTRE
+================================= */
+
+(function initVybexGaming() {
+    const gamingContent = document.getElementById("gaming-content");
+    const gamingTabs = document.querySelectorAll(".gaming-tab");
+
+    if (!gamingContent || !gamingTabs.length) return;
+
+    const gamingSections = {
+        discover: {
+            title: "Discover Gaming 🎮",
+            description: "Explore the world of video games, gaming culture and new experiences.",
+            items: [
+                ["Gaming for Beginners", "Learn what gaming is and discover different types of games."],
+                ["Popular Gaming Genres", "Explore action, adventure, sports, racing, strategy and simulation games."],
+                ["The World of Gaming", "Discover how gaming connects people around the world."]
+            ]
+        },
+        news: {
+            title: "Gaming News 📰",
+            description: "Stay informed about developments in the gaming world.",
+            items: [
+                ["Gaming Industry Updates", "Updates and developments from the global gaming industry."],
+                ["New Game Releases", "Discover newly released and upcoming games."],
+                ["Gaming Events", "Explore gaming events and competitions."]
+            ]
+        },
+        reviews: {
+            title: "Game Reviews ⭐",
+            description: "Explore informative discussions about different games.",
+            items: [
+                ["Game Features", "Understand gameplay, graphics and game design."],
+                ["Mobile Game Reviews", "Explore games designed for mobile devices."],
+                ["PC and Console Games", "Discover gaming experiences across different platforms."]
+            ]
+        },
+        guides: {
+            title: "Gaming Guides 🕹️",
+            description: "Build your gaming knowledge through helpful guides.",
+            items: [
+                ["Gaming Basics", "Understand gaming terms and concepts."],
+                ["Game Development", "Discover how video games are created."],
+                ["Gaming Technology", "Learn about the technology behind modern games."]
+            ]
+        },
+        esports: {
+            title: "Esports 🏆",
+            description: "Discover competitive gaming and esports culture.",
+            items: [
+                ["Introduction to Esports", "Understand competitive video gaming."],
+                ["Esports Competitions", "Learn about organised gaming tournaments."],
+                ["Careers in Esports", "Explore careers in the competitive gaming industry."]
+            ]
+        }
+    };
+
+    function showGamingSection(section) {
+        const data = gamingSections[section];
+        if (!data) return;
+
+        gamingTabs.forEach(tab => {
+            const active = tab.dataset.gaming === section;
+            tab.classList.toggle("active", active);
+            tab.setAttribute("aria-selected", String(active));
+        });
+
+        gamingContent.innerHTML = `
+            <div class="gaming-welcome">
+                <h3>${data.title}</h3>
+                <p>${data.description}</p>
+            </div>
+            <div class="gaming-topic-list">
+                ${data.items.map(item => `
+                    <article class="gaming-topic">
+                        <h3>${item[0]}</h3>
+                        <p>${item[1]}</p>
+                        <span>Coming soon</span>
+                    </article>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    gamingTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            showGamingSection(tab.dataset.gaming);
+        });
+    });
+
+    showGamingSection("discover");
+})();

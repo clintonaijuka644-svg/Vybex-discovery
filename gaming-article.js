@@ -125,12 +125,22 @@ document.title = `${data.title} | VYBEX Gaming`;
             </p>
 
             <div class="article-meta">
-                Published: ${
-                    data.published_at
-                    ? new Date(data.published_at).toLocaleDateString()
-                    : "Recently"
-                }
-            </div>
+    Published: ${
+        data.published_at
+        ? new Date(data.published_at).toLocaleDateString()
+        : "Recently"
+    }
+    · ⏱️ ${readingTime} min read
+</div>
+
+<div style="margin:20px 0">
+    <button id="share-article"
+        style="background:#087cf0;color:white;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer">
+        ↗ Share Article
+    </button>
+    <span id="share-status"
+        style="color:#00d9ff;font-size:13px;margin-left:10px"></span>
+</div>
 
             <article class="article-content">
                 ${formatContent(data.content)}

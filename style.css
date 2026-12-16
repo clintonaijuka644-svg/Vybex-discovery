@@ -5776,3 +5776,525 @@ img {
     line-height: 1.6;
     font-size: 14px;
 }
+/* =====================================================
+   VYBEX — OFFICIAL MOBILE LAYOUT
+   Design target: Approved mobile homepage
+   Desktop layout remains unchanged.
+===================================================== */
+
+@media screen and (max-width: 700px) {
+
+    /* 1. GLOBAL MOBILE RESET */
+
+    html {
+        width: 100%;
+        overflow-x: hidden;
+        scroll-padding-top: 20px;
+    }
+
+    body {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        font-size: 14px;
+    }
+
+    .app-container {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* 2. MOBILE BRAND HEADER */
+
+    .sidebar {
+        display: block;
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        padding: 13px 16px;
+        overflow: visible;
+        background: #0C1020;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        z-index: 30;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        margin: 0;
+        border-radius: 13px;
+        font-size: 24px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    .brand p {
+        display: none;
+    }
+
+    .premium-card,
+    .community-card {
+        display: none !important;
+    }
+
+    /* 3. MOBILE BOTTOM NAVIGATION */
+
+    .main-navigation {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+        min-height: 68px;
+        padding: 7px 5px
+            calc(7px + env(safe-area-inset-bottom));
+        background: rgba(10, 14, 30, 0.97);
+        border-top: 1px solid rgba(101, 91, 255, 0.3);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .main-navigation .nav-link {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 50px;
+        padding: 5px 2px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .main-navigation .nav-link > span:first-child {
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    /* Home, Explore, Connections, Messages, Profile */
+
+    .main-navigation .nav-link:nth-child(3),
+    .main-navigation .nav-link:nth-child(4),
+    .main-navigation .nav-link:nth-child(5),
+    .main-navigation .nav-link:nth-child(8),
+    .main-navigation .nav-link:nth-child(10),
+    .main-navigation .nav-link:nth-child(11),
+    .main-navigation .nav-link:nth-child(12) {
+        display: none !important;
+    }
+
+    .main-navigation .nav-link.active {
+        color: #FFFFFF;
+        background: rgba(101, 91, 255, 0.15);
+    }
+
+    .main-navigation .nav-link.active::before {
+        left: 50%;
+        top: 0;
+        width: 23px;
+        height: 2px;
+        transform: translateX(-50%);
+    }
+
+    /* 4. MAIN CONTENT */
+
+    .main-content {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 14px 14px
+            calc(95px + env(safe-area-inset-bottom));
+    }
+
+    /* 5. SEARCH AND HEADER */
+
+    .top-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: none;
+        height: 47px;
+        padding: 0 13px;
+        border-radius: 13px;
+    }
+
+    .search-bar input {
+        font-size: 12px;
+    }
+
+    .header-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .create-button {
+        min-height: 42px;
+        padding: 10px 17px;
+        border-radius: 11px;
+        font-size: 12px;
+    }
+
+    .header-icon,
+    .profile-avatar {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    /* 6. HOME HERO */
+
+    .discovery-hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 100%;
+        min-height: 365px;
+        margin-bottom: 30px;
+        overflow: hidden;
+        border-radius: 21px;
+    }
+
+    .hero-visual {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.55;
+        mask-image: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.3),
+            #000000 85%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-content h2 {
+        max-width: 340px;
+        font-size: clamp(29px, 8vw, 38px);
+        line-height: 1.15;
+        margin: 13px 0;
+    }
+
+    .hero-content p {
+        max-width: 340px;
+        margin-bottom: 19px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #D0D9F2;
+    }
+
+    .hero-button {
+        min-height: 44px;
+        padding: 12px 20px;
+        font-size: 12px;
+        border-radius: 25px;
+    }
+
+    .hero-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 17px;
+    }
+
+    .hero-highlights span {
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+
+    .hero-overlay-text {
+        display: none;
+    }
+
+    /* 7. EXPLORE WORLDS */
+
+    .categories-section {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .section-heading {
+        margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        width: 100%;
+    }
+
+    .category-card {
+        min-width: 0;
+        min-height: 112px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .category-card svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .category-card span {
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* 8. TRENDING AND DASHBOARD */
+
+    .discovery-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        width: 100%;
+    }
+
+    .trending-section,
+    .right-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .trending-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .content-card {
+        min-width: 0;
+        border-radius: 14px;
+    }
+
+    .content-card-body {
+        padding: 12px;
+    }
+
+    .content-card-body h3 {
+        font-size: 12px;
+    }
+
+    .content-card-body p,
+    .content-card-meta {
+        font-size: 10px;
+    }
+
+    /* 9. RIGHT-SIDE WIDGETS BECOME FULL WIDTH */
+
+    .right-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .widget {
+        width: 100%;
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .widget-heading h3 {
+        font-size: 14px;
+    }
+
+    .widget > p {
+        font-size: 12px;
+    }
+
+    #ai-question {
+        min-height: 43px;
+        font-size: 12px;
+    }
+
+    #ai-question-form button {
+        min-width: 43px;
+    }
+
+    .ai-suggestions button {
+        font-size: 10px;
+    }
+
+    .quick-access > a {
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    .find-people-button {
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    /* 10. ADDITIONAL HOME SECTIONS */
+
+    .additional-sections {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        margin-top: 28px;
+    }
+
+    .discovery-module {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .discovery-module h2 {
+        font-size: 18px;
+    }
+
+    .discovery-module > p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* 11. OTHER WEBSITE PAGES */
+
+    .page-view {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .page-view:not(#page-home) {
+        overflow-x: hidden;
+    }
+
+    .messages-layout,
+    .ai-studio-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #recent-creations-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .music-genre-nav,
+    .gaming-navigation {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    /* 12. FOOTER AND NOTIFICATIONS */
+
+    .app-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+    .app-toast {
+        bottom: calc(85px + env(safe-area-inset-bottom));
+        max-width: 90%;
+    }
+}
+
+
+/* =====================================================
+   SMALLER PHONES
+===================================================== */
+
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .discovery-hero {
+        min-height: 345px;
+    }
+
+    .hero-content {
+        padding: 20px 16px;
+    }
+
+    .category-card {
+        min-height: 100px;
+        padding: 12px;
+    }
+
+    .category-card span {
+        font-size: 11px;
+    }
+
+    .trending-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main-navigation .nav-link {
+        font-size: 9px;
+    }
+}
+
+/* END OFFICIAL VYBEX MOBILE LAYOUT */
+               

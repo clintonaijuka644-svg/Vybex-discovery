@@ -991,6 +991,7 @@ if (profilePhotoButton && profilePhotoInput && profileAvatar) {
             image.style.borderRadius = "50%";
 
             profileAvatar.appendChild(image);
+            syncHeaderAvatar(event.target.result);
 
             try {
                 localStorage.setItem(
@@ -1066,6 +1067,7 @@ try {
         profileCover.style.backgroundImage = `url("${savedCover}")`;
         profileCover.style.backgroundSize = "cover";
         profileCover.style.backgroundPosition = "center";
+        syncHeaderAvatar(savedPhoto);
     }
 } catch (error) {
     console.log("Saved cover photo unavailable.");

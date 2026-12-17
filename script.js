@@ -118,6 +118,39 @@ if (pageName === "subscriptions") {
         });
 
     });
+    
+// CONNECT HEADER SHORTCUT BUTTONS
+
+const headerNotificationsButton =
+    document.getElementById("notifications-button");
+
+const headerProfileButton =
+    document.getElementById("header-profile-button");
+
+if (headerNotificationsButton) {
+    headerNotificationsButton.addEventListener("click", () => {
+        showPage("notifications");
+        history.pushState(
+            { page: "notifications" },
+            "",
+            "#notifications"
+        );
+    });
+}
+
+if (headerProfileButton) {
+    headerProfileButton.addEventListener("click", () => {
+        showPage("profile");
+        history.pushState(
+            { page: "profile" },
+            "",
+            "#profile"
+        );
+    });
+}
+
+// END HEADER SHORTCUT CONNECTIONS
+    
     // HANDLE PACKAGE SUBSCRIPTION BUTTONS
 document.querySelectorAll('a[href^="#subscriptions/"]').forEach(link => {
 

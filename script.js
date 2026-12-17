@@ -1067,7 +1067,7 @@ try {
         profileCover.style.backgroundImage = `url("${savedCover}")`;
         profileCover.style.backgroundSize = "cover";
         profileCover.style.backgroundPosition = "center";
-        syncHeaderAvatar(savedPhoto);
+        
     }
 } catch (error) {
     console.log("Saved cover photo unavailable.");

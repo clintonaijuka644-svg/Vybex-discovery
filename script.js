@@ -944,6 +944,20 @@ const profilePhotoButton = document.getElementById("profile-photo-button");
 const profilePhotoInput = document.getElementById("profile-photo-input");
 const profileAvatar = document.getElementById("profile-avatar");
 
+const headerAvatar = document.getElementById("header-avatar");
+
+function syncHeaderAvatar(photo) {
+    if (!headerAvatar) return;
+
+    if (photo) {
+        headerAvatar.src = photo;
+        headerAvatar.style.display = "block";
+    } else {
+        headerAvatar.removeAttribute("src");
+        headerAvatar.style.display = "none";
+    }
+}
+    
 if (profilePhotoButton && profilePhotoInput && profileAvatar) {
 
     profilePhotoButton.addEventListener("click", () => {

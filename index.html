@@ -307,193 +307,31 @@
         </section>
 
 
-        <!-- =================================
-             DISCOVERY CONTENT AREA
-        ================================== -->
+    <!-- =================================
+     SIMPLE HOMEPAGE DISCOVERY
+================================== -->
 
-        <section class="discovery-layout">
+<section class="trending-section homepage-trending" id="trending">
+    <div class="section-heading">
+        <div>
+            <h2>Trending on VYBEX</h2>
+            <p>Discover what is capturing attention.</p>
+        </div>
 
-            <div class="trending-section" id="trending">
+        <a href="#explore" class="see-all-link">
+            Explore more
+            <i data-lucide="arrow-right"></i>
+        </a>
+    </div>
 
-                <div class="section-heading">
+    <div class="trending-grid" id="trending-grid">
+        <div class="content-loading">
+            <i data-lucide="loader-circle"></i>
+            <p>Discovering content...</p>
+        </div>
+    </div>
+</section>
 
-                    <div>
-                        <h2>Trending on VYBEX</h2>
-                        <p>Discover what is capturing attention.</p>
-                    </div>
-
-                    <a href="#all-discoveries" class="see-all-link">
-                        See all
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-
-                </div>
-
-
-                <!-- REAL CONTENT WILL LOAD HERE -->
-
-                <div class="trending-grid" id="trending-grid">
-
-                    <div class="content-loading">
-                        <i data-lucide="loader-circle"></i>
-                        <p>Discovering content...</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================
-                 RIGHT DISCOVERY SIDEBAR
-            ================================== -->
-
-            <aside class="right-sidebar">
-
-
-                <!-- AI KNOWLEDGE -->
-
-                <section class="widget ai-widget" id="ai-knowledge">
-
-                    <div class="widget-heading">
-                        <i data-lucide="sparkles"></i>
-                        <h3>VYBEX AI Knowledge</h3>
-                    </div>
-
-                    <p>Ask anything. Discover knowledge.</p>
-
-                    <form id="ai-question-form">
-
-                        <input
-                            type="text"
-                            id="ai-question"
-                            placeholder="Type your question..."
-                            required
-                        >
-
-                        <button type="submit" aria-label="Ask AI">
-                            <i data-lucide="send"></i>
-                        </button>
-
-                    </form>
-
-                    <div id="ai-response" aria-live="polite"></div>
-
-                    <div class="ai-suggestions">
-
-                        <button type="button" data-question="Explain human anatomy">
-                            Anatomy
-                        </button>
-
-                        <button type="button" data-question="Explain artificial intelligence">
-                            AI
-                        </button>
-
-                        <button type="button" data-question="What are the latest developments in science?">
-                            Science
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                <!-- QUICK ACCESS -->
-
-                <section class="widget quick-access">
-
-                    <div class="widget-heading">
-                        <i data-lucide="zap"></i>
-                        <h3>Quick Access</h3>
-                    </div>
-
-                    <a href="#learning">
-                        <i data-lucide="book-open"></i>
-                        <span>Study Resources</span>
-                    </a>
-
-                    <a href="#live">
-                        <i data-lucide="radio"></i>
-                        <span>Live Experiences</span>
-                    </a>
-
-                    <a href="#creators">
-                        <i data-lucide="star"></i>
-                        <span>Popular Creators</span>
-                    </a>
-
-                    <a href="#news">
-                        <i data-lucide="globe"></i>
-                        <span>Global News</span>
-                    </a>
-
-                </section>
-
-
-                <!-- CONNECTIONS -->
-
-                <section class="widget connections-widget" id="connections">
-
-                    <div class="widget-heading">
-                        <i data-lucide="users"></i>
-                        <h3>Your Connections</h3>
-                    </div>
-
-                    <p>Discover people around the world.</p>
-
-                    <div id="connections-preview">
-
-                        <div class="content-loading">
-                            <p>Loading community...</p>
-                        </div>
-
-                    </div>
-
-                    <a href="#find-people" class="find-people-button">
-                        Find People
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-
-                </section>
-
-
-            </aside>
-
-        </section>
-
-
-        <!-- =================================
-             ADDITIONAL DISCOVERY SECTIONS
-        ================================== -->
-
-        <section class="additional-sections" id="all-discoveries">
-
-            <section class="discovery-module" id="entertainment">
-                <h2>Entertainment</h2>
-                <p>Discover videos, creators and entertainment experiences.</p>
-                <div class="module-content" id="entertainment-content"></div>
-            </section>
-
-
-            <section class="discovery-module" id="learning">
-                <h2>Learning Hub</h2>
-                <p>Explore educational resources and new knowledge.</p>
-                <div class="module-content" id="learning-content"></div>
-            </section>
-
-            <section class="discovery-module" id="music">
-                <h2>Music</h2>
-                <p>Discover music and new sounds.</p>
-                <div class="module-content" id="music-content"></div>
-            </section>
-
-                        <section class="discovery-module" id="news">
-                <h2>News & Research</h2>
-                <p>Discover information, research and global developments.</p>
-                <div class="module-content" id="news-content"></div>
-            </section>
-
-        </section>
         </section>
         <!-- END HOME PAGE VIEW -->
 <!-- =================================

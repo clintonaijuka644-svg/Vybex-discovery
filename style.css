@@ -6904,3 +6904,33 @@ img {
        }
 
 
+/* VYBEX NAVIGATION LABEL ALIGNMENT FIX */
+
+@media (max-width: 700px) {
+
+    .main-navigation .nav-link {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        gap: 5px !important;
+        overflow: hidden !important;
+    }
+
+    /* Keep the icon large */
+    .main-navigation .nav-link > span:first-child {
+        font-size: 21px !important;
+        width: 23px !important;
+        height: 23px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Keep any separate label small */
+    .main-navigation .nav-link > span:not(:first-child) {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        width: auto !important;
+        height: auto !important;
+        color: inherit !important;
+        white-space: nowrap !important;
+    }
+}
+

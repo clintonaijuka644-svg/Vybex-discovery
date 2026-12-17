@@ -1094,6 +1094,7 @@ try {
         image.style.borderRadius = "50%";
 
         profileAvatar.appendChild(image);
+        syncHeaderAvatar(savedPhoto);
     }
 } catch (error) {
     console.log("Saved profile photo unavailable.");

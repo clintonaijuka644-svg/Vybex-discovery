@@ -6298,3 +6298,362 @@ img {
 
 /* END OFFICIAL VYBEX MOBILE LAYOUT */
                
+/* =====================================================
+   VYBEX DISCOVERY — PREMIUM HOMEPAGE DESIGN
+   Navy • Electric Blue • Purple
+   Homepage styling only
+===================================================== */
+
+#page-home {
+    position: relative;
+}
+
+/* 1. PREMIUM WELCOME BANNER */
+
+#page-home .discovery-hero {
+    min-height: 330px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(70, 176, 255, .34);
+    border-radius: 26px;
+    background:
+        radial-gradient(
+            ellipse at 82% 20%,
+            rgba(0, 190, 255, .28),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 18% 100%,
+            rgba(107, 76, 255, .26),
+            transparent 48%
+        ),
+        linear-gradient(
+            118deg,
+            #08162f,
+            #101b45 52%,
+            #11102f
+        );
+    box-shadow:
+        0 22px 55px rgba(0,0,0,.26),
+        inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+#page-home .hero-content {
+    width: 60%;
+    padding: 44px 42px;
+}
+
+#page-home .hero-label {
+    color: #79e4ff;
+    letter-spacing: 2.2px;
+}
+
+#page-home .hero-content h2 {
+    max-width: 520px;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1.4px;
+    line-height: 1.08;
+    margin: 19px 0 14px;
+}
+
+#page-home .hero-content h2 span {
+    background: linear-gradient(
+        95deg,
+        #57dcff,
+        #7892ff 48%,
+        #c18aff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+#page-home .hero-content p {
+    max-width: 430px;
+    color: #c0cce7;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+#page-home .hero-button {
+    padding: 13px 21px;
+    border-radius: 12px;
+    background: linear-gradient(
+        105deg,
+        #087cf0,
+        #16c8e8
+    );
+    box-shadow: 0 9px 24px rgba(0,153,255,.22);
+}
+
+#page-home .hero-button:hover {
+    box-shadow: 0 12px 30px rgba(0,190,255,.34);
+    transform: translateY(-3px);
+}
+
+#page-home .hero-highlights span {
+    border: 1px solid rgba(139,197,255,.2);
+    border-radius: 30px;
+    background: rgba(255,255,255,.055);
+    color: #dceaff;
+    backdrop-filter: blur(8px);
+}
+
+#page-home .hero-visual {
+    width: 48%;
+}
+
+#page-home .hero-visual img {
+    opacity: .62;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        rgba(0,0,0,.55) 28%,
+        #000 78%
+    );
+}
+
+/* 2. SECTION HEADINGS */
+
+#page-home .categories-section {
+    margin-bottom: 34px;
+}
+
+#page-home .section-heading {
+    margin-bottom: 17px;
+}
+
+#page-home .section-heading h2 {
+    font-size: 22px;
+    letter-spacing: -.45px;
+}
+
+#page-home .section-heading p {
+    color: #9eacc9;
+    font-size: 12px;
+}
+
+/* 3. EXPLORE WORLDS CARDS */
+
+#page-home .category-grid {
+    gap: 14px;
+}
+
+#page-home .category-card {
+    min-height: 118px;
+    padding: 18px;
+    border-radius: 18px;
+    border-color: rgba(145,177,255,.16);
+    box-shadow: 0 9px 24px rgba(0,0,0,.13);
+    transition: .25s ease;
+}
+
+#page-home .category-card::after {
+    content: "";
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    right: -25px;
+    top: -25px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .08;
+    filter: blur(2px);
+    transition: .25s ease;
+}
+
+#page-home .category-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(111,204,255,.48);
+    box-shadow: 0 14px 28px rgba(0,0,0,.22);
+}
+
+#page-home .category-card:hover::after {
+    transform: scale(1.35);
+    opacity: .14;
+}
+
+#page-home .category-card svg {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 3px 8px currentColor);
+}
+
+#page-home .category-card span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Individual category colours */
+
+#page-home .entertainment {
+    background: linear-gradient(145deg,#35215f,#17152f);
+}
+
+#page-home .gaming {
+    background: linear-gradient(145deg,#10476b,#101d38);
+}
+
+#page-home .learning {
+    background: linear-gradient(145deg,#14564e,#102b36);
+}
+
+#page-home .music {
+    background: linear-gradient(145deg,#66316e,#281638);
+}
+
+#page-home .news {
+    background: linear-gradient(145deg,#60431d,#30251b);
+}
+
+#page-home .connections {
+    background: linear-gradient(145deg,#194779,#151b3d);
+}
+
+#page-home .trending {
+    background: linear-gradient(145deg,#702e4b,#301b35);
+}
+
+/* 4. TRENDING SECTION */
+
+#page-home .homepage-trending {
+    padding: 24px;
+    border: 1px solid rgba(113,151,224,.14);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(19,29,55,.88),
+        rgba(12,19,38,.9)
+    );
+    box-shadow: 0 16px 38px rgba(0,0,0,.16);
+}
+
+#page-home .homepage-trending .section-heading h2 {
+    font-size: 21px;
+}
+
+#page-home .homepage-trending .see-all-link {
+    padding: 10px 13px;
+    border: 1px solid rgba(61,190,255,.22);
+    border-radius: 10px;
+    background: rgba(0,145,255,.09);
+}
+
+#page-home .homepage-trending .content-card {
+    border-radius: 17px;
+    border-color: rgba(133,164,226,.15);
+    background: #101a31;
+}
+
+#page-home .homepage-trending .content-card:hover {
+    border-color: rgba(63,194,255,.5);
+    box-shadow: 0 13px 28px rgba(0,0,0,.22);
+}
+
+/* 5. MOBILE DESIGN */
+
+@media screen and (max-width: 700px) {
+
+    #page-home .discovery-hero {
+        min-height: 390px;
+        margin-bottom: 27px;
+        border-radius: 22px;
+        background:
+            radial-gradient(
+                ellipse at 90% 8%,
+                rgba(0,190,255,.28),
+                transparent 43%
+            ),
+            linear-gradient(
+                145deg,
+                #08162f,
+                #12143a 70%,
+                #10102b
+            );
+    }
+
+    #page-home .hero-content {
+        width: 100%;
+        padding: 26px 21px;
+    }
+
+    #page-home .hero-content h2 {
+        max-width: 340px;
+        font-size: clamp(33px,9vw,42px);
+        letter-spacing: -1px;
+    }
+
+    #page-home .hero-content p {
+        max-width: 330px;
+        font-size: 12px;
+    }
+
+    #page-home .hero-visual {
+        width: 100%;
+        height: 57%;
+        opacity: .72;
+    }
+
+    #page-home .hero-visual img {
+        object-position: center 38%;
+        mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            rgba(0,0,0,.55) 58%,
+            transparent 100%
+        );
+    }
+
+    #page-home .hero-highlights {
+        gap: 7px;
+    }
+
+    #page-home .hero-highlights span {
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+
+    #page-home .section-heading h2 {
+        font-size: 20px;
+    }
+
+    #page-home .category-grid {
+        gap: 10px;
+    }
+
+    #page-home .category-card {
+        min-height: 108px;
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    #page-home .category-card span {
+        font-size: 12px;
+    }
+
+    #page-home .homepage-trending {
+        padding: 16px 13px;
+        border-radius: 18px;
+    }
+
+    #page-home .homepage-trending .section-heading {
+        align-items: flex-start;
+    }
+
+    #page-home .homepage-trending .see-all-link {
+        flex-shrink: 0;
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+}
+
+/* 6. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #page-home .category-card,
+    #page-home .category-card::after,
+    #page-home .content-card {
+        transition: none !important;
+    }
+}
+
+/* END VYBEX PREMIUM HOMEPAGE DESIGN */

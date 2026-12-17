@@ -6934,3 +6934,140 @@ img {
     }
 }
 
+/* =========================================
+   VYBEX DISCOVERY — PREMIUM HEADER UPDATE
+========================================= */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.top-header .search-bar {
+    flex: 1;
+    width: 100%;
+    max-width: 600px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: rgba(18, 27, 53, 0.88);
+    border: 1px solid rgba(110, 145, 255, 0.20);
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.12);
+}
+
+.top-header .search-bar:focus-within {
+    border-color: rgba(75, 145, 255, 0.75);
+    box-shadow: 0 0 0 3px rgba(45, 120, 255, 0.10);
+}
+
+.top-header .search-bar input {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.top-header .search-bar input::placeholder {
+    color: #8998b7;
+}
+
+.top-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.top-header .create-button {
+    min-height: 43px;
+    padding: 0 17px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #1677f8, #7650ed);
+    box-shadow: 0 5px 16px rgba(45, 105, 245, 0.22);
+    font-weight: 700;
+}
+
+.top-header .header-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: rgba(18, 27, 53, 0.9);
+    border: 1px solid rgba(110, 145, 255, 0.20);
+}
+
+.top-header .header-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.top-header .profile-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid #438cff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1677f8, #9b4cff);
+}
+
+.top-header .profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* MOBILE HEADER */
+@media (max-width: 700px) {
+    .top-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .top-header .search-bar {
+        max-width: none;
+        height: 47px;
+        border-radius: 15px;
+    }
+
+    .top-header .header-actions {
+        justify-content: flex-end;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .top-header .create-button {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 13px;
+    }
+
+    .top-header .header-icon,
+    .top-header .profile-avatar {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+}
+
+@media (max-width: 360px) {
+    .top-header .header-actions {
+        gap: 8px;
+    }
+
+    .top-header .create-button {
+        padding: 0 12px;
+    }
+}
+

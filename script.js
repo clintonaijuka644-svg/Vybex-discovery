@@ -1665,6 +1665,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     showGamingSection("discover");
 })();
 
+
 /* =================================
    VYBEX PERSONAL PROFILE POSTS
 ================================= */
@@ -1675,6 +1676,8 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     const form = document.getElementById("vybex-post-form");
     const textarea = document.getElementById("vybex-post-content");
     const counter = document.getElementById("vybex-post-counter");
+    const fileInput = document.getElementById("vybex-media-file");
+    const preview = document.getElementById("vybex-media-preview");
     const publishButton = document.getElementById("vybex-publish-button");
     const status = document.getElementById("vybex-post-status");
     const profilePosts = document.getElementById("vybex-profile-posts");
@@ -1682,8 +1685,60 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     if (!supabase || !form || !textarea || !profilePosts) return;
 
     textarea.addEventListener("input", () => {
-        counter.textContent = `${textarea.value.length} / 2000`;
+        if (counter) {
+            counter.textContent = `${textarea.value.length} / 2000`;
+        }
     });
+
+    async function loadComments(postId, commentList) {
+        commentList.replaceChildren();
+
+        const { data: comments, error } = await supabase
+            .from("vybex_post_comments")
+            .select("id, user_id, content, created_at")
+            .eq("post_id", postId)
+            .order("created_at", { ascending: true });
+
+        if (error) {
+            commentList.textContent = "Unable to load comments.";
+            return;
+        }
+
+        if (!comments || comments.length === 0) {
+            commentList.textContent = "No comments yet.";
+            return;
+        }
+
+        const ids = [...new Set(comments.map(item => item.user_id))];
+
+        const { data: profiles } = await supabase
+            .from("vybex_profiles")
+            .select("id, display_name, username")
+            .in("id", ids);
+
+        const names = new Map(
+            (profiles || []).map(item => [item.id, item])
+        );
+
+        comments.forEach(item => {
+            const profile = names.get(item.user_id);
+
+            const comment = document.createElement("div");
+            comment.className = "vybex-comment";
+
+            const name = document.createElement("strong");
+            name.textContent =
+                profile?.display_name ||
+                profile?.username ||
+                "VYBEX Member";
+
+            const message = document.createElement("p");
+            message.textContent = item.content;
+
+            comment.append(name, message);
+            commentList.appendChild(comment);
+        });
+    }
 
     async function loadMyPosts() {
         profilePosts.replaceChildren();
@@ -1698,11 +1753,12 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 
         const { data: posts, error } = await supabase
             .from("vybex_posts")
-            .select("id, user_id, content, created_at")
+            .select("id, user_id, content, media_path, media_type, created_at")
             .eq("user_id", user.id)
             .order("created_at", { ascending: false });
 
         if (error) {
+            console.error("VYBEX posts loading error:", error);
             profilePosts.textContent = "Unable to load your posts. Please try again.";
             return;
         }
@@ -1712,7 +1768,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
             return;
         }
 
-        posts.forEach(post => {
+        for (const post of posts) {
             const article = document.createElement("article");
             article.className = "vybex-community-post";
             article.dataset.postId = post.id;
@@ -1724,10 +1780,41 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
             date.dateTime = post.created_at;
             date.textContent = new Date(post.created_at).toLocaleString();
 
-            const content = document.createElement("p");
-            content.textContent = post.content;
+            article.append(author, date);
 
-            article.append(author, date, content);
+            if (post.media_path && post.media_type) {
+                const { data: signedData, error: signedError } =
+                    await supabase.storage
+                        .from("vybex-media")
+                        .createSignedUrl(post.media_path, 3600);
+
+                if (!signedError && signedData?.signedUrl) {
+                    let media;
+
+                    if (post.media_type === "image") {
+                        media = document.createElement("img");
+                        media.alt = "My VYBEX post";
+                    } else {
+                        media = document.createElement("video");
+                        media.controls = true;
+                        media.preload = "metadata";
+                    }
+
+                    media.src = signedData.signedUrl;
+                    media.className = "vybex-post-media";
+                    article.appendChild(media);
+                } else {
+                    const mediaError = document.createElement("p");
+                    mediaError.textContent = "This media could not be displayed.";
+                    article.appendChild(mediaError);
+                }
+            }
+
+            if (post.content) {
+                const content = document.createElement("p");
+                content.textContent = post.content;
+                article.appendChild(content);
+            }
 
             const commentSection = document.createElement("div");
             commentSection.className = "vybex-comment-section";
@@ -1754,58 +1841,13 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
             commentStatus.className = "vybex-comment-status";
 
             commentForm.append(commentInput, commentButton);
-            commentSection.append(heading, commentList, commentForm, commentStatus);
+            commentSection.append(
+                heading,
+                commentList,
+                commentForm,
+                commentStatus
+            );
             article.appendChild(commentSection);
-
-            async function loadComments() {
-                commentList.replaceChildren();
-
-                const { data: comments, error } = await supabase
-                    .from("vybex_post_comments")
-                    .select("id, user_id, content, created_at")
-                    .eq("post_id", post.id)
-                    .order("created_at", { ascending: true });
-
-                if (error) {
-                    commentList.textContent = "Unable to load comments.";
-                    return;
-                }
-
-                if (!comments || comments.length === 0) {
-                    commentList.textContent = "No comments yet.";
-                    return;
-                }
-
-                const ids = [...new Set(comments.map(item => item.user_id))];
-
-                const { data: profiles } = await supabase
-                    .from("vybex_profiles")
-                    .select("id, display_name, username")
-                    .in("id", ids);
-
-                const names = new Map(
-                    (profiles || []).map(item => [item.id, item])
-                );
-
-                comments.forEach(item => {
-                    const profile = names.get(item.user_id);
-
-                    const comment = document.createElement("div");
-                    comment.className = "vybex-comment";
-
-                    const name = document.createElement("strong");
-                    name.textContent =
-                        profile?.display_name ||
-                        profile?.username ||
-                        "VYBEX Member";
-
-                    const message = document.createElement("p");
-                    message.textContent = item.content;
-
-                    comment.append(name, message);
-                    commentList.appendChild(comment);
-                });
-            }
 
             commentForm.addEventListener("submit", async event => {
                 event.preventDefault();
@@ -1836,7 +1878,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 
                     commentInput.value = "";
                     commentStatus.textContent = "Comment added!";
-                    await loadComments();
+                    await loadComments(post.id, commentList);
 
                 } catch (error) {
                     console.error("Comment error:", error);
@@ -1848,54 +1890,118 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
             });
 
             profilePosts.appendChild(article);
-            loadComments();
-        });
+            await loadComments(post.id, commentList);
+        }
     }
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
 
         const content = textarea.value.trim();
+        const file = fileInput?.files?.[0] || null;
 
-        if (!content) {
-            status.textContent = "Please write something before publishing.";
+        if (!content && !file) {
+            status.textContent = "Write a caption or choose a photo or video.";
             return;
         }
 
         if (content.length > 2000) {
-            status.textContent = "Your post is too long.";
+            status.textContent = "Your caption is too long.";
             return;
+        }
+
+        if (file) {
+            if (!file.type.startsWith("image/") &&
+                !file.type.startsWith("video/")) {
+                status.textContent = "Please choose a valid image or video.";
+                return;
+            }
+
+            if (file.size > 50 * 1024 * 1024) {
+                status.textContent = "The selected file is larger than 50 MB.";
+                return;
+            }
         }
 
         publishButton.disabled = true;
         publishButton.textContent = "Publishing...";
         status.textContent = "";
 
+        let uploadedPath = null;
+
         try {
             const { data: authData, error: authError } =
                 await supabase.auth.getUser();
 
-            if (authError || !authData.user) {
-                status.textContent = "Please sign in from your Profile page to publish.";
-                return;
+            if (authError || !authData?.user) {
+                throw new Error("Please sign in before publishing.");
             }
 
-            const { error } = await supabase
+            const user = authData.user;
+
+            let mediaType = null;
+
+            if (file) {
+                mediaType = file.type.startsWith("image/")
+                    ? "image"
+                    : "video";
+
+                const extension = file.name.split(".").pop()
+                    .toLowerCase().replace(/[^a-z0-9]/g, "");
+
+                const safeExtension = extension || (
+                    mediaType === "image" ? "jpg" : "mp4"
+                );
+
+                uploadedPath =
+                    `${user.id}/${Date.now()}_${crypto.randomUUID()}.${safeExtension}`;
+
+                const { error: uploadError } = await supabase.storage
+                    .from("vybex-media")
+                    .upload(uploadedPath, file, {
+                        cacheControl: "3600",
+                        upsert: false,
+                        contentType: file.type
+                    });
+
+                if (uploadError) throw uploadError;
+            }
+
+            const { error: postError } = await supabase
                 .from("vybex_posts")
                 .insert({
-                    user_id: authData.user.id,
-                    content
+                    user_id: user.id,
+                    content: content || null,
+                    media_path: uploadedPath,
+                    media_type: mediaType
                 });
 
-            if (error) throw error;
+            if (postError) throw postError;
 
             textarea.value = "";
-            counter.textContent = "0 / 2000";
-            status.textContent = "Your post has been published! Visit your Profile to see it.";
+
+            if (counter) counter.textContent = "0 / 2000";
+
+            if (fileInput) {
+                fileInput.value = "";
+                fileInput.dispatchEvent(new Event("change"));
+            }
+
+            status.textContent = "Your post has been published!";
+            await loadMyPosts();
 
         } catch (error) {
             console.error("VYBEX publishing error:", error);
-            status.textContent = "Publishing failed. Please try again.";
+
+            if (uploadedPath) {
+                await supabase.storage
+                    .from("vybex-media")
+                    .remove([uploadedPath]);
+            }
+
+            status.textContent =
+                error?.message || "Publishing failed. Please try again.";
+
         } finally {
             publishButton.disabled = false;
             publishButton.textContent = "Publish post";
@@ -1903,9 +2009,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     });
 
     document.querySelectorAll('[data-page="profile"]').forEach(link => {
-        link.addEventListener("click", () => {
-            loadMyPosts();
-        });
+        link.addEventListener("click", loadMyPosts);
     });
 
     supabase.auth.onAuthStateChange(() => {
@@ -1916,7 +2020,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 })();
 
 /* END VYBEX PERSONAL PROFILE POSTS */
-                
+
 /* VYBEX MEDIA FILE PREVIEW */
 
 (function initVybexMediaPreview() {

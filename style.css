@@ -7920,3 +7920,113 @@ up
 
 /* END VYBEX MEDIA UPLOAD */
 
+/* VYBEX PROFILE MEDIA GALLERY */
+
+#vybex-profile-posts.vybex-post-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+}
+
+.vybex-gallery-item {
+    min-width: 0;
+    margin: 0;
+}
+
+.vybex-post-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(120, 150, 220, 0.16);
+    border-radius: 13px;
+    background: #11182b;
+    cursor: pointer;
+}
+
+.vybex-post-card img,
+.vybex-post-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vybex-post-card:hover {
+    border-color: #5795ff;
+}
+
+.vybex-video-play-icon {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    color: white;
+    background: rgba(5, 10, 25, 0.78);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.vybex-text-post-icon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: #75aaff;
+    font-size: 32px;
+}
+
+.vybex-post-details {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding: 14px;
+    border: 1px solid rgba(120, 150, 220, 0.18);
+    border-radius: 13px;
+    background: rgba(20, 30, 55, 0.65);
+}
+
+.vybex-post-details[hidden] {
+    display: none !important;
+}
+
+.vybex-post-detail-video {
+    width: 100%;
+    max-height: 420px;
+    margin-top: 10px;
+    border-radius: 12px;
+    background: #050914;
+}
+
+.vybex-post-details time {
+    display: block;
+    margin-bottom: 10px;
+    color: #9eacc8;
+    font-size: 11px;
+}
+
+.vybex-post-details p {
+    color: #e6edff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    #vybex-profile-posts.vybex-post-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .vybex-post-card {
+        border-radius: 9px;
+    }
+}
+
+/* END VYBEX PROFILE MEDIA GALLERY */
+

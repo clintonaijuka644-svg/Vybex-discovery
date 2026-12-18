@@ -1917,3 +1917,51 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 
 /* END VYBEX PERSONAL PROFILE POSTS */
                 
+/* VYBEX MEDIA FILE PREVIEW */
+
+(function initVybexMediaPreview() {
+    const fileInput = document.getElementById("vybex-media-file");
+    const preview = document.getElementById("vybex-media-preview");
+
+    if (!fileInput || !preview) return;
+
+    let previewUrl = null;
+
+    fileInput.addEventListener("change", () => {
+        preview.replaceChildren();
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/") &&
+            !file.type.startsWith("video/")) {
+            preview.textContent = "Please choose an image or video.";
+            fileInput.value = "";
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        let media;
+
+        if (file.type.startsWith("image/")) {
+            media = document.createElement("img");
+            media.alt = "Selected image preview";
+        } else {
+            media = document.createElement("video");
+            media.controls = true;
+            media.muted = true;
+        }
+
+        media.src = previewUrl;
+        preview.appendChild(media);
+    });
+})();
+
+/* END VYBEX MEDIA FILE PREVIEW */
+

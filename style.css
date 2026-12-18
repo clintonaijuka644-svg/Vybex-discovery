@@ -7440,3 +7440,204 @@ up
 }
 
 /* END VYBEX POST COMMENTS */
+/* =========================================
+   VYBEX COMMUNITY — PREMIUM REDESIGN
+========================================= */
+
+#page-create .page-heading h1 {
+    font-size: clamp(27px, 5vw, 40px);
+    letter-spacing: -1.2px;
+    background: linear-gradient(100deg, #ffffff, #8bbaff, #bd91ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#page-create .page-heading p {
+    color: #aab9d3;
+}
+
+/* CREATE COMPOSER */
+
+.create-composer {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 90% 0%, rgba(112, 76, 255, .24), transparent 45%),
+        radial-gradient(ellipse at 0% 100%, rgba(27, 117, 255, .18), transparent 45%),
+        linear-gradient(135deg, #121e3b, #0a1021 75%);
+    border: 1px solid rgba(116, 153, 255, .3);
+    border-radius: 23px;
+    padding: 27px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+}
+
+.create-composer h2 {
+    font-size: 23px;
+    letter-spacing: -.5px;
+}
+
+.create-composer > p {
+    color: #a9bbdc;
+}
+
+#vybex-post-content {
+    min-height: 115px;
+    background: rgba(5, 11, 25, .78);
+    border: 1px solid rgba(126, 157, 215, .22);
+    border-radius: 15px;
+    padding: 17px;
+    line-height: 1.7;
+}
+
+#vybex-publish-button {
+    border-radius: 30px;
+    padding: 13px 25px;
+    background: linear-gradient(105deg, #287cff, #8655f7);
+    box-shadow: 0 7px 22px rgba(67, 105, 255, .25);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#vybex-publish-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(90, 110, 255, .4);
+}
+
+/* COMMUNITY FEED */
+
+.create-feed-heading {
+    margin-top: 42px;
+}
+
+.create-feed-heading h2 {
+    font-size: 25px;
+    letter-spacing: -.6px;
+}
+
+.create-feed-heading p {
+    color: #9eacc5;
+}
+
+#vybex-post-feed {
+    gap: 21px;
+}
+
+/* POST CARDS */
+
+.vybex-community-post {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(72, 91, 180, .12), transparent 45%),
+        linear-gradient(145deg, #131e37, #0a1121);
+    border: 1px solid rgba(125, 155, 215, .2);
+    border-radius: 20px;
+    padding: 23px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.vybex-community-post:hover {
+    border-color: rgba(105, 151, 255, .48);
+    transform: translateY(-2px);
+}
+
+.vybex-community-post h3 {
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: .1px;
+    color: #f3f6ff;
+    margin-bottom: 5px;
+}
+
+.vybex-community-post time {
+    color: #8395b6;
+    font-size: 11px;
+    margin-bottom: 19px;
+}
+
+.vybex-community-post > p {
+    color: #e2e9f8;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* COMMENTS */
+
+.vybex-comment-section {
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(133, 159, 208, .15);
+}
+
+.vybex-comment-section h4 {
+    color: #dce8ff;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.vybex-comment {
+    background: rgba(5, 12, 27, .65);
+    border: 1px solid rgba(119, 148, 202, .12);
+    border-radius: 13px;
+    padding: 13px 15px;
+}
+
+.vybex-comment strong {
+    color: #8bbaff;
+    font-size: 13px;
+}
+
+.vybex-comment p {
+    color: #d3def1;
+    line-height: 1.7;
+}
+
+.vybex-comment-form textarea {
+    min-height: 58px;
+    border-radius: 13px;
+    background: rgba(5, 12, 27, .75);
+    border: 1px solid rgba(119, 148, 202, .2);
+}
+
+.vybex-comment-form button {
+    border-radius: 25px;
+    padding: 10px 22px;
+    background: linear-gradient(105deg, #287cff, #7655ed);
+}
+
+/* MOBILE EXPERIENCE */
+
+@media (max-width: 600px) {
+    .create-composer {
+        padding: 19px;
+        border-radius: 19px;
+    }
+
+    .create-composer h2 {
+        font-size: 20px;
+    }
+
+    .create-composer-footer {
+        align-items: center;
+    }
+
+    #vybex-publish-button {
+        padding: 12px 19px;
+    }
+
+    .create-feed-heading {
+        margin-top: 33px;
+    }
+
+    .vybex-community-post {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .vybex-community-post > p {
+        font-size: 14px;
+    }
+}
+
+/* END PREMIUM COMMUNITY REDESIGN */

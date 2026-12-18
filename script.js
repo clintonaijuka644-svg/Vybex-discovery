@@ -1640,3 +1640,144 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 
     showGamingSection("discover");
 })();
+/* =================================
+   VYBEX COMMUNITY POSTS
+================================= */
+
+(function initVybexPosts() {
+    const supabase = window.vybexSupabase;
+
+    const form = document.getElementById("vybex-post-form");
+    const textarea = document.getElementById("vybex-post-content");
+    const counter = document.getElementById("vybex-post-counter");
+    const publishButton = document.getElementById("vybex-publish-button");
+    const status = document.getElementById("vybex-post-status");
+    const feed = document.getElementById("vybex-post-feed");
+
+    if (!supabase || !form || !textarea || !feed) return;
+
+    textarea.addEventListener("input", () => {
+        counter.textContent = `${textarea.value.length} / 2000`;
+    });
+
+    async function loadPosts() {
+        feed.replaceChildren();
+
+        const { data: authData } = await supabase.auth.getUser();
+
+        if (!authData.user) {
+            feed.textContent = "Please sign in to view community posts.";
+            return;
+        }
+
+        const { data: posts, error } = await supabase
+            .from("vybex_posts")
+            .select("id, user_id, content, created_at")
+            .order("created_at", { ascending: false })
+            .limit(30);
+
+        if (error) {
+            feed.textContent = "Unable to load posts. Please try again.";
+            return;
+        }
+
+        if (!posts || posts.length === 0) {
+            feed.textContent = "No community posts yet. Be the first to share!";
+            return;
+        }
+
+        const userIds = [...new Set(posts.map(post => post.user_id))];
+
+        const { data: profiles } = await supabase
+            .from("vybex_profiles")
+            .select("id, display_name, username")
+            .in("id", userIds);
+
+        const profileMap = new Map(
+            (profiles || []).map(profile => [profile.id, profile])
+        );
+
+        posts.forEach(post => {
+            const profile = profileMap.get(post.user_id);
+
+            const article = document.createElement("article");
+            article.className = "vybex-community-post";
+
+            const author = document.createElement("h3");
+            author.textContent =
+                profile?.display_name ||
+                profile?.username ||
+                "VYBEX Member";
+
+            const date = document.createElement("time");
+            date.dateTime = post.created_at;
+            date.textContent = new Date(post.created_at).toLocaleString();
+
+            const content = document.createElement("p");
+            content.textContent = post.content;
+
+            article.append(author, date, content);
+            feed.appendChild(article);
+        });
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const content = textarea.value.trim();
+
+        if (!content) {
+            status.textContent = "Please write something before publishing.";
+            return;
+        }
+
+        if (content.length > 2000) {
+            status.textContent = "Your post is too long.";
+            return;
+        }
+
+        publishButton.disabled = true;
+        publishButton.textContent = "Publishing...";
+        status.textContent = "";
+
+        try {
+            const { data: authData, error: authError } =
+                await supabase.auth.getUser();
+
+            if (authError || !authData.user) {
+                status.textContent =
+                    "Please sign in from your Profile page to publish.";
+                return;
+            }
+
+            const { error } = await supabase
+                .from("vybex_posts")
+                .insert({
+                    user_id: authData.user.id,
+                    content: content
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            textarea.value = "";
+            counter.textContent = "0 / 2000";
+            status.textContent = "Your post has been published!";
+
+            await loadPosts();
+
+        } catch (error) {
+            console.error("VYBEX publishing error:", error);
+            status.textContent =
+                "Publishing failed. Please try again.";
+        } finally {
+            publishButton.disabled = false;
+            publishButton.textContent = "Publish post";
+        }
+    });
+
+    loadPosts();
+})();
+
+/* END VYBEX COMMUNITY POSTS */

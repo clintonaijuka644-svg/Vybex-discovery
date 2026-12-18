@@ -901,7 +901,7 @@ if (profileEditButton && profileEditPanel && profileEditForm) {
 editLocation.value = currentProfile.location || "";
 editInterests.value = currentProfile.interests || "";
        
-
+        showProfileTab("account");
         profileEditPanel.hidden = false;
 
         profileEditPanel.scrollIntoView({
@@ -912,8 +912,8 @@ editInterests.value = currentProfile.interests || "";
     });
 
     profileCancelButton.addEventListener("click", () => {
-        profileEditPanel.hidden = true;
-    });
+    showProfileTab("overview");
+});
 
     profileEditForm.addEventListener("submit", async event => {
 

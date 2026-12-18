@@ -148,7 +148,18 @@ if (headerProfileButton) {
         );
     });
 }
+const headerCreateButton = document.getElementById("create-button");
 
+if (headerCreateButton) {
+    headerCreateButton.addEventListener("click", () => {
+        showPage("create");
+        history.pushState(
+            { page: "create" },
+            "",
+            "#create"
+        );
+    });
+    }
 // END HEADER SHORTCUT CONNECTIONS
     
     // HANDLE PACKAGE SUBSCRIPTION BUTTONS

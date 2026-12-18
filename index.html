@@ -1188,7 +1188,7 @@
 </section>
 
 <!-- END VYBEX MESSAGES PAGE -->
-            
+
 <!-- VYBEX CREATE PAGE -->
 <section class="page-view" id="page-create" data-view="create">
 
@@ -1198,19 +1198,39 @@
         <p>Share something interesting with the VYBEX community.</p>
     </div>
 
+    <div class="create-composer">
+        <h2>What's on your mind?</h2>
+        <p>Share your thoughts with the VYBEX community.</p>
+
+        <form id="vybex-post-form">
+            <textarea
+                id="vybex-post-content"
+                maxlength="2000"
+                placeholder="Write something interesting..."
+                required
+            ></textarea>
+
+            <div class="create-composer-footer">
+                <span id="vybex-post-counter">0 / 2000</span>
+                <button type="submit" id="vybex-publish-button">
+                    Publish post
+                </button>
+            </div>
+
+            <p id="vybex-post-status" aria-live="polite"></p>
+        </form>
+    </div>
+
+    <div class="create-feed-heading">
+        <h2>Community posts</h2>
+        <p>Discover what people are sharing.</p>
+    </div>
+
+    <div id="vybex-post-feed">
+        <p>Community posts will appear here.</p>
+    </div>
+
     <div class="create-page-content">
-
-        <div class="create-option">
-            <div class="create-option-icon">
-                <i data-lucide="pen-square"></i>
-            </div>
-            <div>
-                <h3>Create a post</h3>
-                <p>Share your thoughts, ideas and updates.</p>
-            </div>
-            <span class="create-coming-soon">Coming soon</span>
-        </div>
-
         <div class="create-option">
             <div class="create-option-icon">
                 <i data-lucide="image"></i>
@@ -1232,12 +1252,11 @@
             </div>
             <span class="create-coming-soon">Coming soon</span>
         </div>
-
     </div>
 
 </section>
 <!-- END VYBEX CREATE PAGE -->
-    
+
 <!-- =================================
      VYBEX NOTIFICATIONS PAGE
 ================================== -->

@@ -7738,3 +7738,123 @@ up
 }
 
 /* END PROFILE SECTION NAVIGATION */
+/* VYBEX COMPACT POSTS AND MESSAGES */
+
+/* PROFILE POSTS */
+#vybex-profile-posts {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+#vybex-profile-posts .vybex-community-post {
+    padding: 15px;
+    border-radius: 13px;
+}
+
+#vybex-profile-posts .vybex-community-post time {
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+#vybex-profile-posts .vybex-community-post p {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+#vybex-profile-posts .vybex-comment-section {
+    margin-top: 13px;
+    padding-top: 11px;
+}
+
+#vybex-profile-posts .vybex-comment-list {
+    max-height: 190px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+#vybex-profile-posts .vybex-comment {
+    padding: 9px;
+}
+
+/* MESSAGES */
+#page-messages {
+    padding: 22px 16px;
+}
+
+#page-messages .messages-layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+    gap: 12px;
+    min-height: 390px;
+    margin-top: 18px;
+}
+
+#page-messages .messages-sidebar {
+    padding: 13px;
+}
+
+#page-messages .messages-sidebar-header {
+    margin-bottom: 12px;
+}
+
+#page-messages #message-search {
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+#page-messages .vybex-conversation-item {
+    gap: 9px;
+    padding: 10px 7px;
+}
+
+#page-messages .vybex-message-avatar {
+    width: 36px;
+    height: 36px;
+}
+
+#page-messages .messages-chat-area {
+    padding: 12px;
+}
+
+#page-messages .vybex-chat-panel {
+    min-height: 390px;
+}
+
+#page-messages .vybex-chat-messages {
+    min-height: 180px;
+    padding: 12px;
+    gap: 9px;
+}
+
+#page-messages .vybex-message-bubble {
+    max-width: 88%;
+    padding: 9px 12px;
+}
+
+@media (max-width: 650px) {
+    #page-messages {
+        padding: 16px 10px;
+    }
+
+    #page-messages .messages-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    #page-messages .messages-sidebar {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    #page-messages .messages-chat-area {
+        min-height: 360px;
+    }
+
+    #page-messages .vybex-chat-panel {
+        width: 100%;
+        min-height: 340px;
+    }
+}
+
+/* END COMPACT POSTS AND MESSAGES */

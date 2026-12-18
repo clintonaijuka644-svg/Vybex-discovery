@@ -1303,276 +1303,225 @@
      VYBEX PROFILE PAGE
 ================================== -->
 
+
 <section class="page-view" id="page-profile" data-view="profile">
 
     <div class="page-heading">
         <span class="eyebrow">YOUR VYBEX IDENTITY</span>
         <h1>My Profile</h1>
-        <p>Manage your identity and showcase your world.</p>
+        <p>Your identity, activity and membership.</p>
     </div>
 
-<!-- VYBEX ACCOUNT ACCESS -->
+    <!-- ACCOUNT ACCESS -->
+    <section class="account-access" id="account-access">
+        <div class="account-access-card">
+            <div class="account-access-logo">V</div>
+            <span class="account-access-eyebrow">WELCOME TO VYBEX</span>
+            <h2>Your world starts here.</h2>
+            <p>Sign in or create an account to discover your VYBEX experience.</p>
 
-<section class="account-access" id="account-access">
-    <div class="account-access-card">
+            <form id="vybex-auth-form">
+                <label for="vybex-auth-email">Email address</label>
+                <input type="email" id="vybex-auth-email" placeholder="Enter your email" required>
 
-        <div class="account-access-logo">V</div>
+                <label for="vybex-auth-password">Password</label>
+                <input type="password" id="vybex-auth-password" placeholder="Enter your password" minlength="8" required>
 
-        <span class="account-access-eyebrow">WELCOME TO VYBEX</span>
-        <h2>Your world starts here.</h2>
-        <p>Sign in or create an account to discover your VYBEX experience.</p>
+                <button type="submit" id="vybex-auth-submit">Create Account</button>
+            </form>
 
-        <form id="vybex-auth-form">
-
-            <label for="vybex-auth-email">Email address</label>
-            <input
-                type="email"
-                id="vybex-auth-email"
-                placeholder="Enter your email"
-                required
-            >
-
-            <label for="vybex-auth-password">Password</label>
-            <input
-                type="password"
-                id="vybex-auth-password"
-                placeholder="Enter your password"
-                minlength="8"
-                required
-            >
-
-            <button type="submit" id="vybex-auth-submit">
-                Create Account
+            <button type="button" id="vybex-auth-toggle">
+                Already have an account? Sign in
             </button>
 
-        </form>
+            <button type="button" id="vybex-signout" hidden>Sign Out</button>
+            <p id="vybex-auth-status" aria-live="polite"></p>
 
-        <button type="button" id="vybex-auth-toggle">
-            Already have an account? Sign in
+            <div class="account-access-footer">
+                Discover. Connect. Experience.
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFILE COVER -->
+    <div class="profile-cover" id="profile-cover">
+        <div class="profile-cover-content">
+            <span>YOUR WORLD. YOUR IDENTITY.</span>
+        </div>
+
+        <button type="button" id="profile-cover-button">
+            Change Cover Photo
         </button>
 
-        <button type="button" id="vybex-signout" hidden>
+        <input type="file" id="profile-cover-input" accept="image/*" hidden>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-main">
+
+        <div class="profile-avatar" id="profile-avatar">
+            <span id="profile-avatar-letter">V</span>
+        </div>
+
+        <div class="profile-photo-controls">
+            <button type="button" id="profile-photo-button">Change Photo</button>
+            <input type="file" id="profile-photo-input" accept="image/*" hidden>
+        </div>
+
+        <div class="profile-identity">
+            <h2 id="profile-display-name">Your Name</h2>
+            <p id="profile-username">@yourusername</p>
+            <span id="profile-bio">Welcome to your VYBEX profile.</span>
+        </div>
+
+        <button type="button" class="profile-edit-button" id="profile-edit-button">
+            Edit Profile
+        </button>
+
+    </div>
+
+    <!-- PROFILE SECTION NAVIGATION -->
+    <nav class="profile-section-nav" aria-label="Profile sections">
+        <button type="button" class="active" data-profile-tab="overview">Overview</button>
+        <button type="button" data-profile-tab="posts">My Posts</button>
+        <button type="button" data-profile-tab="membership">Membership</button>
+        <button type="button" data-profile-tab="account">Account</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <div class="profile-section-panel" data-profile-section="overview">
+
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <strong>0</strong>
+                <span>Connections</span>
+            </div>
+
+            <div class="profile-stat">
+                <strong>0</strong>
+                <span>Discoveries</span>
+            </div>
+
+            <div class="profile-stat">
+                <strong>0</strong>
+                <span>Followers</span>
+            </div>
+        </div>
+
+        <div class="profile-about">
+            <h2>About Me</h2>
+            <p id="profile-about-text">Your introduction will appear here.</p>
+
+            <div class="profile-extra-details">
+                <p><strong>Location:</strong> <span id="profile-location">Not added</span></p>
+                <p><strong>Interests:</strong> <span id="profile-interests">Not added</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MY POSTS -->
+    <div class="profile-section-panel" data-profile-section="posts" hidden>
+        <div class="profile-content">
+            <h2>My Posts</h2>
+
+            <div id="vybex-profile-posts">
+                <div class="profile-empty-state">
+                    <span>✧</span>
+                    <h3>Your posts will appear here</h3>
+                    <p>Share something through Create to start building your profile.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEMBERSHIP -->
+    <div class="profile-section-panel" data-profile-section="membership" hidden>
+        <div class="profile-membership-section">
+            <h2>My VYBEX Membership</h2>
+            <p>Explore membership experiences and benefits.</p>
+
+            <div class="profile-membership-links">
+
+                <a href="#membership-benefits" class="profile-membership-link">
+                    <span>◇</span>
+                    <div>
+                        <strong>Membership Plans</strong>
+                        <small>Compare available plans</small>
+                    </div>
+                </a>
+
+                <a href="#plus" class="profile-membership-link">
+                    <span>✦</span>
+                    <div>
+                        <strong>VYBEX Plus</strong>
+                        <small>Explore Plus benefits</small>
+                    </div>
+                </a>
+
+                <a href="#premium" class="profile-membership-link">
+                    <span>♛</span>
+                    <div>
+                        <strong>VYBEX Premium</strong>
+                        <small>Explore Premium benefits</small>
+                    </div>
+                </a>
+
+                <a href="#elite" class="profile-membership-link">
+                    <span>♛</span>
+                    <div>
+                        <strong>VYBEX Elite</strong>
+                        <small>Explore Elite benefits</small>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="profile-section-panel" data-profile-section="account" hidden>
+
+        <div class="profile-edit-panel" id="profile-edit-panel">
+            <h2>Edit Your Profile</h2>
+            <p>Update how people see you on VYBEX.</p>
+
+            <form id="profile-edit-form">
+
+                <label for="edit-profile-name">Display Name</label>
+                <input type="text" id="edit-profile-name" maxlength="40" required>
+
+                <label for="edit-profile-username">Username</label>
+                <input type="text" id="edit-profile-username" maxlength="24" required>
+
+                <label for="edit-profile-bio">About You</label>
+                <textarea id="edit-profile-bio" maxlength="160" rows="3"
+                    placeholder="Tell people a little about yourself..."></textarea>
+
+                <label for="edit-profile-location">Location (City / Country)</label>
+                <input type="text" id="edit-profile-location" maxlength="60"
+                    placeholder="e.g. Mbarara, Uganda">
+
+                <label for="edit-profile-interests">Your Interests</label>
+                <input type="text" id="edit-profile-interests" maxlength="120"
+                    placeholder="e.g. Music, Technology, Learning">
+
+                <div class="profile-form-actions">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" id="profile-cancel-button">Cancel</button>
+                </div>
+
+            </form>
+        </div>
+
+        <button type="button" class="profile-edit-button" id="profile-panel-signout">
             Sign Out
         </button>
 
-        <p id="vybex-auth-status" aria-live="polite"></p>
-
-        <div class="account-access-footer">
-            Discover. Connect. Experience.
-        </div>
-
-    </div>
-</section>
-
-<!-- END VYBEX ACCOUNT ACCESS -->
-
-    
-<div class="profile-cover" id="profile-cover">
-    <div class="profile-cover-content">
-        <span>YOUR WORLD. YOUR IDENTITY.</span>
     </div>
 
-    <button type="button" id="profile-cover-button">
-        Change Cover Photo
-    </button>
-
-    <input
-        type="file"
-        id="profile-cover-input"
-        accept="image/*"
-        hidden
-    >
-</div>
-
-
-<div class="profile-main">
-
-<div class="profile-avatar" id="profile-avatar">
-    <span id="profile-avatar-letter">V</span>
-</div>
-
-<div class="profile-photo-controls">
-    <button type="button" id="profile-photo-button">
-        Change Photo
-    </button>
-
-    <input
-        type="file"
-        id="profile-photo-input"
-        accept="image/*"
-        hidden
-    >
-</div>
-
-
-    <div class="profile-identity">
-        <h2 id="profile-display-name">Your Name</h2>
-        <p id="profile-username">@yourusername</p>
-        <span id="profile-bio">Welcome to your VYBEX profile.</span>
-    </div>
-
-    <button
-        type="button"
-        class="profile-edit-button"
-        id="profile-edit-button"
-    >
-        Edit Profile
-    </button>
-    <button
-    type="button"
-    class="profile-edit-button"
-    id="profile-panel-signout"
->
-    Sign Out
-    </button>
-
-</div>
-
-  
-            <div class="profile-edit-panel" id="profile-edit-panel" hidden>
-
-        <h2>Edit Your Profile</h2>
-        <p>Update how people see you on VYBEX.</p>
-
-        <form id="profile-edit-form">
-
-            <label for="edit-profile-name">Display Name</label>
-            <input
-                type="text"
-                id="edit-profile-name"
-                maxlength="40"
-                required
-            >
-
-            <label for="edit-profile-username">Username</label>
-            <input
-                type="text"
-                id="edit-profile-username"
-                maxlength="24"
-                required
-            >
-
-            <label for="edit-profile-bio">About You</label>
-            <textarea
-                id="edit-profile-bio"
-                maxlength="160"
-                rows="3"
-                placeholder="Tell people a little about yourself..."
-            ></textarea>
-            
-<label for="edit-profile-location">Location (City / Country)</label>
-<input
-    type="text"
-    id="edit-profile-location"
-    maxlength="60"
-    placeholder="e.g. Mbarara, Uganda"
->
-
-<label for="edit-profile-interests">Your Interests</label>
-<input
-    type="text"
-    id="edit-profile-interests"
-    maxlength="120"
-    placeholder="e.g. Music, Technology, Learning"
->
-            
-
-            <div class="profile-form-actions">
-                <button type="submit">Save Changes</button>
-                <button type="button" id="profile-cancel-button">Cancel</button>
-            </div>
-
-        </form>
-
-            </div>
-      <div class="profile-stats">
-
-        <div class="profile-stat">
-            <strong>0</strong>
-            <span>Connections</span>
-        </div>
-
-        <div class="profile-stat">
-            <strong>0</strong>
-            <span>Discoveries</span>
-        </div>
-
-        <div class="profile-stat">
-            <strong>0</strong>
-            <span>Followers</span>
-        </div>
-
-    </div>
-
-    <div class="profile-about">
-
-        <h2>About Me</h2>
+            </section>
         
-<p id="profile-about-text">Your introduction will appear here.</p>
-
-<div class="profile-extra-details">
-    <p><strong>Location:</strong> <span id="profile-location">Not added</span></p>
-    <p><strong>Interests:</strong> <span id="profile-interests">Not added</span></p>
-</div>
-
-
-    </div>
-<div class="profile-content">
-    <h2>My Posts</h2>
-
-    <div id="vybex-profile-posts">
-        <div class="profile-empty-state">
-            <span>✧</span>
-            <h3>Your posts will appear here</h3>
-            <p>Share something through Create to start building your profile.</p>
-        </div>
-    </div>
-</div>
-
-        <!-- VYBEX MEMBERSHIP ACCESS -->
-<div class="profile-membership-section">
-
-    <h2>My VYBEX Membership</h2>
-    <p>Explore membership experiences and benefits.</p>
-
-    <div class="profile-membership-links">
-
-        <a href="#membership-benefits" class="profile-membership-link">
-            <span>◇</span>
-            <div>
-                <strong>Membership Plans</strong>
-                <small>Compare available plans</small>
-            </div>
-        </a>
-
-        <a href="#plus" class="profile-membership-link">
-            <span>✦</span>
-            <div>
-                <strong>VYBEX Plus</strong>
-                <small>Explore Plus benefits</small>
-            </div>
-        </a>
-
-        <a href="#premium" class="profile-membership-link">
-            <span>♛</span>
-            <div>
-                <strong>VYBEX Premium</strong>
-                <small>Explore Premium benefits</small>
-            </div>
-        </a>
-
-        <a href="#elite" class="profile-membership-link">
-            <span>♛</span>
-            <div>
-                <strong>VYBEX Elite</strong>
-                <small>Explore Elite benefits</small>
-            </div>
-        </a>
-
-    </div>
-</div>
-<!-- END MEMBERSHIP ACCESS -->
-
 <!-- END VYBEX PROFILE PAGE -->
         
 </section>

@@ -1717,6 +1717,132 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
             content.textContent = post.content;
 
             article.append(author, date, content);
+            const commentSection = document.createElement("div");
+commentSection.className = "vybex-comment-section";
+
+const commentHeading = document.createElement("h4");
+commentHeading.textContent = "Comments";
+
+const commentList = document.createElement("div");
+commentList.className = "vybex-comment-list";
+
+const commentForm = document.createElement("form");
+commentForm.className = "vybex-comment-form";
+
+const commentInput = document.createElement("textarea");
+commentInput.placeholder = "Write a comment...";
+commentInput.maxLength = 1000;
+commentInput.required = true;
+
+const commentButton = document.createElement("button");
+commentButton.type = "submit";
+commentButton.textContent = "Comment";
+
+const commentStatus = document.createElement("p");
+commentStatus.className = "vybex-comment-status";
+
+commentForm.append(commentInput, commentButton);
+commentSection.append(
+    commentHeading,
+    commentList,
+    commentForm,
+    commentStatus
+);
+article.appendChild(commentSection);
+
+async function loadComments() {
+    commentList.replaceChildren();
+
+    const { data: comments, error } = await supabase
+        .from("vybex_post_comments")
+        .select("id, user_id, content, created_at")
+        .eq("post_id", post.id)
+        .order("created_at", { ascending: true });
+
+    if (error) {
+        commentList.textContent = "Unable to load comments.";
+        return;
+    }
+
+    if (!comments || comments.length === 0) {
+        commentList.textContent = "No comments yet.";
+        return;
+    }
+
+    const ids = [...new Set(comments.map(item => item.user_id))];
+
+    const { data: commentProfiles } = await supabase
+        .from("vybex_profiles")
+        .select("id, display_name, username")
+        .in("id", ids);
+
+    const names = new Map(
+        (commentProfiles || []).map(item => [item.id, item])
+    );
+
+    comments.forEach(item => {
+        const profile = names.get(item.user_id);
+
+        const comment = document.createElement("div");
+        comment.className = "vybex-comment";
+
+        const name = document.createElement("strong");
+        name.textContent =
+            profile?.display_name ||
+            profile?.username ||
+            "VYBEX Member";
+
+        const message = document.createElement("p");
+        message.textContent = item.content;
+
+        comment.append(name, message);
+        commentList.appendChild(comment);
+    });
+}
+
+commentForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = commentInput.value.trim();
+
+    if (!message) return;
+
+    commentButton.disabled = true;
+    commentButton.textContent = "Sending...";
+
+    try {
+        const { data: authData } = await supabase.auth.getUser();
+
+        if (!authData.user) {
+            commentStatus.textContent = "Please sign in to comment.";
+            return;
+        }
+
+        const { error } = await supabase
+            .from("vybex_post_comments")
+            .insert({
+                post_id: post.id,
+                user_id: authData.user.id,
+                content: message
+            });
+
+        if (error) throw error;
+
+        commentInput.value = "";
+        commentStatus.textContent = "Comment added!";
+
+        await loadComments();
+
+    } catch (error) {
+        console.error("Comment error:", error);
+        commentStatus.textContent = "Unable to add comment. Try again.";
+    } finally {
+        commentButton.disabled = false;
+        commentButton.textContent = "Comment";
+    }
+});
+
+loadComments();
             feed.appendChild(article);
         });
     }

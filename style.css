@@ -7353,3 +7353,90 @@ up
 }
 
 /* END VYBEX COMMUNITY POSTS */
+/* =================================
+   VYBEX POST COMMENTS
+================================= */
+
+.vybex-comment-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(130, 155, 200, 0.18);
+}
+
+.vybex-comment-section h4 {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.vybex-comment-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.vybex-comment {
+    background: #0a1222;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.vybex-comment strong {
+    color: #65a5ff;
+    font-size: 13px;
+}
+
+.vybex-comment p {
+    color: #dce5f5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.vybex-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vybex-comment-form textarea {
+    width: 100%;
+    min-height: 65px;
+    resize: vertical;
+    background: #080e1d;
+    border: 1px solid #273653;
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font: inherit;
+}
+
+.vybex-comment-form textarea:focus {
+    outline: none;
+    border-color: #3987ff;
+}
+
+.vybex-comment-form button {
+    align-self: flex-end;
+    background: #1769ed;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vybex-comment-form button:disabled {
+    opacity: 0.6;
+}
+
+.vybex-comment-status {
+    color: #70b7ff;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* END VYBEX POST COMMENTS */

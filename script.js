@@ -1702,7 +1702,7 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
 
             const article = document.createElement("article");
             article.className = "vybex-community-post";
-
+            article.dataset.postId = post.id;
             const author = document.createElement("h3");
             author.textContent =
                 profile?.display_name ||

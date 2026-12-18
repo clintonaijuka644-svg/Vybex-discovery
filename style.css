@@ -5636,7 +5636,7 @@ img {
     cursor: pointer;
 }
 /* VYBEX MUSIC DISCOVERY UPGRADE */
-
+up
 .vybex-music-search {
     display: flex;
     align-items: center;
@@ -7070,4 +7070,149 @@ img {
         padding: 0 12px;
     }
 }
+
+/* =================================
+   VYBEX CREATE PAGE DESIGN
+================================= */
+
+#page-create {
+    padding-bottom: 45px;
+}
+
+#page-create .page-heading {
+    margin-bottom: 30px;
+}
+
+#page-create .page-heading .eyebrow {
+    color: #63a5ff;
+    letter-spacing: 2px;
+}
+
+#page-create .page-heading h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    background: linear-gradient(100deg, #ffffff, #83aaff, #b58aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#page-create .page-heading p {
+    color: #a5aec5;
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+.create-page-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.create-option {
+    position: relative;
+    min-height: 220px;
+    padding: 25px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(115, 145, 255, 0.18);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(90, 75, 220, 0.17), transparent 48%),
+        linear-gradient(145deg, #151d35, #0c1225);
+    transition: transform .25s ease, border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.create-option:hover {
+    transform: translateY(-5px);
+    border-color: rgba(105, 155, 255, .65);
+    box-shadow: 0 14px 35px rgba(32, 76, 180, .17);
+}
+
+.create-option-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: #a9caff;
+    background: linear-gradient(135deg,
+        rgba(54, 120, 255, .25),
+        rgba(153, 91, 255, .22));
+    border: 1px solid rgba(123, 160, 255, .25);
+}
+
+.create-option-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.create-option h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 9px;
+}
+
+.create-option p {
+    color: #a2abc2;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.create-coming-soon {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 30px;
+    color: #a9caff;
+    background: rgba(61, 117, 224, .13);
+    border: 1px solid rgba(105, 151, 255, .2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 760px) {
+    .create-page-content {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-top: 22px;
+    }
+
+    .create-option {
+        min-height: 155px;
+        padding: 19px;
+        display: grid;
+        grid-template-columns: 55px 1fr;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .create-option-icon {
+        grid-row: 1 / 3;
+    }
+
+    .create-option > div:nth-child(2) {
+        align-self: end;
+    }
+
+    .create-coming-soon {
+        justify-self: start;
+    }
+
+    #page-create .page-heading {
+        margin-bottom: 22px;
+    }
+   }
 

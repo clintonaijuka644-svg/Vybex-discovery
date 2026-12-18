@@ -798,6 +798,30 @@ if (manualTrackForm) {
    VYBEX PROFILE EDITOR
 ================================= */
 
+/* VYBEX PROFILE SECTION TABS */
+
+function showProfileTab(tabName) {
+    document.querySelectorAll("[data-profile-section]").forEach(section => {
+        section.hidden = section.dataset.profileSection !== tabName;
+    });
+
+    document.querySelectorAll("[data-profile-tab]").forEach(button => {
+        const active = button.dataset.profileTab === tabName;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", active ? "true" : "false");
+    });
+}
+
+document.querySelectorAll("[data-profile-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+        showProfileTab(button.dataset.profileTab);
+    });
+});
+
+showProfileTab("overview");
+
+/* END VYBEX PROFILE SECTION TABS */
+    
 const profileEditButton = document.getElementById("profile-edit-button");
 const profileEditPanel = document.getElementById("profile-edit-panel");
 const profileEditForm = document.getElementById("profile-edit-form");

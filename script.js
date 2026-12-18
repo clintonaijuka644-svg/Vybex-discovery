@@ -987,7 +987,7 @@ editInterests.value = currentProfile.interests || "";
             JSON.stringify(currentProfile)
         );
 
-        profileEditPanel.hidden = true;
+        showProfileTab("overview");
 
         alert("Your VYBEX profile has been saved!");
 

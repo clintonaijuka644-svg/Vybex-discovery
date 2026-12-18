@@ -1199,52 +1199,44 @@
     </div>
 
     <div class="create-composer">
-        <h2>What's on your mind?</h2>
-        <p>Share your thoughts with the VYBEX community.</p>
+        <h2>Create a post</h2>
+        <p>Share your thoughts, photos or videos.</p>
 
         <form id="vybex-post-form">
+
             <textarea
                 id="vybex-post-content"
                 maxlength="2000"
-                placeholder="Write something interesting..."
-                required
+                placeholder="Write a caption or something interesting..."
             ></textarea>
+
+            <div class="vybex-media-upload">
+                <label for="vybex-media-file">
+                    <span>＋</span>
+                    <strong>Choose photos or videos</strong>
+                    <small>Images and videos supported</small>
+                </label>
+
+                <input
+                    type="file"
+                    id="vybex-media-file"
+                    accept="image/*,video/*"
+                >
+
+                <div id="vybex-media-preview"></div>
+            </div>
 
             <div class="create-composer-footer">
                 <span id="vybex-post-counter">0 / 2000</span>
+
                 <button type="submit" id="vybex-publish-button">
                     Publish post
                 </button>
             </div>
 
             <p id="vybex-post-status" aria-live="polite"></p>
+
         </form>
-    </div>
-
-    
-
-    <div class="create-page-content">
-        <div class="create-option">
-            <div class="create-option-icon">
-                <i data-lucide="image"></i>
-            </div>
-            <div>
-                <h3>Upload media</h3>
-                <p>Share photos and videos with others.</p>
-            </div>
-            <span class="create-coming-soon">Coming soon</span>
-        </div>
-
-        <div class="create-option">
-            <div class="create-option-icon">
-                <i data-lucide="link"></i>
-            </div>
-            <div>
-                <h3>Share a link</h3>
-                <p>Recommend websites and useful resources.</p>
-            </div>
-            <span class="create-coming-soon">Coming soon</span>
-        </div>
     </div>
 
 </section>

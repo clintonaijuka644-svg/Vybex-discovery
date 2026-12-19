@@ -8312,3 +8312,202 @@ button {
   color: #080d12;
 }
 
+/* VYBEX — Premium card styling */
+
+.card,
+.post-card,
+.media-card,
+.profile-card,
+.connection-card,
+.message-card {
+  background: linear-gradient(145deg, #14212a, #0e171e);
+  border: 1px solid #263943;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .16);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.card:hover,
+.post-card:hover,
+.media-card:hover,
+.profile-card:hover,
+.connection-card:hover,
+.message-card:hover {
+  border-color: #789d43;
+  box-shadow: 0 7px 22px rgba(163, 230, 53, .07);
+}
+
+.card h2,
+.card h3,
+.post-card h3,
+.media-card h3 {
+  color: #f4f7f8;
+  font-weight: 750;
+}
+
+.card p,
+.post-card p,
+.media-card p {
+  color: #91a0aa;
+}
+
+button.primary,
+.btn-primary,
+.primary-button {
+  background: #a3e635;
+  color: #10170b;
+  border: 1px solid #a3e635;
+  border-radius: 10px;
+  font-weight: 750;
+}
+
+button.primary:hover,
+.btn-primary:hover,
+.primary-button:hover {
+  background: #b8f45a;
+  border-color: #b8f45a;
+}
+
+@media (max-width: 600px) {
+  .card,
+  .post-card,
+  .media-card,
+  .profile-card,
+  .connection-card,
+  .message-card {
+    border-radius: 12px;
+  }
+}
+/* VYBEX — Navigation and section headers */
+
+nav,
+.sidebar,
+.bottom-nav {
+  background: #0c141b;
+  border-color: #263640;
+}
+
+nav a,
+.sidebar a,
+.bottom-nav a {
+  color: #aab7bf;
+  transition: .2s ease;
+}
+
+nav a:hover,
+.sidebar a:hover,
+.bottom-nav a:hover,
+nav a.active,
+.sidebar a.active,
+.bottom-nav a.active {
+  color: #a3e635;
+}
+
+.section-title,
+.page-heading {
+  color: #f4f7f8;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.section-title::after,
+.page-heading::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 3px;
+  margin-top: 8px;
+  background: #a3e635;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    background: #0c141b;
+  }
+
+  .bottom-nav {
+    border-top: 1px solid #263640;
+  }
+}
+/* VYBEX — Premium media gallery */
+
+#vybex-profile-posts.vybex-post-gallery {
+  gap: 14px;
+  padding: 5px;
+}
+
+#vybex-profile-posts .vybex-gallery-item {
+  background: linear-gradient(145deg, #17232c, #0c141b);
+  border: 1px solid #263640;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+  transition: .25s ease;
+}
+
+#vybex-profile-posts .vybex-gallery-item:hover {
+  border-color: #a3e635;
+  box-shadow: 0 10px 25px rgba(163, 230, 53, .09);
+}
+
+#vybex-profile-posts .vybex-post-card {
+  background: #111a22;
+}
+
+#vybex-profile-posts .vybex-video-play-icon {
+  background: rgba(8, 13, 18, .85);
+  border-color: #a3e635;
+  color: #a3e635;
+}
+
+#vybex-profile-posts .vybex-text-post-icon {
+  color: #a3e635;
+  background: radial-gradient(circle at 30% 20%, #263b26, #080d12 75%);
+}
+
+#vybex-profile-posts .vybex-post-details {
+  background: #111a22;
+  border-top: 1px solid #263640;
+}
+
+/* Full-screen media viewer */
+
+.vybex-post-viewer {
+  background: #080d12;
+}
+
+.vybex-viewer-header,
+.vybex-viewer-panel {
+  background: #0c141b;
+  border-color: #263640;
+}
+
+.vybex-viewer-header strong {
+  color: #a3e635;
+}
+
+.vybex-viewer-actions button,
+.vybex-viewer-reactions button {
+  background: #17232c;
+  border-color: #35463b;
+}
+
+.vybex-viewer-comments .vybex-comment strong {
+  color: #a3e635;
+}
+
+#vybex-viewer-comment-input {
+  background: #111a22;
+  border-color: #35463b;
+}
+
+#vybex-viewer-comment-form button {
+  background: #a3e635;
+  color: #10170b;
+}
+
+@media (max-width: 600px) {
+  #vybex-profile-posts.vybex-post-gallery {
+    gap: 10px;
+  }
+}

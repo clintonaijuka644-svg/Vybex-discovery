@@ -1683,6 +1683,265 @@ document.querySelectorAll("[data-ai-mode]").forEach(button => {
     const profilePosts = document.getElementById("vybex-profile-posts");
 
     if (!supabase || !form || !textarea || !profilePosts) return;
+    
+    // VYBEX FULL-SCREEN POST VIEWER
+    const viewer = document.getElementById("vybex-post-viewer");
+    const viewerMedia = document.getElementById("vybex-viewer-media");
+    const viewerCaption = document.getElementById("vybex-viewer-caption");
+    const viewerClose = document.getElementById("vybex-viewer-close");
+    const viewerLike = document.getElementById("vybex-viewer-like");
+    const viewerLikeCount = document.getElementById("vybex-viewer-like-count");
+    const viewerReact = document.getElementById("vybex-viewer-react");
+    const viewerReactions = document.getElementById("vybex-viewer-reactions");
+    const viewerShare = document.getElementById("vybex-viewer-share");
+    const viewerCommentList = document.getElementById("vybex-viewer-comment-list");
+    const viewerCommentForm = document.getElementById("vybex-viewer-comment-form");
+    const viewerCommentInput = document.getElementById("vybex-viewer-comment-input");
+    const viewerStatus = document.getElementById("vybex-viewer-status");
+
+    let activeViewerPost = null;
+
+    async function refreshPostReactions(postId) {
+        const { count, error } = await supabase
+            .from("vybex_post_reactions")
+            .select("*", { count: "exact", head: true })
+            .eq("post_id", postId);
+
+        if (error) {
+            console.error("Reaction count error:", error);
+            return;
+        }
+
+        viewerLikeCount.textContent = count || 0;
+    }
+
+    async function openPostViewer(post) {
+        if (!viewer || !viewerMedia) return;
+
+        activeViewerPost = post;
+        viewerMedia.replaceChildren();
+
+        if (post.mediaUrl && post.mediaType === "image") {
+            const image = document.createElement("img");
+            image.src = post.mediaUrl;
+            image.alt = "VYBEX post image";
+            viewerMedia.appendChild(image);
+
+        } else if (post.mediaUrl && post.mediaType === "video") {
+            const video = document.createElement("video");
+            video.src = post.mediaUrl;
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            viewerMedia.appendChild(video);
+        }
+
+        viewerCaption.textContent = post.content || "";
+        viewerStatus.textContent = "";
+
+        viewer.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        await loadComments(post.id, viewerCommentList);
+        await refreshPostReactions(post.id);
+
+        const { data: authData } = await supabase.auth.getUser();
+
+        if (authData?.user) {
+            const { data: reaction } = await supabase
+                .from("vybex_post_reactions")
+                .select("reaction")
+                .eq("post_id", post.id)
+                .eq("user_id", authData.user.id)
+                .maybeSingle();
+
+            viewerLike.classList.toggle(
+                "active",
+                reaction?.reaction === "like"
+            );
+        }
+    }
+
+    function closePostViewer() {
+        if (!viewer) return;
+
+        const video = viewerMedia.querySelector("video");
+        if (video) {
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+        }
+
+        viewer.hidden = true;
+        viewerMedia.replaceChildren();
+        document.body.style.overflow = "";
+        activeViewerPost = null;
+    }
+
+    if (viewerClose) {
+        viewerClose.addEventListener("click", closePostViewer);
+    }
+
+    if (viewerLike) {
+        viewerLike.addEventListener("click", async () => {
+            if (!activeViewerPost) return;
+
+            const { data: authData } = await supabase.auth.getUser();
+            const user = authData?.user;
+
+            if (!user) {
+                viewerStatus.textContent = "Please sign in to like posts.";
+                return;
+            }
+
+            const { data: existing } = await supabase
+                .from("vybex_post_reactions")
+                .select("id, reaction")
+                .eq("post_id", activeViewerPost.id)
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+            let result;
+
+            if (existing?.reaction === "like") {
+                result = await supabase
+                    .from("vybex_post_reactions")
+                    .delete()
+                    .eq("id", existing.id);
+            } else {
+                result = await supabase
+                    .from("vybex_post_reactions")
+                    .upsert({
+                        post_id: activeViewerPost.id,
+                        user_id: user.id,
+                        reaction: "like"
+                    }, { onConflict: "post_id,user_id" });
+            }
+
+            if (result.error) {
+                viewerStatus.textContent = "Unable to update like.";
+                console.error(result.error);
+                return;
+            }
+
+            viewerLike.classList.toggle(
+                "active",
+                existing?.reaction !== "like"
+            );
+
+            await refreshPostReactions(activeViewerPost.id);
+        });
+    }
+
+    if (viewerReact && viewerReactions) {
+        viewerReact.addEventListener("click", () => {
+            viewerReactions.hidden = !viewerReactions.hidden;
+        });
+
+        viewerReactions.querySelectorAll("[data-reaction]").forEach(button => {
+            button.addEventListener("click", async () => {
+                if (!activeViewerPost) return;
+
+                const { data: authData } = await supabase.auth.getUser();
+                const user = authData?.user;
+
+                if (!user) {
+                    viewerStatus.textContent = "Please sign in to react.";
+                    return;
+                }
+
+                const { error } = await supabase
+                    .from("vybex_post_reactions")
+                    .upsert({
+                        post_id: activeViewerPost.id,
+                        user_id: user.id,
+                        reaction: button.dataset.reaction
+                    }, { onConflict: "post_id,user_id" });
+
+                if (error) {
+                    viewerStatus.textContent = "Unable to save reaction.";
+                    console.error(error);
+                    return;
+                }
+
+                viewerReactions.hidden = true;
+                await refreshPostReactions(activeViewerPost.id);
+                viewerStatus.textContent = "Reaction saved!";
+            });
+        });
+    }
+
+    if (viewerCommentForm) {
+        viewerCommentForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (!activeViewerPost) return;
+
+            const message = viewerCommentInput.value.trim();
+            if (!message) return;
+
+            const { data: authData } = await supabase.auth.getUser();
+            const user = authData?.user;
+
+            if (!user) {
+                viewerStatus.textContent = "Please sign in to comment.";
+                return;
+            }
+
+            const { error } = await supabase
+                .from("vybex_post_comments")
+                .insert({
+                    post_id: activeViewerPost.id,
+                    user_id: user.id,
+                    content: message
+                });
+
+            if (error) {
+                viewerStatus.textContent = "Unable to post comment.";
+                console.error(error);
+                return;
+            }
+
+            viewerCommentInput.value = "";
+            viewerStatus.textContent = "Comment posted!";
+            await loadComments(activeViewerPost.id, viewerCommentList);
+        });
+    }
+
+    if (viewerShare) {
+        viewerShare.addEventListener("click", async () => {
+            if (!activeViewerPost) return;
+
+            const shareData = {
+                title: "VYBEX post",
+                text: activeViewerPost.content || "Check out this VYBEX post!",
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(shareData.url);
+                    viewerStatus.textContent = "Link copied!";
+                } else {
+                    viewerStatus.textContent = "Sharing is unavailable here.";
+                }
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    viewerStatus.textContent = "Unable to share this post.";
+                }
+            }
+        });
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && viewer && !viewer.hidden) {
+            closePostViewer();
+        }
+    });
+    // END VYBEX FULL-SCREEN POST VIEWER
+    
 
     textarea.addEventListener("input", () => {
         if (counter) {

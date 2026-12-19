@@ -2001,6 +2001,25 @@ textarea::placeholder {
     background: rgba(12,20,27,.97);
     backdrop-filter: blur(15px);
   }
+     /* CLEAN MOBILE NAVIGATION */
+  .main-navigation .nav-link[data-page="music"],
+  .main-navigation .nav-link[data-page="ai-studio"],
+  .main-navigation .nav-link[data-page="learning"],
+  .main-navigation .nav-link[data-page="connections"],
+  .main-navigation .nav-link[data-page="notifications"] {
+    display: none !important;
+  }
+
+  .main-navigation .nav-link {
+    flex: 1;
+    min-height: 54px;
+    font-size: 11px;
+  }
+
+  .main-navigation .nav-link svg {
+    width: 21px;
+    height: 21px;
+  }
 
   .nav-link {
     flex: 1;

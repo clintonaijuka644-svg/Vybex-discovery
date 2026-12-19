@@ -8511,3 +8511,275 @@ nav a.active,
     gap: 10px;
   }
 }
+/* ==========================================
+   VYBEX GLOBAL DESIGN SYSTEM — CHARCOAL + LIME
+   Applies consistently across every page
+========================================== */
+
+:root {
+  --bg: #080d12;
+  --sidebar: #0c141b;
+  --surface: #111a22;
+  --surface-2: #17232c;
+  --surface-3: #202e38;
+  --primary: #a3e635;
+  --blue: #a3e635;
+  --cyan: #c4f477;
+  --purple: #a3e635;
+  --pink: #d1fa8a;
+  --text: #f4f7f8;
+  --muted: #91a0aa;
+  --border: #263640;
+  --gradient: linear-gradient(120deg, #a3e635, #d1fa8a);
+  --radius: 15px;
+}
+
+/* Global page backgrounds */
+html,
+body,
+.app-container,
+.main-content,
+.page-view {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.sidebar,
+.top-header,
+.main-navigation,
+.right-sidebar {
+  background: var(--sidebar) !important;
+  border-color: var(--border) !important;
+}
+
+/* Universal surface styling */
+.card,
+.widget,
+.content-card,
+.category-card,
+.explore-card,
+.ai-workspace,
+.ai-tools-panel,
+.ai-tool-card,
+.learning-card,
+.learning-feature,
+.music-feature-card,
+.music-catalogue-card,
+.music-track-card,
+.music-trending-card,
+.connections-welcome,
+.connections-content,
+.messages-sidebar,
+.messages-chat-area,
+.profile-main,
+.profile-content,
+.profile-section-panel,
+.profile-cover,
+.profile-stat,
+.profile-edit-panel,
+.membership-plan,
+.premium-plan-card,
+.payment-container,
+.payment-method,
+.subscription-package,
+.create-composer,
+.account-access-card,
+.notifications-list,
+.connection-empty-state,
+.profile-empty-state,
+.recent-creations,
+.recent-creations-empty {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  border-radius: var(--radius);
+}
+
+/* Secondary surfaces */
+.search-bar,
+.explore-search,
+#ai-question,
+#ai-idea-input,
+input,
+textarea,
+select,
+.manual-track-form,
+#vybex-viewer-comment-input {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+/* Typography */
+h1, h2, h3, h4,
+.section-heading,
+.section-title,
+.page-heading,
+.workspace-header h2,
+.learning-section-heading h2,
+.music-section-heading,
+.connections-section-heading {
+  color: var(--text) !important;
+}
+
+p,
+small,
+.section-heading p,
+.page-heading p,
+.content-card-body p,
+.explore-card p,
+.learning-card p,
+.ai-tool-card p {
+  color: var(--muted);
+}
+
+/* Navigation */
+.nav-link,
+.main-navigation a,
+.sidebar a,
+.bottom-nav a {
+  color: var(--muted) !important;
+  border-radius: 11px;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.main-navigation a:hover,
+.sidebar a:hover,
+.bottom-nav a.active {
+  color: var(--primary) !important;
+  background: rgba(163, 230, 53, .09) !important;
+}
+
+/* Buttons */
+button,
+.create-button,
+.hero-button,
+.ai-primary-button,
+.learning-explore-button,
+.find-people-button,
+.explore-search button,
+#ai-question-form button,
+.membership-plan-button,
+#vybex-viewer-comment-form button {
+  transition: background .2s ease, border-color .2s ease,
+              color .2s ease, transform .2s ease;
+}
+
+button.primary,
+.primary-button,
+.btn-primary,
+.create-button,
+.ai-primary-button,
+.hero-button,
+.learning-explore-button,
+.find-people-button,
+#ai-question-form button,
+#vybex-viewer-comment-form button {
+  background: var(--primary) !important;
+  color: #10170b !important;
+  border: 1px solid var(--primary) !important;
+  font-weight: 750;
+}
+
+button.primary:hover,
+.primary-button:hover,
+.btn-primary:hover,
+.create-button:hover,
+.ai-primary-button:hover,
+.hero-button:hover {
+  background: #b8f45a !important;
+  transform: translateY(-1px);
+}
+
+/* Labels, icons and accents */
+.brand h1,
+.brand-logo,
+.hero-label,
+.eyebrow,
+.notification-count,
+.category-card svg,
+.explore-card span,
+.ai-tool-card > span,
+.learning-card > span,
+.music-card-label {
+  color: var(--primary) !important;
+}
+
+.brand-logo {
+  background: var(--gradient) !important;
+  color: #10170b !important;
+}
+
+a,
+.see-all-link,
+.profile-edit-button {
+  color: var(--primary);
+}
+
+/* Borders and separators */
+hr,
+.section-heading,
+.learning-section-heading,
+.music-section-heading,
+.connections-section-heading,
+.profile-section-nav {
+  border-color: var(--border) !important;
+}
+
+/* Hover consistency */
+.content-card:hover,
+.category-card:hover,
+.explore-card:hover,
+.learning-card:hover,
+.ai-tool-card:hover,
+.music-track-card:hover,
+.music-feature-card:hover {
+  border-color: var(--primary) !important;
+  box-shadow: 0 8px 25px rgba(163, 230, 53, .08);
+}
+
+/* Profile gallery and media viewer */
+#vybex-profile-posts .vybex-gallery-item,
+#vybex-profile-posts .vybex-post-card,
+.vybex-post-viewer,
+.vybex-viewer-header,
+.vybex-viewer-panel {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.vybex-viewer-header strong,
+.vybex-viewer-comments .vybex-comment strong {
+  color: var(--primary) !important;
+}
+
+/* Mobile consistency */
+@media (max-width: 700px) {
+  .sidebar,
+  .bottom-nav,
+  .top-header {
+    background: var(--sidebar) !important;
+    border-color: var(--border) !important;
+  }
+
+  .page-view {
+    background: var(--bg) !important;
+  }
+
+  .card,
+  .widget,
+  .content-card,
+  .explore-card,
+  .learning-card,
+  .music-track-card {
+    border-radius: 13px;
+  }
+}
+
+/* END GLOBAL DESIGN SYSTEM */

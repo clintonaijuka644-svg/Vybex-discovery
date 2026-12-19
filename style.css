@@ -39,7 +39,7 @@ body {
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -348,14 +348,14 @@ p {
 
 .page-heading h1 {
   margin: 5px 0 8px;
-  font-size: clamp(25px, 3vw, 36px);
+  font-size: clamp(21px, 2.3vw, 29px);
   letter-spacing: -.8px;
 }
 
 .page-heading p {
   max-width: 650px;
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .eyebrow,
@@ -377,7 +377,7 @@ p {
 
 .section-heading h2 {
   margin: 0;
-  font-size: 21px;
+  font-size: 18px;
 }
 
 .section-heading p {
@@ -1972,7 +1972,7 @@ textarea::placeholder {
   body {
     width: 100%;
     overflow-x: hidden;
-    font-size: 14px;
+    font-size: 13px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -2205,7 +2205,7 @@ textarea::placeholder {
   }
 
   .page-heading h1 {
-    font-size: 27px;
+    font-size: 23px;
     letter-spacing: -.8px;
   }
 
@@ -2249,7 +2249,7 @@ textarea::placeholder {
   .hero-content h2 {
     max-width: 500px;
     margin: 15px 0;
-    font-size: clamp(31px,8vw,43px);
+    font-size: clamp(27px,7vw,35px);
     line-height: 1.12;
     letter-spacing: -1.5px;
   }
@@ -2310,7 +2310,7 @@ textarea::placeholder {
 
   .section-heading h2,
   .music-section-heading h2 {
-    font-size: 20px;
+    font-size: 17px;
     letter-spacing: -.5px;
   }
 
@@ -2420,7 +2420,7 @@ textarea::placeholder {
   }
 
   .music-hero h1 {
-    font-size: 30px;
+    font-size: 25px;
     line-height: 1.2;
     letter-spacing: -1px;
   }
@@ -2476,7 +2476,7 @@ textarea::placeholder {
   }
 
   .learning-feature h2 {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .learning-feature p {
@@ -2512,7 +2512,7 @@ textarea::placeholder {
   }
 
   .connections-welcome h2 {
-    font-size: 23px;
+    font-size: 20px;
   }
 
   .connections-globe {

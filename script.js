@@ -2261,7 +2261,7 @@ async function loadMyPosts() {
                 .from("vybex_posts")
                 .insert({
                     user_id: user.id,
-                    content: content || null,
+                    content: content || "",
                     media_path: uploadedPath,
                     media_type: mediaType
                 });

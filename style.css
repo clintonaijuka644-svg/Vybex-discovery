@@ -8277,3 +8277,38 @@ up
 
 
 
+/* VYBEX — New visual identity */
+
+:root {
+  --bg: #080d12;
+  --surface: #111a22;
+  --surface-2: #17232c;
+  --border: #263640;
+  --accent: #a3e635;
+  --accent-dark: #243b20;
+  --text: #f4f7f8;
+  --muted: #91a0aa;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  transition: color .2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button {
+  transition: background .2s ease, border-color .2s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #080d12;
+}
+

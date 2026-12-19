@@ -1241,6 +1241,70 @@
 
 </section>
 <!-- END VYBEX CREATE PAGE -->
+        
+<!-- VYBEX FULL-SCREEN POST VIEWER -->
+<div id="vybex-post-viewer" class="vybex-post-viewer" hidden>
+
+    <header class="vybex-viewer-header">
+        <strong>VYBEX</strong>
+        <button type="button" id="vybex-viewer-close" aria-label="Close viewer">✕</button>
+    </header>
+
+    <div class="vybex-viewer-layout">
+
+        <div class="vybex-viewer-media" id="vybex-viewer-media">
+        </div>
+
+        <aside class="vybex-viewer-panel">
+
+            <div class="vybex-viewer-caption" id="vybex-viewer-caption">
+            </div>
+
+            <div class="vybex-viewer-actions">
+
+                <button type="button" id="vybex-viewer-like">
+                    ♥ <span id="vybex-viewer-like-count">0</span>
+                </button>
+
+                <button type="button" id="vybex-viewer-react">
+                    ✨ React
+                </button>
+
+                <button type="button" id="vybex-viewer-share">
+                    ↗ Share
+                </button>
+
+            </div>
+
+            <div class="vybex-viewer-reactions" id="vybex-viewer-reactions" hidden>
+                <button type="button" data-reaction="love">❤️</button>
+                <button type="button" data-reaction="laugh">😂</button>
+                <button type="button" data-reaction="wow">😮</button>
+                <button type="button" data-reaction="support">👏</button>
+            </div>
+
+            <section class="vybex-viewer-comments">
+                <h3>Comments</h3>
+
+                <div id="vybex-viewer-comment-list"></div>
+
+                <form id="vybex-viewer-comment-form">
+                    <textarea id="vybex-viewer-comment-input"
+                        maxlength="1000"
+                        placeholder="Add a comment..."
+                        required></textarea>
+
+                    <button type="submit">Post</button>
+                </form>
+
+                <p id="vybex-viewer-status" aria-live="polite"></p>
+            </section>
+
+        </aside>
+    </div>
+</div>
+<!-- END VYBEX FULL-SCREEN POST VIEWER -->
+        
 
 <!-- =================================
      VYBEX NOTIFICATIONS PAGE

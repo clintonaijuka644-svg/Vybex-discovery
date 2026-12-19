@@ -2133,12 +2133,13 @@ async function loadMyPosts() {
         details.appendChild(commentSection);
 
         card.addEventListener("click", () => {
-            details.hidden = !details.hidden;
-
-            if (!details.hidden) {
-                loadComments(post.id, commentList);
-            }
-        });
+    openPostViewer({
+        id: post.id,
+        content: post.content,
+        mediaUrl: mediaUrl,
+        mediaType: post.media_type
+    });
+});
 
         commentForm.addEventListener("submit", async event => {
             event.preventDefault();

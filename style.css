@@ -171,22 +171,23 @@ p {
 .main-navigation {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 13px;
-  min-height: 45px;
-  padding: 10px 13px;
+  gap: 11px;
+  min-height: 41px;
+  padding: 8px 12px;
   border: 1px solid transparent;
-  border-radius: 11px;
-  color: #b6c2c8;
+  border-radius: 9px;
+  color: #aab5bd;
   background: transparent;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .18s ease;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: .1px;
+  transition: background .18s ease, color .18s ease;
 }
 
 .nav-link:hover {
@@ -197,15 +198,15 @@ p {
 .nav-link.active {
   color: var(--lime);
   background: var(--lime-soft);
-  border-color: rgba(163,230,53,.18);
+  border-color: rgba(163,230,53,.15);
 }
 
 .nav-link svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  stroke-width: 1.7;
 }
-
 .notification-dot {
   width: 7px;
   height: 7px;

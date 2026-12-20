@@ -2058,62 +2058,62 @@ textarea::placeholder {
   .community-card {
     display: none;
   }
+/* MOBILE NAVIGATION */
 
-  /* MOBILE NAVIGATION */
+.main-navigation {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(9,14,20,.98);
+  border-top: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(20px);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
 
-  .main-navigation {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 200;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-    width: 100%;
-    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
-    overflow-x: auto;
-    overflow-y: hidden;
-    background: rgba(9,14,20,.97);
-    border-top: 1px solid rgba(255,255,255,.09);
-    backdrop-filter: blur(22px);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
+.main-navigation::-webkit-scrollbar {
+  display: none;
+}
 
-  .main-navigation::-webkit-scrollbar {
-    display: none;
-  }
+.main-navigation .nav-link {
+  display: flex !important;
+  flex: 0 0 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 64px;
+  min-height: 49px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 9px;
+  color: #89949e;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: .1px;
+  white-space: nowrap;
+}
 
-  .main-navigation .nav-link {
-    display: flex !important;
-    flex: 0 0 68px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-width: 68px;
-    min-height: 53px;
-    padding: 5px 3px;
-    border: 0;
-    border-radius: 10px;
-    color: #89949e;
-    background: transparent;
-    font-size: 10px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+.main-navigation .nav-link.active {
+  color: var(--lime);
+  background: rgba(163,230,53,.08);
+}
 
-  .main-navigation .nav-link.active {
-    color: var(--lime);
-    background: rgba(163,230,53,.09);
-  }
-
-  .main-navigation .nav-link svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.8;
-  }
+.main-navigation .nav-link svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
 
   /* MAIN CONTENT */
 

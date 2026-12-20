@@ -92,19 +92,21 @@ p {
   min-height: 100vh;
   background: var(--bg);
 }
-
+/* SIDEBAR */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 50;
   width: var(--sidebar-width);
-  padding: 25px 17px;
+  padding: 22px 15px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   overflow-y: auto;
   background: var(--sidebar);
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(255,255,255,.07);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.12) transparent;
 }
 
 .main-content {

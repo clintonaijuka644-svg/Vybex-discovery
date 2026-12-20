@@ -231,7 +231,6 @@ p {
   margin: 0;
   font-size: 12px;
 }
-
 /* HEADER */
 .top-header {
   position: sticky;
@@ -239,13 +238,13 @@ p {
   z-index: 30;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 76px;
-  padding: 12px 0;
-  background: rgba(8,13,18,.94);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(16px);
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 18px;
+  background: rgba(8,13,18,.96);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  backdrop-filter: blur(18px);
 }
 
 .search-bar {

@@ -108,11 +108,11 @@ p {
   scrollbar-width: thin;
   scrollbar-color: rgba(255,255,255,.12) transparent;
 }
-
+/* MAIN CONTENT */
 .main-content {
   min-height: 100vh;
   margin-left: var(--sidebar-width);
-  padding: 0 30px 35px;
+  padding: 0 26px 32px;
   background: var(--bg);
 }
 

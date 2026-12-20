@@ -245,27 +245,57 @@ p {
   background: rgba(8,13,18,.96);
   border-bottom: 1px solid rgba(255,255,255,.07);
   backdrop-filter: blur(18px);
-}
-
-.search-bar {
-  width: min(470px, 55%);
+}.search-bar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 13px;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
+  transition: width .2s ease;
+}
+
+.search-bar > i {
+  position: absolute;
+  left: 11px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .search-bar input {
-  width: 100%;
-  min-width: 0;
-  height: 42px;
+  position: absolute;
+  inset: 0;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
   color: var(--text);
   background: transparent;
   border: 0;
   outline: 0;
+}
+
+.search-bar:focus-within {
+  width: min(280px, 35vw);
+  flex-basis: min(280px, 35vw);
+  justify-content: flex-start;
+  padding-left: 36px;
+}
+
+.search-bar:focus-within input {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: 0 8px;
+  opacity: 1;
+  cursor: text;
 }
 
 .search-bar input::placeholder {
@@ -273,14 +303,11 @@ p {
 }
 
 .search-bar button {
-  border: 0;
-  color: var(--muted);
-  background: transparent;
-}.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  display: none;
+}
+
+.search-bar:focus-within button {
+  display: inline-flex;
 }
 
 .create-button,

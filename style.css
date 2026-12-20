@@ -276,12 +276,11 @@ p {
   border: 0;
   color: var(--muted);
   background: transparent;
-}
-
-.header-actions {
+}.header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .create-button,
@@ -290,22 +289,30 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 36px;
+  border-radius: 10px;
 }
 
 .create-button {
-  gap: 8px;
-  padding: 0 16px;
-  border: 0;
-  color: #10180a;
-  background: var(--lime);
-  font-weight: 750;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--text);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.create-button i,
+.header-icon i {
+  width: 17px;
+  height: 17px;
 }
 
 .header-icon {
   position: relative;
-  width: 40px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--border);
   color: var(--text);
   background: var(--surface);
@@ -313,23 +320,24 @@ p {
 
 .notification-count {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  min-width: 17px;
-  height: 17px;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
   display: grid;
   place-items: center;
   border-radius: 20px;
   color: #10180a;
   background: var(--lime);
-  font-size: 10px;
+  font-size: 9px;
 }
 
 .profile-avatar {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
   overflow: hidden;
-  border: 2px solid var(--lime);
+  border: 1px solid var(--lime);
   border-radius: 50%;
   background: var(--surface-3);
 }
